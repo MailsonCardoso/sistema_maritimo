@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" id="metaThemeColor" content="#0b1120" />
+  <!-- Manifest PWA real (essencial para instalação no Android/Chrome) -->
+  <link rel="manifest" href="./manifest.json" />
   <!-- Meta tags para experiência nativa no iOS (Safari Standalone) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -242,7 +244,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.9</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.10</span>
       </p>
     </div>
 
@@ -488,7 +490,7 @@
           </div>
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.9</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.10</span>
           </p>
         </section>
       </main>
@@ -1197,7 +1199,7 @@
       showToast('Nome atualizado!', 'success');
     }
 
-    // Ícone PWA com Âncora Branca sobre degradê marítimo
+    // Ícone Apple Touch Icon (iOS)
     function createAppIconDataURL(size) {
       const c = document.createElement('canvas');
       c.width = size; c.height = size;
@@ -1241,31 +1243,12 @@
     function setupDynamicPWA() {
       try {
         const icon192 = createAppIconDataURL(192);
-        const icon512 = createAppIconDataURL(512);
-        const manifest = {
-          name: 'Escala Bordo',
-          short_name: 'Escala Bordo',
-          start_url: './',
-          display: 'standalone',
-          background_color: '#0b1120',
-          theme_color: '#0b1120',
-          icons: [
-            { src: icon192, sizes: '192x192', type: 'image/png' },
-            { src: icon512, sizes: '512x512', type: 'image/png' }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-
         const appleIcon = document.createElement('link');
         appleIcon.rel = 'apple-touch-icon';
         appleIcon.href = icon192;
         document.head.appendChild(appleIcon);
       } catch (err) {
-        console.warn('PWA dinâmico indisponível:', err);
+        console.warn('Apple icon indisponível:', err);
       }
 
       window.addEventListener('beforeinstallprompt', (e) => {
@@ -1422,7 +1405,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=13').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=14').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
