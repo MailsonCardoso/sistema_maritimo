@@ -244,7 +244,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.11</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.12</span>
       </p>
     </div>
 
@@ -510,7 +510,7 @@
 
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.11</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.12</span>
           </p>
         </section>
       </main>
@@ -900,7 +900,17 @@
         } catch {}
         if (authMode === 'register') {
           const cred = await createUserWithEmailAndPassword(auth, email, password);
-          if (name) await updateProfile(cred.user, { displayName: name });
+          if (name) {
+            await updateProfile(cred.user, { displayName: name });
+            // Garante que o nome do cadastro seja gravado imediatamente no Firestore
+            userData.nome = name;
+            userData.email = email;
+            if (db) {
+              try {
+                await setDoc(doc(db, 'usuarios', cred.user.uid), { nome: name, email, atualizadoEm: Date.now() }, { merge: true });
+              } catch {}
+            }
+          }
           showToast('Conta criada com sucesso!', 'success');
         } else {
           await signInWithEmailAndPassword(auth, email, password);
@@ -998,6 +1008,11 @@
         const snap = await getDocWithTimeout(ref, 10000);
         if (snap.exists()) {
           userData = { ...structuredClone(DEFAULT_DB), ...snap.data() };
+          // Se o documento estiver com o nome padrão, recupera automaticamente do Auth
+          if ((!userData.nome || userData.nome === 'Marítimo') && user.displayName) {
+            userData.nome = user.displayName;
+            await setDoc(ref, { nome: user.displayName, atualizadoEm: Date.now() }, { merge: true });
+          }
           try { localStorage.setItem(userStorageKey(user.uid), JSON.stringify(userData)); } catch {}
           applyUserDataToUI();
         } else {
@@ -1464,7 +1479,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=15').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=16').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
