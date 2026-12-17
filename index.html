@@ -2,8 +2,13 @@
 <html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#0b1120" />
+  <!-- Meta tags para experiência nativa no iOS (Safari Standalone) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Escala Bordo" />
   <title>Escala Bordo</title>
 
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -41,6 +46,19 @@
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       overscroll-behavior-y: none;
+    }
+    /* Bloqueia seleção acidental em elementos de toque nativo */
+    button, nav, header, .cal-day, .no-select {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    /* Safe Areas para iPhone com Notch / Dynamic Island */
+    .safe-top {
+      padding-top: max(1.25rem, calc(env(safe-area-inset-top) + 0.75rem));
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
     .ocean-gradient {
       background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #06b6d4 100%);
@@ -114,14 +132,23 @@
 </head>
 <body class="bg-slate-100 dark:bg-[#070d19] text-slate-900 dark:text-slate-100 transition-colors duration-200">
 
+  <!-- ==================== SPLASH SCREEN (evita flash do login) ==================== -->
+  <div id="splashScreen" class="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-slate-50 dark:bg-[#0b1120] transition-opacity duration-300">
+    <div class="w-[74px] h-[74px] rounded-[22px] ocean-icon-bg shadow-xl shadow-sky-500/25 flex items-center justify-center text-white text-3xl mb-4 animate-pulse">
+      <i class="fa-solid fa-anchor"></i>
+    </div>
+    <div class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Escala Bordo</div>
+    <div class="text-xs text-slate-400 mt-1">Carregando sua escala...</div>
+  </div>
+
   <!-- Container Mobile-First centralizado (~440px) -->
   <div class="max-w-[440px] mx-auto min-h-screen bg-slate-50 dark:bg-[#0b1120] shadow-2xl relative flex flex-col">
 
     <!-- ==================== TELA DE AUTENTICAÇÃO (ESTILO APP NATIVO) ==================== -->
-    <div id="authScreen" class="flex-1 flex flex-col justify-between px-5 py-6 bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-white">
+    <div id="authScreen" class="hidden flex-1 flex flex-col justify-between px-5 pb-6 safe-top bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-white">
       <!-- Topo minimalista -->
       <div class="flex items-center justify-between pt-1">
-        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 no-select">
           Acesso Seguro
         </span>
         <button type="button" onclick="toggleTheme()" class="w-10 h-10 rounded-full border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center transition" aria-label="Alternar tema">
@@ -214,16 +241,16 @@
       </div>
 
       <!-- Rodapé limpo -->
-      <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.7</span>
+      <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.8</span>
       </p>
     </div>
 
     <!-- ==================== APLICAÇÃO PRINCIPAL ==================== -->
-    <div id="appShell" class="hidden flex-1 flex flex-col pb-24">
+    <div id="appShell" class="hidden flex-1 flex flex-col pb-28">
 
       <!-- Cabeçalho -->
-      <header class="bg-gradient-to-br from-navy-900 to-navy-800 text-white px-5 pt-6 pb-8 rounded-b-[28px] shadow-lg">
+      <header class="bg-gradient-to-br from-navy-900 to-navy-800 text-white px-5 pb-8 safe-top rounded-b-[28px] shadow-lg">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
             <div class="w-10 h-10 rounded-2xl ocean-icon-bg flex items-center justify-center text-white text-lg shadow-md">
@@ -307,6 +334,10 @@
                 <span class="text-[10px] text-sky-700 dark:text-sky-400">Período de descanso</span>
               </div>
             </div>
+
+            <button type="button" onclick="shareScale()" class="w-full mt-3 h-10 rounded-2xl bg-slate-100 dark:bg-[#0b1120] hover:bg-slate-200 dark:hover:bg-white/5 border border-slate-200/70 dark:border-white/[0.06] text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-share-nodes text-sky-500"></i> Compartilhar resumo da escala
+            </button>
           </div>
 
           <!-- Configuração rápida da escala -->
@@ -448,15 +479,15 @@
               </button>
             </div>
           </div>
-          <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed">
+          <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.7</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.8</span>
           </p>
         </section>
       </main>
 
-      <!-- Barra de Navegação Inferior com Botão Central (+) -->
-      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-t border-slate-200 dark:border-white/[0.06] px-3 py-2 flex items-center justify-around z-30">
+      <!-- Barra de Navegação Inferior com Botão Central (+) e Safe Area -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-t border-slate-200 dark:border-white/[0.06] px-3 pt-2 safe-bottom flex items-center justify-around z-30">
         <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-1 text-sky-600 dark:text-sky-400 text-[10px] font-bold w-14">
           <i class="fa-solid fa-house text-base"></i>
           <span>Início</span>
@@ -486,7 +517,7 @@
   <!-- ==================== MODAL BOTTOM-SHEET: SALVAR EMBARQUE ==================== -->
   <div id="addTripModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('addTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 shadow-2xl">
+    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 safe-bottom shadow-2xl">
       <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
       <h3 class="text-base font-extrabold mb-1">Salvar embarque no histórico</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Registra o ciclo atual calculado na sua conta.</p>
@@ -508,7 +539,7 @@
   <!-- ==================== MODAL BOTTOM-SHEET: INSTALAÇÃO PWA ==================== -->
   <div id="installModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('installModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 shadow-2xl">
+    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 safe-bottom shadow-2xl">
       <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
       <h3 class="text-base font-extrabold mb-2 flex items-center gap-2">
         <i class="fa-solid fa-mobile-screen text-sky-500"></i> Instalar no celular
@@ -536,7 +567,7 @@
   <!-- ==================== MODAL BOTTOM-SHEET: CONFIRMAR EXCLUSÃO ==================== -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('confirmModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 shadow-2xl">
+    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 safe-bottom shadow-2xl">
       <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
       <h3 class="text-base font-extrabold mb-1">Limpar todo o histórico?</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Esta ação remove todos os embarques salvos da sua conta.</p>
@@ -548,7 +579,7 @@
   </div>
 
   <!-- Toast discreto -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-20 opacity-0 pointer-events-none z-[100] bg-slate-900 dark:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-white/10 transition-all duration-200 max-w-[90vw] text-center"></div>
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-20 opacity-0 pointer-events-none z-[100] bg-slate-900 dark:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-white/10 transition-all duration-200 max-w-[90vw] text-center" style="margin-top: env(safe-area-inset-top);"></div>
 
   <!-- ==================== SCRIPT MODULAR (ES + FIREBASE v11.6.1) ==================== -->
   <script type="module">
@@ -645,6 +676,21 @@
     const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
     const diffDays = (a, b) => Math.floor((b - a) / 86400000);
 
+    // Feedback tátil sutil (Android / dispositivos compatíveis)
+    function haptic(ms = 10) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(ms);
+      } catch {}
+    }
+
+    function hideSplash() {
+      const splash = $('splashScreen');
+      if (!splash || splash.dataset.hidden === '1') return;
+      splash.dataset.hidden = '1';
+      splash.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => splash.remove(), 300);
+    }
+
     function showToast(msg, type = 'info') {
       const el = $('toast');
       el.textContent = msg;
@@ -668,17 +714,22 @@
 
     function applyTheme(theme) {
       const root = document.documentElement;
-      if (theme === 'dark') root.classList.add('dark');
+      const isDark = theme === 'dark';
+      if (isDark) root.classList.add('dark');
       else root.classList.remove('dark');
+      const metaTheme = $('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b1120' : '#f8fafc');
       try { localStorage.setItem(STORAGE_THEME_KEY, theme); } catch {}
     }
 
     function toggleTheme() {
+      haptic(8);
       const isDark = document.documentElement.classList.contains('dark');
       applyTheme(isDark ? 'light' : 'dark');
     }
 
     function switchTab(name) {
+      haptic(8);
       document.querySelectorAll('.tab-view').forEach((s) => s.classList.add('hidden'));
       $('tab-' + name)?.classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -695,6 +746,7 @@
     }
 
     function openAddTripModal() {
+      haptic(12);
       if (!currentCalc) calculateScale();
       if (!currentCalc) return;
       $('modalTripSummary').innerHTML = `
@@ -705,6 +757,7 @@
     }
 
     function openInstallModal() {
+      haptic(8);
       $('installModal').classList.remove('hidden');
     }
 
@@ -714,6 +767,35 @@
         return;
       }
       $('confirmModal').classList.remove('hidden');
+    }
+
+    async function shareScale() {
+      haptic(10);
+      if (!currentCalc) calculateScale();
+      if (!currentCalc) return;
+      const text = [
+        '⚓ Escala Bordo',
+        `Escala: ${currentCalc.work}x${currentCalc.rest}`,
+        `Embarque: ${fmtDate(currentCalc.embark)}`,
+        `Previsão de desembarque: ${fmtDate(currentCalc.predicted)}`,
+        currentCalc.real ? `Desembarque real: ${fmtDate(currentCalc.real)}` : null,
+        `Próximo embarque: ${fmtDate(currentCalc.next)}`
+      ].filter(Boolean).join('\n');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Minha Escala Bordo', text });
+          return;
+        } catch (err) {
+          if (err?.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Resumo copiado para compartilhar!', 'success');
+      } catch {
+        showToast('Não foi possível compartilhar agora.', 'error');
+      }
     }
 
     function setAuthMode(mode) {
@@ -790,6 +872,7 @@
     }
 
     async function handleLogout() {
+      haptic(10);
       if (unsubscribeDoc) { unsubscribeDoc(); unsubscribeDoc = null; }
       currentUser = null;
       if (HAS_FIREBASE && auth) {
@@ -804,6 +887,7 @@
       currentUser = { uid: 'demo-local', email: 'demo@local', displayName: 'Usuário Demo', isDemo: true };
       $('authScreen').classList.add('hidden');
       $('appShell').classList.remove('hidden');
+      hideSplash();
       loadLocalThenRender(currentUser.uid);
     }
 
@@ -944,6 +1028,7 @@
     }
 
     async function calculateAndSaveConfig() {
+      haptic(12);
       const embarkVal = $('embark').value;
       const work = Number($('workDays').value);
       const rest = Number($('restDays').value);
@@ -961,10 +1046,11 @@
       };
       calculateScale();
       await saveUserData({ config });
-      showToast('Escala atualizada e salva!', 'success');
+      showToast('Previsão atualizada e salva!', 'success');
     }
 
     function changeYear(delta) {
+      haptic(8);
       calendarYear += delta;
       renderYearCalendar();
     }
@@ -1056,6 +1142,7 @@
     }
 
     async function saveCurrentTrip() {
+      haptic(14);
       if (!currentCalc) return;
       const vessel = $('modalVessel').value.trim();
       const newTrip = {
@@ -1076,6 +1163,7 @@
     }
 
     async function deleteTrip(id) {
+      haptic(10);
       const trips = (userData.trips || []).filter((t) => t.id !== id);
       await saveUserData({ trips });
       renderHistory();
@@ -1083,6 +1171,7 @@
     }
 
     async function clearAllHistory() {
+      haptic(14);
       closeModal('confirmModal');
       await saveUserData({ trips: [] });
       renderHistory();
@@ -1090,6 +1179,7 @@
     }
 
     async function saveProfileName() {
+      haptic(10);
       const nome = $('profileNameInput').value.trim();
       if (!nome) return;
       if (HAS_FIREBASE && auth?.currentUser) {
@@ -1114,31 +1204,26 @@
       ctx.roundRect(0, 0, size, size, size * 0.24);
       ctx.fill();
 
-      // Desenho vetorial da âncora branca
       ctx.strokeStyle = '#ffffff';
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.lineWidth = size * 0.075;
       const cx = size / 2;
 
-      // Argola superior
       ctx.beginPath();
       ctx.arc(cx, size * 0.26, size * 0.07, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Haste vertical
       ctx.beginPath();
       ctx.moveTo(cx, size * 0.33);
       ctx.lineTo(cx, size * 0.78);
       ctx.stroke();
 
-      // Travessa horizontal
       ctx.beginPath();
       ctx.moveTo(cx - size * 0.16, size * 0.45);
       ctx.lineTo(cx + size * 0.16, size * 0.45);
       ctx.stroke();
 
-      // Braços curvos da âncora
       ctx.beginPath();
       ctx.arc(cx, size * 0.56, size * 0.23, Math.PI * 0.12, Math.PI * 0.88);
       ctx.stroke();
@@ -1205,6 +1290,7 @@
       openInstallModal,
       closeModal,
       confirmClearHistory,
+      shareScale,
       calculateAndSaveConfig,
       changeYear,
       saveCurrentTrip,
@@ -1228,6 +1314,8 @@
       if (!HAS_FIREBASE || !auth) {
         $('demoNotice').classList.remove('hidden');
         $('demoEnterBtn').classList.remove('hidden');
+        $('authScreen').classList.remove('hidden');
+        hideSplash();
       } else {
         onAuthStateChanged(auth, (user) => {
           currentUser = user;
@@ -1239,12 +1327,13 @@
             $('appShell').classList.add('hidden');
             $('authScreen').classList.remove('hidden');
           }
+          hideSplash();
         });
       }
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=11').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=12').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
