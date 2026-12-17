@@ -1,1024 +1,1161 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10243a">
-<title>Minha Escala Marítima</title>
-<style>
-  :root {
-    --navy: #10243a;
-    --navy2: #173653;
-    --blue: #2677c9;
-    --cyan: #eaf4ff;
-    --green: #16845b;
-    --bg: #f3f6fa;
-    --text: #172638;
-    --muted: #718096;
-    --line: #e4eaf1;
-    --white: #fff;
-    --orange: #b96b13;
-    --danger: #b34b3d;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    color: var(--text);
-  }
-
-  .app {
-    max-width: 520px;
-    margin: 0 auto;
-    min-height: 100vh;
-    background: var(--bg);
-    padding-bottom: 28px;
-  }
-
-  header {
-    background: linear-gradient(145deg, var(--navy), var(--navy2));
-    color: #fff;
-    padding: 25px 20px 27px;
-    border-radius: 0 0 25px 25px;
-  }
-
-  .top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .brand {
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #b9d5ed;
-    font-weight: 750;
-  }
-
-  .avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 13px;
-    background: #ffffff1c;
-    display: grid;
-    place-items: center;
-    font-size: 19px;
-  }
-
-  h1 {
-    font-size: 25px;
-    margin: 20px 0 5px;
-    letter-spacing: -0.6px;
-  }
-
-  .sub {
-    font-size: 13px;
-    color: #c7d8e8;
-    margin: 0;
-  }
-
-  main {
-    padding: 0 16px;
-  }
-
-  /* Cartão de notificação/alerta sem usar alert() */
-  .toast {
-    display: none;
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    background: #fff0ed;
-    color: var(--danger);
-    border: 1px solid #f6d5cf;
-  }
-
-  .toast.info {
-    background: #edf4fb;
-    color: #245d91;
-    border-color: #d5e5f7;
-  }
-
-  .toast.success {
-    background: #e8f6ef;
-    color: var(--green);
-    border-color: #cbead9;
-  }
-
-  .toast.show {
-    display: block;
-  }
-
-  .status-card {
-    margin-top: -1px;
-    background: #fff;
-    border-radius: 18px;
-    padding: 17px;
-    box-shadow: 0 8px 24px #10243a0d;
-  }
-
-  .status-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .eyebrow {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.09em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  .pill {
-    font-size: 11px;
-    padding: 6px 10px;
-    border-radius: 20px;
-    background: #e8f6ef;
-    color: var(--green);
-    font-weight: 750;
-  }
-
-  .bigdate {
-    font-size: 26px;
-    font-weight: 800;
-    margin: 8px 0 2px;
-    letter-spacing: -0.6px;
-  }
-
-  .muted {
-    color: var(--muted);
-    font-size: 12px;
-  }
-
-  .section-title {
-    font-size: 16px;
-    font-weight: 800;
-    margin: 23px 2px 11px;
-  }
-
-  .metrics {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 12px;
-  }
-
-  .metric {
-    background: #f7f9fc;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 13px;
-  }
-
-  .metric span {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.35;
-  }
-
-  .metric strong {
-    display: block;
-    font-size: 18px;
-    margin-top: 6px;
-    letter-spacing: -0.3px;
-  }
-
-  .metric small {
-    display: block;
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 3px;
-  }
-
-  .progress-wrap {
-    margin-top: 17px;
-  }
-
-  .progress-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-
-  .bar {
-    height: 10px;
-    background: #e7edf4;
-    border-radius: 20px;
-    overflow: hidden;
-    display: flex;
-  }
-
-  .bar .work {
-    background: var(--green);
-  }
-
-  .bar .rest {
-    background: var(--blue);
-  }
-
-  .legend {
-    display: flex;
-    gap: 16px;
-    margin-top: 9px;
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 5px;
-  }
-
-  .panel {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 17px;
-    padding: 16px;
-    margin-top: 12px;
-  }
-
-  label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    color: #46566a;
-    margin: 0 0 7px;
-  }
-
-  input, select {
-    width: 100%;
-    height: 45px;
-    border: 1px solid #dce4ed;
-    border-radius: 11px;
-    padding: 0 12px;
-    font: inherit;
-    font-size: 14px;
-    color: var(--text);
-    background: #fff;
-    outline: none;
-  }
-
-  input:focus, select:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px #2677c91a;
-  }
-
-  .formgrid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .field {
-    margin-bottom: 13px;
-  }
-
-  .hint {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 6px;
-    line-height: 1.4;
-  }
-
-  button {
-    border: 0;
-    border-radius: 12px;
-    height: 46px;
-    padding: 0 16px;
-    font-weight: 750;
-    font-size: 14px;
-    cursor: pointer;
-    transition: opacity 0.15s ease;
-  }
-
-  button:active {
-    opacity: 0.85;
-  }
-
-  .primary {
-    background: var(--blue);
-    color: white;
-    width: 100%;
-    margin-top: 2px;
-  }
-
-  .secondary {
-    background: #edf4fb;
-    color: #245d91;
-  }
-
-  .danger {
-    background: #fff0ed;
-    color: var(--danger);
-  }
-
-  .timeline {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .phase {
-    padding: 12px;
-    border-radius: 12px;
-    background: #f4f8fc;
-  }
-
-  .phase b {
-    display: block;
-    font-size: 13px;
-  }
-
-  .phase span {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .history-item {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-  }
-
-  .history-item:last-child {
-    border: 0;
-    padding-bottom: 0;
-  }
-
-  .history-item strong {
-    display: block;
-    font-size: 13px;
-    margin-bottom: 3px;
-  }
-
-  .empty {
-    font-size: 12px;
-    color: var(--muted);
-    padding: 8px 0;
-  }
-
-  .confirm-box {
-    display: none;
-    margin-top: 12px;
-    padding: 12px;
-    border-radius: 12px;
-    background: #fff0ed;
-    border: 1px solid #f6d5cf;
-  }
-
-  .confirm-box.show {
-    display: block;
-  }
-
-  .confirm-box p {
-    margin: 0 0 10px;
-    font-size: 12px;
-    color: #7d3228;
-    font-weight: 600;
-  }
-
-  .confirm-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  .note {
-    font-size: 11px;
-    line-height: 1.5;
-    color: var(--muted);
-    margin: 13px 2px 0;
-  }
-
-  .year-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
-  .year-controls strong {
-    font-size: 18px;
-  }
-
-  .year-controls button {
-    height: 34px;
-    width: 38px;
-    padding: 0;
-    background: #edf4fb;
-    color: #245d91;
-    font-size: 18px;
-  }
-
-  .calendar {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 9px;
-  }
-
-  .month {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 8px 6px;
-    background: #fff;
-    min-width: 0;
-  }
-
-  .month-name {
-    text-align: center;
-    font-size: 11px;
-    font-weight: 800;
-    margin-bottom: 7px;
-    text-transform: uppercase;
-    color: #43546a;
-  }
-
-  .days {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 2px;
-    text-align: center;
-  }
-
-  .day, .weekday {
-    font-size: 9px;
-    min-width: 0;
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    border-radius: 5px;
-  }
-
-  .weekday {
-    color: #98a4b2;
-    font-weight: 700;
-    aspect-ratio: auto;
-    padding-bottom: 4px;
-  }
-
-  .day.workday {
-    background: #d9f2e5;
-    color: #126b49;
-    font-weight: 800;
-  }
-
-  .day.restday {
-    background: #dcecff;
-    color: #205e9c;
-    font-weight: 800;
-  }
-
-  .day.today {
-    outline: 2px solid #e3a32c;
-    outline-offset: -2px;
-  }
-
-  .day.outside {
-    color: #c5cbd3;
-  }
-
-  .calendar-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 12px;
-  }
-
-  .legend-chip {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .legend-chip i {
-    width: 9px;
-    height: 9px;
-    border-radius: 3px;
-    display: inline-block;
-  }
-
-  .year-summary {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .year-summary div {
-    background: #f7f9fc;
-    border-radius: 10px;
-    padding: 10px;
-  }
-
-  .year-summary small {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-  }
-
-  .year-summary b {
-    font-size: 15px;
-  }
-
-  footer {
-    text-align: center;
-    color: #9aa6b4;
-    font-size: 10px;
-    padding: 22px 15px;
-  }
-
-  @media (min-width: 520px) {
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f253e" />
+  <title>Minha Escala Marítima</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#173653',
+              900: '#0f253e',
+              950: '#091829',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      padding: 20px 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overscroll-behavior-y: none;
     }
-    .app {
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 15px 50px #10243a18;
+    /* Animação suave para modais bottom-sheet */
+    .sheet-backdrop {
+      transition: opacity 0.22s ease;
     }
-  }
-</style>
+    .sheet-panel {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Calendário anual compacto */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      text-align: center;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 600;
+    }
+    .cal-day.workday { background: #d1fae5; color: #065f46; font-weight: 800; }
+    .cal-day.restday { background: #dbeafe; color: #1e40af; font-weight: 800; }
+    .dark .cal-day.workday { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+    .dark .cal-day.restday { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+    .cal-day.today { outline: 2px solid #f59e0b; outline-offset: -2px; }
+    .cal-day.outside { color: #94a3b8; opacity: 0.45; }
+    /* Ocultar scrollbar mantendo rolagem */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body>
-<div class="app">
-  <header>
-    <div class="top">
-      <div class="brand">⚓ Minha Escala Marítima</div>
-      <div class="avatar">🚢</div>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Container Mobile-First centralizado (~440px) -->
+  <div class="max-w-[440px] mx-auto min-h-screen bg-slate-50 dark:bg-slate-900 shadow-2xl relative flex flex-col">
+
+    <!-- ==================== TELA DE AUTENTICAÇÃO ==================== -->
+    <div id="authScreen" class="flex-1 flex flex-col justify-between p-6 bg-gradient-to-b from-navy-900 via-navy-800 to-slate-900 text-white">
+      <div class="pt-6">
+        <div class="flex items-center justify-between">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-300">
+            <i class="fa-solid fa-anchor"></i> Minha Escala Marítima
+          </div>
+          <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Alternar tema">
+            <i class="fa-solid fa-moon text-sm dark:hidden"></i>
+            <i class="fa-solid fa-sun text-sm hidden dark:inline"></i>
+          </button>
+        </div>
+
+        <h1 class="text-2xl font-extrabold mt-8 tracking-tight">Controle sua escala a bordo e em terra</h1>
+        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+          Sincronize seus embarques, folgas e calendário anual em tempo real com suporte offline.
+        </p>
+
+        <!-- Aviso caso firebaseConfig ainda não tenha sido preenchido -->
+        <div id="demoNotice" class="hidden mt-5 p-3 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-100 text-xs leading-relaxed">
+          <i class="fa-solid fa-circle-info mr-1"></i>
+          <strong>Modo demonstração local:</strong> adicione suas chaves do Firebase em <code class="bg-black/30 px-1 rounded">firebaseConfig</code> para ativar login e nuvem reais.
+        </div>
+      </div>
+
+      <!-- Card de Login / Cadastro -->
+      <div class="bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-3xl p-5 shadow-2xl mt-6">
+        <div class="flex bg-slate-100 dark:bg-slate-900/60 p-1 rounded-xl mb-5">
+          <button type="button" id="tabLoginBtn" onclick="setAuthMode('login')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm transition">
+            Entrar
+          </button>
+          <button type="button" id="tabRegisterBtn" onclick="setAuthMode('register')" class="flex-1 py-2 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 transition">
+            Criar conta
+          </button>
+        </div>
+
+        <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+          <div id="nameFieldWrap" class="hidden">
+            <label for="authName" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Seu nome</label>
+            <input id="authName" type="text" autocomplete="name" placeholder="Ex.: João Silva"
+              class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+
+          <div>
+            <label for="authEmail" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">E-mail</label>
+            <input id="authEmail" type="email" required autocomplete="username" placeholder="seu@email.com"
+              class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="authPassword" class="text-xs font-bold text-slate-600 dark:text-slate-300">Senha</label>
+              <button type="button" id="forgotBtn" onclick="handlePasswordReset()" class="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline">
+                Esqueci a senha
+              </button>
+            </div>
+            <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••"
+              class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+
+          <button type="submit" id="authSubmitBtn" class="w-full h-12 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-lg shadow-sky-600/25 transition flex items-center justify-center gap-2">
+            <span id="authSubmitLabel">Entrar na minha escala</span>
+            <i id="authSpinner" class="fa-solid fa-spinner fa-spin hidden"></i>
+          </button>
+        </form>
+
+        <button type="button" id="demoEnterBtn" onclick="enterDemoMode()" class="hidden w-full mt-3 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+          Testar em modo demonstração local
+        </button>
+      </div>
+
+      <p class="text-center text-[11px] text-slate-400 mt-5 pb-2">
+        PWA pronto para instalar no Android e iPhone
+      </p>
     </div>
-    <h1>Controle de embarque</h1>
-    <p class="sub">Acompanhe seus dias a bordo, descanso e próximo ciclo.</p>
-  </header>
 
-  <main>
-    <!-- Aviso inline (substitui alert()) -->
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <!-- ==================== APLICAÇÃO PRINCIPAL ==================== -->
+    <div id="appShell" class="hidden flex-1 flex flex-col pb-24">
 
-    <!-- Resumo do ciclo atual -->
-    <section class="status-card" aria-live="polite">
-      <div class="status-head">
-        <span class="eyebrow" id="statusLabel">Seu ciclo atual</span>
-        <span class="pill" id="statusPill">Aguardando dados</span>
-      </div>
-      <div class="bigdate" id="mainDate">Informe seu embarque</div>
-      <div class="muted" id="mainDescription">Preencha os dados abaixo para calcular sua previsão.</div>
+      <!-- Cabeçalho -->
+      <header class="bg-gradient-to-br from-navy-900 to-navy-800 text-white px-5 pt-6 pb-8 rounded-b-[28px] shadow-lg">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-sky-300 text-lg">
+              <i class="fa-solid fa-ship"></i>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-sky-300 font-bold">Minha Escala</div>
+              <div id="headerUserName" class="text-sm font-extrabold leading-tight">Marítimo</div>
+            </div>
+          </div>
 
-      <div class="metrics">
-        <div class="metric">
-          <span>Previsão de desembarque</span>
-          <strong id="disembarkMetric">—</strong>
-          <small id="workDaysMetric">—</small>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openInstallModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Instalar App">
+              <i class="fa-solid fa-download text-sm"></i>
+            </button>
+            <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Alternar tema">
+              <i class="fa-solid fa-moon text-sm dark:hidden"></i>
+              <i class="fa-solid fa-sun text-sm hidden dark:inline"></i>
+            </button>
+          </div>
         </div>
-        <div class="metric">
-          <span>Próximo embarque estimado</span>
-          <strong id="nextMetric">—</strong>
-          <small id="restDaysMetric">—</small>
-        </div>
-      </div>
 
-      <div class="progress-wrap">
-        <div class="progress-label">
-          <span id="progressCaption">Progresso do ciclo</span>
-          <b id="progressPercent">0%</b>
+        <div class="mt-4 flex items-center justify-between text-[11px] text-sky-200/90">
+          <span id="syncStatus" class="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Sincronizado
+          </span>
+          <span id="headerCycleLabel" class="font-semibold">Ciclo 45x45</span>
         </div>
-        <div class="bar">
-          <div class="work" id="workBar" style="width:0%"></div>
-          <div class="rest" id="restBar" style="width:0%"></div>
-        </div>
-        <div class="legend">
-          <span><i class="dot" style="background:#16845b"></i>Embarcado</span>
-          <span><i class="dot" style="background:#2677c9"></i>Descanso</span>
-        </div>
-      </div>
+      </header>
 
-      <div class="timeline">
-        <div class="phase">
-          <b id="workPhase">—</b>
-          <span>Período embarcado</span>
-        </div>
-        <div class="phase">
-          <b id="restPhase">—</b>
-          <span>Período de descanso</span>
-        </div>
-      </div>
-    </section>
+      <!-- Conteúdo das Abas -->
+      <main class="px-4 -mt-4 space-y-4 flex-1">
 
-    <!-- Configuração da escala -->
-    <h2 class="section-title">Configurar minha escala</h2>
-    <section class="panel">
-      <div class="formgrid">
-        <div class="field">
-          <label for="embark">Data do embarque</label>
-          <input type="date" id="embark">
-        </div>
-        <div class="field">
-          <label for="workDays">Dias embarcado</label>
-          <input type="number" id="workDays" min="1" max="365" value="45">
-        </div>
-        <div class="field">
-          <label for="restDays">Dias de descanso</label>
-          <input type="number" id="restDays" min="1" max="365" value="45">
-        </div>
-        <div class="field">
-          <label for="actualDisembark">Desembarque real (opcional)</label>
-          <input type="date" id="actualDisembark">
-        </div>
-      </div>
+        <!-- ABA: INÍCIO / STATUS -->
+        <section id="tab-home" class="tab-view space-y-4">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60">
+            <div class="flex items-center justify-between gap-2">
+              <span id="statusLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Seu ciclo atual</span>
+              <span id="statusPill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                Aguardando dados
+              </span>
+            </div>
 
-      <div class="field">
-        <label for="countRule">Como contar o período de embarque?</label>
-        <select id="countRule">
-          <option value="inclusive">O dia do embarque conta como dia 1</option>
-          <option value="next">A contagem começa no dia seguinte</option>
-        </select>
-        <div class="hint">A regra pode variar conforme o acordo ou critério da empresa. Ajuste conforme sua escala.</div>
-      </div>
+            <div id="mainDate" class="text-2xl font-extrabold mt-2 tracking-tight">Informe seu embarque</div>
+            <p id="mainDescription" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Configure as datas para calcular sua previsão automaticamente.
+            </p>
 
-      <div class="field">
-        <label for="restRule">Início do descanso</label>
-        <select id="restRule">
-          <option value="next">No dia seguinte ao desembarque</option>
-          <option value="same">No próprio dia do desembarque</option>
-        </select>
-      </div>
+            <div class="grid grid-cols-2 gap-2.5 mt-4">
+              <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/60 rounded-xl p-3">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Previsão desembarque</span>
+                <strong id="disembarkMetric" class="text-base font-extrabold block mt-1">—</strong>
+                <small id="workDaysMetric" class="text-[10px] text-slate-400 block mt-0.5">—</small>
+              </div>
+              <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/60 rounded-xl p-3">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Próximo embarque</span>
+                <strong id="nextMetric" class="text-base font-extrabold block mt-1">—</strong>
+                <small id="restDaysMetric" class="text-[10px] text-slate-400 block mt-0.5">—</small>
+              </div>
+            </div>
 
-      <button class="primary" id="calculate">Calcular minha escala</button>
-      <div class="hint">As datas são estimativas. Se o desembarque real for informado, ele será usado para calcular o descanso e o próximo embarque.</div>
-    </section>
+            <div class="mt-4">
+              <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-1.5">
+                <span>Progresso do período embarcado</span>
+                <strong id="progressPercent" class="text-slate-800 dark:text-slate-200">0%</strong>
+              </div>
+              <div class="h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden flex">
+                <div id="workBar" class="bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+                <div id="restBar" class="bg-sky-500 transition-all duration-300" style="width:0%"></div>
+              </div>
+              <div class="flex gap-4 mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-emerald-500"></i>Embarcado</span>
+                <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-sky-500"></i>Descanso</span>
+              </div>
+            </div>
 
-    <!-- Calendário anual -->
-    <h2 class="section-title">Calendário anual de previsão</h2>
-    <section class="panel">
-      <div class="year-controls">
-        <button id="prevYear" aria-label="Ano anterior">‹</button>
-        <strong id="calendarYear">2026</strong>
-        <button id="nextYear" aria-label="Próximo ano">›</button>
-      </div>
-      <div class="calendar" id="yearCalendar"></div>
-      <div class="calendar-legend">
-        <span class="legend-chip"><i style="background:#16845b"></i>Embarcado</span>
-        <span class="legend-chip"><i style="background:#2677c9"></i>Descanso</span>
-        <span class="legend-chip"><i style="background:#e3a32c"></i>Hoje</span>
-      </div>
-      <div class="year-summary">
+            <div class="grid grid-cols-2 gap-2 mt-4">
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10">
+                <b id="workPhase" class="text-xs block text-emerald-900 dark:text-emerald-200">—</b>
+                <span class="text-[10px] text-emerald-700 dark:text-emerald-400">Período embarcado</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-sky-50/70 dark:bg-sky-500/10">
+                <b id="restPhase" class="text-xs block text-sky-900 dark:text-sky-200">—</b>
+                <span class="text-[10px] text-sky-700 dark:text-sky-400">Período de descanso</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Configuração rápida da escala -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60">
+            <h2 class="text-sm font-extrabold mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-sky-500"></i> Configurar minha escala
+            </h2>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="embark" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Data do embarque</label>
+                <input type="date" id="embark" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+              <div>
+                <label for="actualDisembark" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Desembarque real</label>
+                <input type="date" id="actualDisembark" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+              <div>
+                <label for="workDays" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Dias embarcado</label>
+                <input type="number" id="workDays" min="1" max="365" value="45" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+              <div>
+                <label for="restDays" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Dias de descanso</label>
+                <input type="number" id="restDays" min="1" max="365" value="45" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 mt-3">
+              <div>
+                <label for="countRule" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Como contar o embarque?</label>
+                <select id="countRule" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
+                  <option value="inclusive">O dia do embarque conta como dia 1</option>
+                  <option value="next">A contagem começa no dia seguinte</option>
+                </select>
+              </div>
+              <div>
+                <label for="restRule" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Início do descanso</label>
+                <select id="restRule" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
+                  <option value="next">No dia seguinte ao desembarque</option>
+                  <option value="same">No próprio dia do desembarque</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" onclick="calculateAndSaveConfig()" class="w-full mt-3.5 h-11 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-600/20 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-calculator"></i> Calcular e salvar escala
+            </button>
+          </div>
+        </section>
+
+        <!-- ABA: CALENDÁRIO ANUAL -->
+        <section id="tab-calendar" class="tab-view hidden space-y-4">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60">
+            <div class="flex items-center justify-between mb-3">
+              <button type="button" onclick="changeYear(-1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-sm font-bold" aria-label="Ano anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <strong id="calendarYear" class="text-base font-extrabold">2026</strong>
+              <button type="button" onclick="changeYear(1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-sm font-bold" aria-label="Próximo ano">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+
+            <div id="yearCalendar" class="cal-grid"></div>
+
+            <div class="flex flex-wrap gap-3 text-[10px] text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60">
+              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></i>Embarcado</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-sky-500 inline-block"></i>Descanso</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-amber-500 inline-block"></i>Hoje</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-3">
+              <div class="bg-slate-50 dark:bg-slate-900/60 rounded-xl p-3">
+                <small class="text-[10px] text-slate-500 dark:text-slate-400 block">Dias embarcado no ano</small>
+                <b id="yearWork" class="text-sm font-extrabold">—</b>
+              </div>
+              <div class="bg-slate-50 dark:bg-slate-900/60 rounded-xl p-3">
+                <small class="text-[10px] text-slate-500 dark:text-slate-400 block">Dias de descanso no ano</small>
+                <b id="yearRest" class="text-sm font-extrabold">—</b>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABA: HISTÓRICO -->
+        <section id="tab-history" class="tab-view hidden space-y-4">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-extrabold flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-sky-500"></i> Histórico de embarques
+              </h2>
+              <button type="button" onclick="confirmClearHistory()" class="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline">
+                Limpar tudo
+              </button>
+            </div>
+            <div id="historyList" class="divide-y divide-slate-100 dark:divide-slate-700/60">
+              <p class="text-xs text-slate-400 py-4 text-center">Nenhum embarque salvo ainda.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABA: CONTA / CONFIGURAÇÕES -->
+        <section id="tab-account" class="tab-view hidden space-y-4">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-user-astronaut"></i>
+              </div>
+              <div class="min-w-0">
+                <div id="accountNameDisplay" class="text-sm font-extrabold truncate">Marítimo</div>
+                <div id="accountEmailDisplay" class="text-xs text-slate-500 dark:text-slate-400 truncate">—</div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-700/60 space-y-2.5">
+              <label for="profileNameInput" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">Alterar nome de exibição</label>
+              <div class="flex gap-2">
+                <input id="profileNameInput" type="text" placeholder="Seu nome" class="flex-1 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <button type="button" onclick="saveProfileName()" class="px-4 h-10 rounded-xl bg-sky-600 text-white text-xs font-bold">Salvar</button>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-700/60 space-y-2">
+              <button type="button" onclick="openInstallModal()" class="w-full h-11 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs font-bold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-mobile-screen-button"></i> Instalar aplicativo no celular
+              </button>
+              <button type="button" onclick="toggleTheme()" class="w-full h-11 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs font-bold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-circle-half-stroke"></i> Alternar tema Claro / Escuro
+              </button>
+              <button type="button" onclick="handleLogout()" class="w-full h-11 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-right-from-bracket"></i> Sair da conta
+              </button>
+            </div>
+          </div>
+
+          <p class="text-center text-[10px] text-slate-400 px-2">
+            UID: <span id="accountUidDisplay">—</span>
+          </p>
+        </section>
+      </main>
+
+      <!-- Barra de Navegação Inferior com Botão Central (+) -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-3 py-2 flex items-center justify-around z-30">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-1 text-sky-600 dark:text-sky-400 text-[10px] font-bold w-14">
+          <i class="fa-solid fa-house text-base"></i>
+          <span>Início</span>
+        </button>
+        <button type="button" data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[10px] font-bold w-14">
+          <i class="fa-solid fa-calendar-days text-base"></i>
+          <span>Calendário</span>
+        </button>
+
+        <!-- Botão Central (+) -->
+        <button type="button" onclick="openAddTripModal()" aria-label="Novo embarque" class="-mt-7 w-14 h-14 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white shadow-xl shadow-sky-600/35 flex items-center justify-center text-xl transition active:scale-95">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+
+        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[10px] font-bold w-14">
+          <i class="fa-solid fa-clock-rotate-left text-base"></i>
+          <span>Histórico</span>
+        </button>
+        <button type="button" data-tab="account" onclick="switchTab('account')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[10px] font-bold w-14">
+          <i class="fa-solid fa-user text-base"></i>
+          <span>Conta</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL BOTTOM-SHEET: SALVAR EMBARQUE ==================== -->
+  <div id="addTripModal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeModal('addTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
+    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-slate-800 rounded-t-3xl p-5 shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
+      <h3 class="text-base font-extrabold mb-1">Salvar embarque no histórico</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Registra o ciclo atual calculado na sua conta.</p>
+
+      <div class="space-y-3">
         <div>
-          <small>Dias embarcado no ano</small>
-          <b id="yearWork">—</b>
+          <label for="modalVessel" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Embarcação (opcional)</label>
+          <input id="modalVessel" type="text" placeholder="Ex.: PSV Ocean, Navio Graneleiro..." class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
-        <div>
-          <small>Dias de descanso no ano</small>
-          <b id="yearRest">—</b>
-        </div>
-      </div>
-      <div class="hint">O calendário projeta os ciclos continuamente a partir do embarque inicial. Quando você informar o desembarque real, a projeção dos ciclos seguintes será recalculada.</div>
-    </section>
-
-    <!-- Histórico local -->
-    <h2 class="section-title">Histórico de embarques</h2>
-    <section class="panel">
-      <div class="field">
-        <label for="vessel">Embarcação (opcional)</label>
-        <input id="vessel" type="text" placeholder="Ex.: Navio / PSV / Graneleiro">
-      </div>
-      <button class="secondary" id="saveTrip" style="width:100%">Salvar este embarque no histórico</button>
-      <div id="history"><div class="empty">Nenhum embarque salvo neste aparelho.</div></div>
-      <button class="danger" id="clearHistory" style="width:100%;margin-top:12px">Limpar histórico</button>
-
-      <!-- Confirmação inline (substitui confirm()) -->
-      <div id="confirmClear" class="confirm-box">
-        <p>Deseja apagar todo o histórico salvo neste aparelho?</p>
-        <div class="confirm-actions">
-          <button type="button" class="secondary" id="cancelClear" style="height:38px">Cancelar</button>
-          <button type="button" class="danger" id="confirmClearBtn" style="height:38px">Apagar tudo</button>
+        <div id="modalTripSummary" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 text-xs text-slate-600 dark:text-slate-300"></div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Cancelar</button>
+          <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-11 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Salvar agora</button>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <p class="note">Este sistema salva os dados somente neste navegador/aparelho. Pronto para hospedagem estática no GitHub + Cloudflare Pages com suporte offline via Service Worker.</p>
-  </main>
+  <!-- ==================== MODAL BOTTOM-SHEET: INSTALAÇÃO PWA ==================== -->
+  <div id="installModal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeModal('installModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
+    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-slate-800 rounded-t-3xl p-5 shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
+      <h3 class="text-base font-extrabold mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-mobile-screen text-sky-500"></i> Instalar no celular
+      </h3>
 
-  <footer>MINHA ESCALA MARÍTIMA • PWA OFFLINE</footer>
-</div>
+      <button type="button" id="pwaInstallBtn" onclick="triggerAndroidInstall()" class="hidden w-full mb-3 h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2">
+        <i class="fa-solid fa-download"></i> Instalar App agora (Android)
+      </button>
 
-<script>
-  const $ = (id) => document.getElementById(id);
-  const fmt = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  const parse = (v) => {
-    if (!v) return null;
-    const [y, m, d] = v.split('-').map(Number);
-    return new Date(y, m - 1, d, 12);
-  };
-  const add = (d, n) => {
-    const x = new Date(d);
-    x.setDate(x.getDate() + n);
-    return x;
-  };
-  const diff = (a, b) => Math.floor((b - a) / 86400000);
+      <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60">
+          <strong class="block mb-1 text-slate-800 dark:text-white"><i class="fa-brands fa-android text-emerald-500 mr-1"></i> Android (Chrome)</strong>
+          Toque no menu <strong>⋮</strong> (canto superior direito) e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60">
+          <strong class="block mb-1 text-slate-800 dark:text-white"><i class="fa-brands fa-apple mr-1"></i> iPhone (Safari)</strong>
+          Toque no ícone <strong>Compartilhar</strong> (quadrado com seta para cima) e selecione <strong>"Adicionar à Tela de Início"</strong>.
+        </div>
+      </div>
 
-  let current = null;
-  let toastTimer = null;
+      <button type="button" onclick="closeModal('installModal')" class="w-full mt-4 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Fechar</button>
+    </div>
+  </div>
 
-  // Exibe mensagens na tela sem usar alert()
-  function showToast(msg, type = 'error') {
-    const el = $('toast');
-    el.textContent = msg;
-    el.className = 'toast show ' + type;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      el.classList.remove('show');
-    }, 3500);
-  }
+  <!-- ==================== MODAL BOTTOM-SHEET: CONFIRMAR EXCLUSÃO ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeModal('confirmModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
+    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-slate-800 rounded-t-3xl p-5 shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
+      <h3 class="text-base font-extrabold mb-1">Limpar todo o histórico?</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Esta ação remove todos os embarques salvos da sua conta.</p>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('confirmModal')" class="flex-1 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Cancelar</button>
+        <button type="button" onclick="clearAllHistory()" class="flex-1 h-11 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Sim, apagar</button>
+      </div>
+    </div>
+  </div>
 
-  function calculate() {
-    const embark = parse($('embark').value);
-    const work = Number($('workDays').value);
-    const rest = Number($('restDays').value);
+  <!-- Toast discreto -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-20 opacity-0 pointer-events-none z-[100] bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl transition-all duration-200 max-w-[90vw] text-center"></div>
 
-    if (!embark || !Number.isInteger(work) || work < 1 || !Number.isInteger(rest) || rest < 1) {
-      showToast('Informe uma data de embarque e períodos válidos.', 'error');
-      return;
-    }
+  <!-- ==================== SCRIPT MODULAR (ES + FIREBASE v11.6.1) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      updateProfile,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      initializeFirestore,
+      persistentLocalCache,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const rule = $('countRule').value;
-    const restRule = $('restRule').value;
-    const real = parse($('actualDisembark').value);
-    const predicted = add(embark, rule === 'inclusive' ? work - 1 : work);
-    const end = real || predicted;
-    const restStart = add(end, restRule === 'same' ? 0 : 1);
-    const next = add(restStart, rest - 1);
+    // Substitua pelas chaves do seu projeto Firebase ao publicar no GitHub + Cloudflare Pages
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : {
+          apiKey: "",
+          authDomain: "",
+          projectId: "",
+          storageBucket: "",
+          messagingSenderId: "",
+          appId: ""
+        };
 
-    const today = new Date();
-    today.setHours(12, 0, 0, 0);
+    const HAS_FIREBASE = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+    const STORAGE_EMAIL_KEY = 'escala_last_email';
+    const STORAGE_THEME_KEY = 'escala_theme';
+    const userStorageKey = (uid) => `escala_db_${uid}`;
 
-    const isWorking = today >= embark && today <= end;
-    const isRest = today >= restStart && today <= next;
-    const elapsed = Math.max(0, Math.min(work, diff(embark, today) + (rule === 'inclusive' ? 1 : 0)));
-    const pct = Math.max(0, Math.min(100, Math.round((elapsed / work) * 100)));
+    const todayISO = () => {
+      const n = new Date();
+      return [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-');
+    };
 
-    current = { embark, work, rest, predicted, real, end, restStart, next, rule, restRule };
+    const DEFAULT_DB = {
+      nome: 'Marítimo',
+      email: '',
+      atualizadoEm: Date.now(),
+      config: {
+        embark: todayISO(),
+        workDays: 45,
+        restDays: 45,
+        actualDisembark: '',
+        countRule: 'inclusive',
+        restRule: 'next'
+      },
+      trips: []
+    };
 
-    $('statusLabel').textContent = real ? 'Desembarque confirmado' : 'Seu ciclo atual';
-    $('statusPill').textContent = isWorking
-      ? 'Embarcado'
-      : isRest
-      ? 'Em descanso'
-      : today < embark
-      ? 'Embarque futuro'
-      : 'Previsão calculada';
-    $('mainDate').textContent = isWorking
-      ? 'Você está embarcado'
-      : isRest
-      ? 'Você está de descanso'
-      : 'Seu próximo ciclo';
-    $('mainDescription').textContent = real
-      ? 'Cálculo atualizado com a data real de desembarque.'
-      : 'Previsão calculada a partir da data informada de embarque.';
-    $('disembarkMetric').textContent = fmt(predicted);
-    $('workDaysMetric').textContent = real
-      ? 'Previsão original (desembarque real informado)'
-      : work + ' dias de embarque';
-    $('nextMetric').textContent = fmt(next);
-    $('restDaysMetric').textContent = rest + ' dias de descanso';
-    $('progressCaption').textContent = 'Progresso do período embarcado';
-    $('progressPercent').textContent = pct + '%';
-    $('workBar').style.width = pct + '%';
-    $('restBar').style.width = (100 - pct) + '%';
-    $('workPhase').textContent = fmt(embark) + ' – ' + fmt(end);
-    $('restPhase').textContent = fmt(restStart) + ' – ' + fmt(next);
+    let app = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let userData = structuredClone(DEFAULT_DB);
+    let unsubscribeDoc = null;
+    let authMode = 'login';
+    let currentCalc = null;
+    let calendarYear = new Date().getFullYear();
+    let toastTimer = null;
+    let deferredPrompt = null;
 
-    renderYearCalendar();
-  }
-
-  let calendarYear = new Date().getFullYear();
-
-  function renderYearCalendar() {
-    if (!current) return;
-    $('calendarYear').textContent = calendarYear;
-    const root = $('yearCalendar');
-    root.innerHTML = '';
-
-    const monthNames = [
-      'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
-    ];
-    const weekdays = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
-    let workCount = 0;
-    let restCount = 0;
-
-    const today = new Date();
-    today.setHours(12, 0, 0, 0);
-
-    const cycleStart = current.embark;
-    const workLen = current.work;
-    const restLen = current.rest;
-    const workOffset = current.rule === 'inclusive' ? 0 : 1;
-    const firstWork = add(cycleStart, workOffset);
-    const restOffset = current.restRule === 'same' ? 0 : 1;
-    const actualEnd = current.real || null;
-    const anchorEnd = actualEnd || add(cycleStart, current.rule === 'inclusive' ? workLen - 1 : workLen);
-    const anchorRestStart = add(anchorEnd, restOffset);
-    const cycleLen = workLen + restLen;
-
-    function phaseFor(date) {
-      if (date < cycleStart) return 'outside';
-      if (date < firstWork) return 'outside';
-      if (actualEnd && date >= actualEnd && date < anchorRestStart) return 'work';
-      if (actualEnd && date >= anchorRestStart) {
-        const offset = diff(anchorRestStart, date);
-        return offset % cycleLen < restLen ? 'rest' : 'work';
+    if (HAS_FIREBASE) {
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = initializeFirestore(app, {
+          localCache: persistentLocalCache(),
+          experimentalForceLongPolling: true
+        });
+      } catch (err) {
+        console.error('Erro ao inicializar Firebase:', err);
       }
-      const offset = diff(firstWork, date);
-      const pos = ((offset % cycleLen) + cycleLen) % cycleLen;
-      return pos < workLen ? 'work' : 'rest';
     }
 
-    for (let m = 0; m < 12; m++) {
-      const box = document.createElement('div');
-      box.className = 'month';
-
-      const name = document.createElement('div');
-      name.className = 'month-name';
-      name.textContent = monthNames[m];
-      box.appendChild(name);
-
-      const days = document.createElement('div');
-      days.className = 'days';
-
-      weekdays.forEach((w) => {
-        const e = document.createElement('div');
-        e.className = 'weekday';
-        e.textContent = w;
-        days.appendChild(e);
-      });
-
-      const first = new Date(calendarYear, m, 1, 12);
-      const offset = first.getDay();
-      const count = new Date(calendarYear, m + 1, 0, 12).getDate();
-
-      for (let k = 0; k < offset; k++) {
-        const e = document.createElement('div');
-        e.className = 'day outside';
-        days.appendChild(e);
-      }
-
-      for (let d = 1; d <= count; d++) {
-        const date = new Date(calendarYear, m, d, 12);
-        const phase = phaseFor(date);
-        const e = document.createElement('div');
-        e.className = 'day ' + (phase === 'work' ? 'workday' : phase === 'rest' ? 'restday' : 'outside');
-        if (date.toDateString() === today.toDateString()) e.classList.add('today');
-        e.textContent = d;
-        e.title = fmt(date) + (phase === 'work' ? ' • Embarcado' : phase === 'rest' ? ' • Descanso' : ' • Sem previsão');
-        if (phase === 'work') workCount++;
-        if (phase === 'rest') restCount++;
-        days.appendChild(e);
-      }
-
-      box.appendChild(days);
-      root.appendChild(box);
-    }
-
-    $('yearWork').textContent = workCount + ' dias';
-    $('yearRest').textContent = restCount + ' dias';
-  }
-
-  $('prevYear').addEventListener('click', () => {
-    calendarYear--;
-    renderYearCalendar();
-  });
-
-  $('nextYear').addEventListener('click', () => {
-    calendarYear++;
-    renderYearCalendar();
-  });
-
-  function getHistory() {
-    try {
-      return JSON.parse(localStorage.getItem('maritimeTrips') || '[]');
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({
+    // ==================== UTILITÁRIOS ====================
+    const $ = (id) => document.getElementById(id);
+    const escapeHTML = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
-  }
-
-  function renderHistory() {
-    const items = getHistory();
-    const el = $('history');
-    if (!items.length) {
-      el.innerHTML = '<div class="empty">Nenhum embarque salvo neste aparelho.</div>';
-      return;
-    }
-    el.innerHTML = items.map((x, i) => `
-      <div class="history-item">
-        <div>
-          <strong>${escapeHtml(x.vessel || 'Embarque')}</strong>
-          <span>${x.embark} → ${x.disembark}</span><br>
-          <span class="muted">${x.work}x${x.rest}</span>
-        </div>
-        <button class="danger" style="height:32px;padding:0 10px" onclick="removeTrip(${i})">Excluir</button>
-      </div>
-    `).join('');
-  }
-
-  window.removeTrip = (i) => {
-    const a = getHistory();
-    a.splice(i, 1);
-    localStorage.setItem('maritimeTrips', JSON.stringify(a));
-    renderHistory();
-    showToast('Embarque removido do histórico.', 'info');
-  };
-
-  $('calculate').addEventListener('click', calculate);
-
-  $('saveTrip').addEventListener('click', () => {
-    if (!current) {
-      calculate();
-      if (!current) return;
-    }
-    const vessel = $('vessel').value.trim();
-    const item = {
-      vessel,
-      embark: fmt(current.embark),
-      disembark: fmt(current.real || current.predicted),
-      work: current.work,
-      rest: current.rest
+    const fmtDate = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    const parseDate = (v) => {
+      if (!v) return null;
+      const [y, m, d] = v.split('-').map(Number);
+      return new Date(y, m - 1, d, 12);
     };
-    const a = getHistory();
-    a.unshift(item);
-    localStorage.setItem('maritimeTrips', JSON.stringify(a));
-    renderHistory();
-    showToast('Embarque salvo no histórico!', 'success');
-  });
+    const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const diffDays = (a, b) => Math.floor((b - a) / 86400000);
 
-  // Fluxo de confirmação inline para limpar histórico
-  $('clearHistory').addEventListener('click', () => {
-    if (!getHistory().length) {
-      showToast('O histórico já está vazio.', 'info');
-      return;
+    function showToast(msg, type = 'info') {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = 'fixed top-4 left-1/2 -translate-x-1/2 opacity-100 translate-y-0 z-[100] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl transition-all duration-200 max-w-[90vw] text-center ' +
+        (type === 'error' ? 'bg-rose-600' : type === 'success' ? 'bg-emerald-600' : 'bg-slate-900 dark:bg-slate-700');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-20');
+      }, 3200);
     }
-    $('confirmClear').classList.add('show');
-  });
 
-  $('cancelClear').addEventListener('click', () => {
-    $('confirmClear').classList.remove('show');
-  });
-
-  $('confirmClearBtn').addEventListener('click', () => {
-    localStorage.removeItem('maritimeTrips');
-    $('confirmClear').classList.remove('show');
-    renderHistory();
-    showToast('Histórico limpo com sucesso.', 'info');
-  });
-
-  // Inicialização padrão com a data de hoje
-  const now = new Date();
-  $('embark').value = [
-    now.getFullYear(),
-    String(now.getMonth() + 1).padStart(2, '0'),
-    String(now.getDate()).padStart(2, '0')
-  ].join('-');
-
-  renderHistory();
-  calculate();
-
-  // Registro do Service Worker (regra do guia: atualização e cache offline)
-  window.addEventListener('load', () => {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker
-        .register('./sw.js?v=1')
-        .then((reg) => reg.update())
-        .catch(() => {});
+    // ==================== TEMA CLARO / ESCURO ====================
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      if (theme === 'dark') root.classList.add('dark');
+      else root.classList.remove('dark');
+      try { localStorage.setItem(STORAGE_THEME_KEY, theme); } catch {}
     }
-  });
-</script>
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    // ==================== NAVEGAÇÃO & MODAIS ====================
+    function switchTab(name) {
+      document.querySelectorAll('.tab-view').forEach((s) => s.classList.add('hidden'));
+      $('tab-' + name)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === name;
+        btn.classList.toggle('text-sky-600', active);
+        btn.classList.toggle('dark:text-sky-400', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+      if (name === 'calendar') renderYearCalendar();
+    }
+
+    function closeModal(id) {
+      $(id)?.classList.add('hidden');
+    }
+
+    function openAddTripModal() {
+      if (!currentCalc) calculateScale();
+      if (!currentCalc) return;
+      $('modalTripSummary').innerHTML = `
+        <strong>Período:</strong> ${escapeHTML(fmtDate(currentCalc.embark))} → ${escapeHTML(fmtDate(currentCalc.real || currentCalc.predicted))}<br/>
+        <strong>Escala:</strong> ${escapeHTML(currentCalc.work)}x${escapeHTML(currentCalc.rest)}
+      `;
+      $('addTripModal').classList.remove('hidden');
+    }
+
+    function openInstallModal() {
+      $('installModal').classList.remove('hidden');
+    }
+
+    function confirmClearHistory() {
+      if (!userData.trips?.length) {
+        showToast('O histórico já está vazio.');
+        return;
+      }
+      $('confirmModal').classList.remove('hidden');
+    }
+
+    // ==================== AUTENTICAÇÃO ====================
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      $('nameFieldWrap').classList.toggle('hidden', !isReg);
+      $('forgotBtn').classList.toggle('hidden', isReg);
+      $('authSubmitLabel').textContent = isReg ? 'Criar minha conta' : 'Entrar na minha escala';
+      $('authPassword').setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
+
+      $('tabLoginBtn').className = !isReg
+        ? 'flex-1 py-2 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm transition'
+        : 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 transition';
+      $('tabRegisterBtn').className = isReg
+        ? 'flex-1 py-2 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm transition'
+        : 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 transition';
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (!HAS_FIREBASE || !auth) {
+        enterDemoMode();
+        return;
+      }
+
+      const email = $('authEmail').value.trim();
+      const password = $('authPassword').value;
+      const name = $('authName').value.trim();
+
+      $('authSpinner').classList.remove('hidden');
+      $('authSubmitBtn').disabled = true;
+
+      try {
+        try { localStorage.setItem(STORAGE_EMAIL_KEY, email); } catch {}
+        if (authMode === 'register') {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) await updateProfile(cred.user, { displayName: name });
+          showToast('Conta criada com sucesso!', 'success');
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          showToast('Bem-vindo de volta!', 'success');
+        }
+      } catch (err) {
+        const msg = err.code === 'auth/invalid-credential' ? 'E-mail ou senha incorretos.'
+          : err.code === 'auth/email-already-in-use' ? 'Este e-mail já está cadastrado.'
+          : err.code === 'auth/weak-password' ? 'A senha deve ter pelo menos 6 caracteres.'
+          : 'Erro ao autenticar. Verifique sua conexão.';
+        showToast(msg, 'error');
+      } finally {
+        $('authSpinner').classList.add('hidden');
+        $('authSubmitBtn').disabled = false;
+      }
+    }
+
+    async function handlePasswordReset() {
+      const email = $('authEmail').value.trim();
+      if (!email) {
+        showToast('Digite seu e-mail acima primeiro.', 'error');
+        return;
+      }
+      if (!HAS_FIREBASE || !auth) {
+        showToast('Configure o Firebase para redefinir senha.');
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast('E-mail de redefinição enviado!', 'success');
+      } catch {
+        showToast('Não foi possível enviar o e-mail.', 'error');
+      }
+    }
+
+    async function handleLogout() {
+      if (unsubscribeDoc) { unsubscribeDoc(); unsubscribeDoc = null; }
+      currentUser = null;
+      if (HAS_FIREBASE && auth) {
+        try { await signOut(auth); } catch {}
+      }
+      $('appShell').classList.add('hidden');
+      $('authScreen').classList.remove('hidden');
+      showToast('Você saiu da sua conta.');
+    }
+
+    function enterDemoMode() {
+      currentUser = { uid: 'demo-local', email: 'demo@local', displayName: 'Usuário Demo', isDemo: true };
+      $('authScreen').classList.add('hidden');
+      $('appShell').classList.remove('hidden');
+      loadLocalThenRender(currentUser.uid);
+      $('syncStatus').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Modo local';
+    }
+
+    // ==================== SINCRONIZAÇÃO (LOCAL -> GETDOC 10s -> ONSNAPSHOT -> SETDOC) ====================
+    function loadLocalThenRender(uid) {
+      try {
+        const cached = localStorage.getItem(userStorageKey(uid));
+        if (cached) userData = { ...structuredClone(DEFAULT_DB), ...JSON.parse(cached) };
+        else userData = structuredClone(DEFAULT_DB);
+      } catch {
+        userData = structuredClone(DEFAULT_DB);
+      }
+      applyUserDataToUI();
+    }
+
+    async function saveUserData(patch = {}) {
+      if (!currentUser) return;
+      userData = { ...userData, ...patch, atualizadoEm: Date.now() };
+      try { localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(userData)); } catch {}
+
+      if (currentUser.isDemo || !db) return;
+      try {
+        const ref = doc(db, 'usuarios', currentUser.uid);
+        await setDoc(ref, userData, { merge: true });
+      } catch (err) {
+        console.error('Erro ao salvar no Firestore:', err);
+        showToast('Salvo localmente (sem conexão).', 'info');
+      }
+    }
+
+    function getDocWithTimeout(ref, ms = 10000) {
+      return Promise.race([
+        getDoc(ref),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
+      ]);
+    }
+
+    async function syncUserFromCloud(user) {
+      loadLocalThenRender(user.uid);
+      const ref = doc(db, 'usuarios', user.uid);
+
+      try {
+        const snap = await getDocWithTimeout(ref, 10000);
+        if (snap.exists()) {
+          userData = { ...structuredClone(DEFAULT_DB), ...snap.data() };
+          try { localStorage.setItem(userStorageKey(user.uid), JSON.stringify(userData)); } catch {}
+          applyUserDataToUI();
+        } else {
+          userData = {
+            ...structuredClone(DEFAULT_DB),
+            nome: user.displayName || 'Marítimo',
+            email: user.email || ''
+          };
+          await setDoc(ref, userData, { merge: true });
+          applyUserDataToUI();
+        }
+      } catch (err) {
+        console.warn('Leitura inicial falhou ou expirou (usando cache local):', err);
+      }
+
+      if (unsubscribeDoc) unsubscribeDoc();
+      unsubscribeDoc = onSnapshot(
+        ref,
+        (snap) => {
+          if (snap.exists()) {
+            userData = { ...structuredClone(DEFAULT_DB), ...snap.data() };
+            try { localStorage.setItem(userStorageKey(user.uid), JSON.stringify(userData)); } catch {}
+            applyUserDataToUI();
+            $('syncStatus').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Sincronizado';
+          }
+        },
+        (err) => {
+          console.error('Erro no onSnapshot:', err);
+          $('syncStatus').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Offline';
+        }
+      );
+    }
+
+    // ==================== RENDERIZAÇÃO & CÁLCULO ====================
+    function applyUserDataToUI() {
+      const nome = userData.nome || currentUser?.displayName || 'Marítimo';
+      const email = userData.email || currentUser?.email || '';
+      $('headerUserName').textContent = nome;
+      $('accountNameDisplay').textContent = nome;
+      $('accountEmailDisplay').textContent = email;
+      $('accountUidDisplay').textContent = currentUser?.uid || '—';
+      $('profileNameInput').value = nome;
+
+      const cfg = userData.config || DEFAULT_DB.config;
+      $('embark').value = cfg.embark || todayISO();
+      $('workDays').value = cfg.workDays || 45;
+      $('restDays').value = cfg.restDays || 45;
+      $('actualDisembark').value = cfg.actualDisembark || '';
+      $('countRule').value = cfg.countRule || 'inclusive';
+      $('restRule').value = cfg.restRule || 'next';
+      $('headerCycleLabel').textContent = `Ciclo ${cfg.workDays || 45}x${cfg.restDays || 45}`;
+
+      calculateScale();
+      renderHistory();
+    }
+
+    function calculateScale() {
+      const embark = parseDate($('embark').value);
+      const work = Number($('workDays').value);
+      const rest = Number($('restDays').value);
+      if (!embark || !Number.isInteger(work) || work < 1 || !Number.isInteger(rest) || rest < 1) {
+        return;
+      }
+
+      const rule = $('countRule').value;
+      const restRule = $('restRule').value;
+      const real = parseDate($('actualDisembark').value);
+      const predicted = addDays(embark, rule === 'inclusive' ? work - 1 : work);
+      const end = real || predicted;
+      const restStart = addDays(end, restRule === 'same' ? 0 : 1);
+      const next = addDays(restStart, rest - 1);
+
+      const today = new Date();
+      today.setHours(12, 0, 0, 0);
+      const isWorking = today >= embark && today <= end;
+      const isRest = today >= restStart && today <= next;
+      const elapsed = Math.max(0, Math.min(work, diffDays(embark, today) + (rule === 'inclusive' ? 1 : 0)));
+      const pct = Math.max(0, Math.min(100, Math.round((elapsed / work) * 100)));
+
+      currentCalc = { embark, work, rest, predicted, real, end, restStart, next, rule, restRule };
+
+      $('statusLabel').textContent = real ? 'Desembarque confirmado' : 'Seu ciclo atual';
+      $('statusPill').textContent = isWorking ? 'Embarcado' : isRest ? 'Em descanso' : today < embark ? 'Embarque futuro' : 'Previsão';
+      $('mainDate').textContent = isWorking ? 'Você está embarcado' : isRest ? 'Você está de descanso' : 'Seu próximo ciclo';
+      $('mainDescription').textContent = real ? 'Atualizado com a data real de desembarque.' : 'Previsão baseada na data informada.';
+      $('disembarkMetric').textContent = fmtDate(predicted);
+      $('workDaysMetric').textContent = real ? 'Previsão original' : `${work} dias embarcado`;
+      $('nextMetric').textContent = fmtDate(next);
+      $('restDaysMetric').textContent = `${rest} dias de descanso`;
+      $('progressPercent').textContent = `${pct}%`;
+      $('workBar').style.width = `${pct}%`;
+      $('restBar').style.width = `${100 - pct}%`;
+      $('workPhase').textContent = `${fmtDate(embark)} – ${fmtDate(end)}`;
+      $('restPhase').textContent = `${fmtDate(restStart)} – ${fmtDate(next)}`;
+
+      renderYearCalendar();
+    }
+
+    async function calculateAndSaveConfig() {
+      const embarkVal = $('embark').value;
+      const work = Number($('workDays').value);
+      const rest = Number($('restDays').value);
+      if (!embarkVal || !Number.isInteger(work) || work < 1 || !Number.isInteger(rest) || rest < 1) {
+        showToast('Informe data e períodos válidos.', 'error');
+        return;
+      }
+      const config = {
+        embark: embarkVal,
+        workDays: work,
+        restDays: rest,
+        actualDisembark: $('actualDisembark').value,
+        countRule: $('countRule').value,
+        restRule: $('restRule').value
+      };
+      calculateScale();
+      await saveUserData({ config });
+      showToast('Escala atualizada e salva!', 'success');
+    }
+
+    function changeYear(delta) {
+      calendarYear += delta;
+      renderYearCalendar();
+    }
+
+    function renderYearCalendar() {
+      if (!currentCalc) return;
+      $('calendarYear').textContent = calendarYear;
+      const root = $('yearCalendar');
+      root.innerHTML = '';
+
+      const monthNames = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+      const weekdays = ['D','S','T','Q','Q','S','S'];
+      let workCount = 0;
+      let restCount = 0;
+
+      const today = new Date(); today.setHours(12, 0, 0, 0);
+      const cycleStart = currentCalc.embark;
+      const workLen = currentCalc.work;
+      const restLen = currentCalc.rest;
+      const firstWork = addDays(cycleStart, currentCalc.rule === 'inclusive' ? 0 : 1);
+      const actualEnd = currentCalc.real || null;
+      const anchorEnd = actualEnd || addDays(cycleStart, currentCalc.rule === 'inclusive' ? workLen - 1 : workLen);
+      const anchorRestStart = addDays(anchorEnd, currentCalc.restRule === 'same' ? 0 : 1);
+      const cycleLen = workLen + restLen;
+
+      const phaseFor = (date) => {
+        if (date < cycleStart || date < firstWork) return 'outside';
+        if (actualEnd && date >= actualEnd && date < anchorRestStart) return 'work';
+        if (actualEnd && date >= anchorRestStart) {
+          return diffDays(anchorRestStart, date) % cycleLen < restLen ? 'rest' : 'work';
+        }
+        const offset = diffDays(firstWork, date);
+        const pos = ((offset % cycleLen) + cycleLen) % cycleLen;
+        return pos < workLen ? 'work' : 'rest';
+      };
+
+      for (let m = 0; m < 12; m++) {
+        const box = document.createElement('div');
+        box.className = 'p-2 rounded-xl border border-slate-100 dark:border-slate-700/60 bg-slate-50/60 dark:bg-slate-900/40';
+        box.innerHTML = `<div class="text-center text-[10px] font-extrabold uppercase text-slate-600 dark:text-slate-300 mb-1.5">${monthNames[m]}</div>`;
+        const days = document.createElement('div');
+        days.className = 'cal-days';
+        weekdays.forEach((w) => {
+          const el = document.createElement('div');
+          el.className = 'text-[8px] font-bold text-slate-400 pb-0.5';
+          el.textContent = w;
+          days.appendChild(el);
+        });
+        const first = new Date(calendarYear, m, 1, 12).getDay();
+        const total = new Date(calendarYear, m + 1, 0, 12).getDate();
+        for (let k = 0; k < first; k++) days.appendChild(document.createElement('div'));
+        for (let d = 1; d <= total; d++) {
+          const date = new Date(calendarYear, m, d, 12);
+          const phase = phaseFor(date);
+          const el = document.createElement('div');
+          el.className = 'cal-day ' + (phase === 'work' ? 'workday' : phase === 'rest' ? 'restday' : 'outside');
+          if (date.toDateString() === today.toDateString()) el.classList.add('today');
+          el.textContent = d;
+          if (phase === 'work') workCount++;
+          if (phase === 'rest') restCount++;
+          days.appendChild(el);
+        }
+        box.appendChild(days);
+        root.appendChild(box);
+      }
+      $('yearWork').textContent = `${workCount} dias`;
+      $('yearRest').textContent = `${restCount} dias`;
+    }
+
+    function renderHistory() {
+      const list = userData.trips || [];
+      const el = $('historyList');
+      if (!list.length) {
+        el.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">Nenhum embarque salvo ainda.</p>';
+        return;
+      }
+      el.innerHTML = list.map((t) => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <strong class="text-xs font-extrabold block truncate">${escapeHTML(t.vessel || 'Embarque')}</strong>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)}</span>
+            <span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700">${escapeHTML(t.work)}x${escapeHTML(t.rest)}</span>
+          </div>
+          <button type="button" onclick="deleteTrip('${escapeHTML(t.id)}')" class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs flex items-center justify-center shrink-0" aria-label="Excluir">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function saveCurrentTrip() {
+      if (!currentCalc) return;
+      const vessel = $('modalVessel').value.trim();
+      const newTrip = {
+        id: String(Date.now()),
+        vessel,
+        embark: fmtDate(currentCalc.embark),
+        disembark: fmtDate(currentCalc.real || currentCalc.predicted),
+        work: currentCalc.work,
+        rest: currentCalc.rest
+      };
+      const trips = [newTrip, ...(userData.trips || [])];
+      $('modalVessel').value = '';
+      closeModal('addTripModal');
+      await saveUserData({ trips });
+      renderHistory();
+      switchTab('history');
+      showToast('Embarque salvo!', 'success');
+    }
+
+    async function deleteTrip(id) {
+      const trips = (userData.trips || []).filter((t) => t.id !== id);
+      await saveUserData({ trips });
+      renderHistory();
+      showToast('Embarque removido.');
+    }
+
+    async function clearAllHistory() {
+      closeModal('confirmModal');
+      await saveUserData({ trips: [] });
+      renderHistory();
+      showToast('Histórico limpo.');
+    }
+
+    async function saveProfileName() {
+      const nome = $('profileNameInput').value.trim();
+      if (!nome) return;
+      if (HAS_FIREBASE && auth?.currentUser) {
+        try { await updateProfile(auth.currentUser, { displayName: nome }); } catch {}
+      }
+      await saveUserData({ nome });
+      applyUserDataToUI();
+      showToast('Nome atualizado!', 'success');
+    }
+
+    // ==================== PWA DINÂMICO (ÍCONE CANVAS + MANIFEST BLOB) ====================
+    function createAppIconDataURL(size) {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, size, size);
+      g.addColorStop(0, '#0f253e');
+      g.addColorStop(1, '#0284c7');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.22);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `bold ${size * 0.48}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('⚓', size / 2, size / 2 + size * 0.03);
+      return c.toDataURL('image/png');
+    }
+
+    function setupDynamicPWA() {
+      try {
+        const icon192 = createAppIconDataURL(192);
+        const icon512 = createAppIconDataURL(512);
+        const manifest = {
+          name: 'Minha Escala Marítima',
+          short_name: 'Escala Marítima',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#0f253e',
+          theme_color: '#0f253e',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png' },
+            { src: icon512, sizes: '512x512', type: 'image/png' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = icon192;
+        document.head.appendChild(appleIcon);
+      } catch (err) {
+        console.warn('PWA dinâmico indisponível:', err);
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        $('pwaInstallBtn').classList.remove('hidden');
+      });
+    }
+
+    async function triggerAndroidInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      $('pwaInstallBtn').classList.add('hidden');
+      closeModal('installModal');
+    }
+
+    // Expor funções para os atributos HTML (onclick / onsubmit)
+    Object.assign(window, {
+      toggleTheme,
+      setAuthMode,
+      handleAuthSubmit,
+      handlePasswordReset,
+      handleLogout,
+      enterDemoMode,
+      switchTab,
+      openAddTripModal,
+      openInstallModal,
+      closeModal,
+      confirmClearHistory,
+      calculateAndSaveConfig,
+      changeYear,
+      saveCurrentTrip,
+      deleteTrip,
+      clearAllHistory,
+      saveProfileName,
+      triggerAndroidInstall
+    });
+
+    // ==================== INICIALIZAÇÃO ====================
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+        if (savedTheme) applyTheme(savedTheme);
+        const lastEmail = localStorage.getItem(STORAGE_EMAIL_KEY);
+        if (lastEmail) $('authEmail').value = lastEmail;
+      } catch {}
+
+      setupDynamicPWA();
+
+      if (!HAS_FIREBASE || !auth) {
+        $('demoNotice').classList.remove('hidden');
+        $('demoEnterBtn').classList.remove('hidden');
+      } else {
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (user) {
+            $('authScreen').classList.add('hidden');
+            $('appShell').classList.remove('hidden');
+            syncUserFromCloud(user);
+          } else {
+            $('appShell').classList.add('hidden');
+            $('authScreen').classList.remove('hidden');
+          }
+        });
+      }
+
+      window.addEventListener('load', () => {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js?v=3').then((reg) => reg.update()).catch(() => {});
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
