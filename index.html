@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Minha Escala Marítima</title>
+<style>
+  :root {
+    --navy: #10243a;
+    --navy2: #173653;
+    --blue: #2677c9;
+    --cyan: #eaf4ff;
+    --green: #16845b;
+    --bg: #f3f6fa;
+    --text: #172638;
+    --muted: #718096;
+    --line: #e4eaf1;
+    --white: #fff;
+    --orange: #b96b13;
+    --danger: #b34b3d;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+  }
+
+  .app {
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    padding-bottom: 28px;
+  }
+
+  header {
+    background: linear-gradient(145deg, var(--navy), var(--navy2));
+    color: #fff;
+    padding: 25px 20px 27px;
+    border-radius: 0 0 25px 25px;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b9d5ed;
+    font-weight: 750;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    background: #ffffff1c;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+  }
+
+  h1 {
+    font-size: 25px;
+    margin: 20px 0 5px;
+    letter-spacing: -0.6px;
+  }
+
+  .sub {
+    font-size: 13px;
+    color: #c7d8e8;
+    margin: 0;
+  }
+
+  main {
+    padding: 0 16px;
+  }
+
+  /* Cartão de notificação/alerta sem usar alert() */
+  .toast {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #fff0ed;
+    color: var(--danger);
+    border: 1px solid #f6d5cf;
+  }
+
+  .toast.info {
+    background: #edf4fb;
+    color: #245d91;
+    border-color: #d5e5f7;
+  }
+
+  .toast.success {
+    background: #e8f6ef;
+    color: var(--green);
+    border-color: #cbead9;
+  }
+
+  .toast.show {
+    display: block;
+  }
+
+  .status-card {
+    margin-top: -1px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 17px;
+    box-shadow: 0 8px 24px #10243a0d;
+  }
+
+  .status-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .pill {
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #e8f6ef;
+    color: var(--green);
+    font-weight: 750;
+  }
+
+  .bigdate {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 8px 0 2px;
+    letter-spacing: -0.6px;
+  }
+
+  .muted {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 23px 2px 11px;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .metric {
+    background: #f7f9fc;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+  }
+
+  .metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .metric strong {
+    display: block;
+    font-size: 18px;
+    margin-top: 6px;
+    letter-spacing: -0.3px;
+  }
+
+  .metric small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .progress-wrap {
+    margin-top: 17px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .bar {
+    height: 10px;
+    background: #e7edf4;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .bar .work {
+    background: var(--green);
+  }
+
+  .bar .rest {
+    background: var(--blue);
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 9px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+  }
+
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #46566a;
+    margin: 0 0 7px;
+  }
+
+  input, select {
+    width: 100%;
+    height: 45px;
+    border: 1px solid #dce4ed;
+    border-radius: 11px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #2677c91a;
+  }
+
+  .formgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .field {
+    margin-bottom: 13px;
+  }
+
+  .hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  button {
+    border: 0;
+    border-radius: 12px;
+    height: 46px;
+    padding: 0 16px;
+    font-weight: 750;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  button:active {
+    opacity: 0.85;
+  }
+
+  .primary {
+    background: var(--blue);
+    color: white;
+    width: 100%;
+    margin-top: 2px;
+  }
+
+  .secondary {
+    background: #edf4fb;
+    color: #245d91;
+  }
+
+  .danger {
+    background: #fff0ed;
+    color: var(--danger);
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .phase {
+    padding: 12px;
+    border-radius: 12px;
+    background: #f4f8fc;
+  }
+
+  .phase b {
+    display: block;
+    font-size: 13px;
+  }
+
+  .phase span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .history-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .history-item:last-child {
+    border: 0;
+    padding-bottom: 0;
+  }
+
+  .history-item strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+
+  .empty {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 0;
+  }
+
+  .confirm-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fff0ed;
+    border: 1px solid #f6d5cf;
+  }
+
+  .confirm-box.show {
+    display: block;
+  }
+
+  .confirm-box p {
+    margin: 0 0 10px;
+    font-size: 12px;
+    color: #7d3228;
+    font-weight: 600;
+  }
+
+  .confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .note {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 13px 2px 0;
+  }
+
+  .year-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .year-controls strong {
+    font-size: 18px;
+  }
+
+  .year-controls button {
+    height: 34px;
+    width: 38px;
+    padding: 0;
+    background: #edf4fb;
+    color: #245d91;
+    font-size: 18px;
+  }
+
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .month {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 6px;
+    background: #fff;
+    min-width: 0;
+  }
+
+  .month-name {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    color: #43546a;
+  }
+
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+  }
+
+  .day, .weekday {
+    font-size: 9px;
+    min-width: 0;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+  }
+
+  .weekday {
+    color: #98a4b2;
+    font-weight: 700;
+    aspect-ratio: auto;
+    padding-bottom: 4px;
+  }
+
+  .day.workday {
+    background: #d9f2e5;
+    color: #126b49;
+    font-weight: 800;
+  }
+
+  .day.restday {
+    background: #dcecff;
+    color: #205e9c;
+    font-weight: 800;
+  }
+
+  .day.today {
+    outline: 2px solid #e3a32c;
+    outline-offset: -2px;
+  }
+
+  .day.outside {
+    color: #c5cbd3;
+  }
+
+  .calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  .legend-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend-chip i {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .year-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .year-summary div {
+    background: #f7f9fc;
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .year-summary small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .year-summary b {
+    font-size: 15px;
+  }
+
+  footer {
+    text-align: center;
+    color: #9aa6b4;
+    font-size: 10px;
+    padding: 22px 15px;
+  }
+
+  @media (min-width: 520px) {
+    body {
+      padding: 20px 0;
+    }
+    .app {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 15px 50px #10243a18;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top">
+      <div class="brand">⚓ Minha Escala Marítima</div>
+      <div class="avatar">🚢</div>
+    </div>
+    <h1>Controle de embarque</h1>
+    <p class="sub">Acompanhe seus dias a bordo, descanso e próximo ciclo.</p>
+  </header>
+
+  <main>
+    <!-- Aviso inline (substitui alert()) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Resumo do ciclo atual -->
+    <section class="status-card" aria-live="polite">
+      <div class="status-head">
+        <span class="eyebrow" id="statusLabel">Seu ciclo atual</span>
+        <span class="pill" id="statusPill">Aguardando dados</span>
+      </div>
+      <div class="bigdate" id="mainDate">Informe seu embarque</div>
+      <div class="muted" id="mainDescription">Preencha os dados abaixo para calcular sua previsão.</div>
+
+      <div class="metrics">
+        <div class="metric">
+          <span>Previsão de desembarque</span>
+          <strong id="disembarkMetric">—</strong>
+          <small id="workDaysMetric">—</small>
+        </div>
+        <div class="metric">
+          <span>Próximo embarque estimado</span>
+          <strong id="nextMetric">—</strong>
+          <small id="restDaysMetric">—</small>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span id="progressCaption">Progresso do ciclo</span>
+          <b id="progressPercent">0%</b>
+        </div>
+        <div class="bar">
+          <div class="work" id="workBar" style="width:0%"></div>
+          <div class="rest" id="restBar" style="width:0%"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#16845b"></i>Embarcado</span>
+          <span><i class="dot" style="background:#2677c9"></i>Descanso</span>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="phase">
+          <b id="workPhase">—</b>
+          <span>Período embarcado</span>
+        </div>
+        <div class="phase">
+          <b id="restPhase">—</b>
+          <span>Período de descanso</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Configuração da escala -->
+    <h2 class="section-title">Configurar minha escala</h2>
+    <section class="panel">
+      <div class="formgrid">
+        <div class="field">
+          <label for="embark">Data do embarque</label>
+          <input type="date" id="embark">
+        </div>
+        <div class="field">
+          <label for="workDays">Dias embarcado</label>
+          <input type="number" id="workDays" min="1" max="365" value="45">
+        </div>
+        <div class="field">
+          <label for="restDays">Dias de descanso</label>
+          <input type="number" id="restDays" min="1" max="365" value="45">
+        </div>
+        <div class="field">
+          <label for="actualDisembark">Desembarque real (opcional)</label>
+          <input type="date" id="actualDisembark">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="countRule">Como contar o período de embarque?</label>
+        <select id="countRule">
+          <option value="inclusive">O dia do embarque conta como dia 1</option>
+          <option value="next">A contagem começa no dia seguinte</option>
+        </select>
+        <div class="hint">A regra pode variar conforme o acordo ou critério da empresa. Ajuste conforme sua escala.</div>
+      </div>
+
+      <div class="field">
+        <label for="restRule">Início do descanso</label>
+        <select id="restRule">
+          <option value="next">No dia seguinte ao desembarque</option>
+          <option value="same">No próprio dia do desembarque</option>
+        </select>
+      </div>
+
+      <button class="primary" id="calculate">Calcular minha escala</button>
+      <div class="hint">As datas são estimativas. Se o desembarque real for informado, ele será usado para calcular o descanso e o próximo embarque.</div>
+    </section>
+
+    <!-- Calendário anual -->
+    <h2 class="section-title">Calendário anual de previsão</h2>
+    <section class="panel">
+      <div class="year-controls">
+        <button id="prevYear" aria-label="Ano anterior">‹</button>
+        <strong id="calendarYear">2026</strong>
+        <button id="nextYear" aria-label="Próximo ano">›</button>
+      </div>
+      <div class="calendar" id="yearCalendar"></div>
+      <div class="calendar-legend">
+        <span class="legend-chip"><i style="background:#16845b"></i>Embarcado</span>
+        <span class="legend-chip"><i style="background:#2677c9"></i>Descanso</span>
+        <span class="legend-chip"><i style="background:#e3a32c"></i>Hoje</span>
+      </div>
+      <div class="year-summary">
+        <div>
+          <small>Dias embarcado no ano</small>
+          <b id="yearWork">—</b>
+        </div>
+        <div>
+          <small>Dias de descanso no ano</small>
+          <b id="yearRest">—</b>
+        </div>
+      </div>
+      <div class="hint">O calendário projeta os ciclos continuamente a partir do embarque inicial. Quando você informar o desembarque real, a projeção dos ciclos seguintes será recalculada.</div>
+    </section>
+
+    <!-- Histórico local -->
+    <h2 class="section-title">Histórico de embarques</h2>
+    <section class="panel">
+      <div class="field">
+        <label for="vessel">Embarcação (opcional)</label>
+        <input id="vessel" type="text" placeholder="Ex.: Navio / PSV / Graneleiro">
+      </div>
+      <button class="secondary" id="saveTrip" style="width:100%">Salvar este embarque no histórico</button>
+      <div id="history"><div class="empty">Nenhum embarque salvo neste aparelho.</div></div>
+      <button class="danger" id="clearHistory" style="width:100%;margin-top:12px">Limpar histórico</button>
+
+      <!-- Confirmação inline (substitui confirm()) -->
+      <div id="confirmClear" class="confirm-box">
+        <p>Deseja apagar todo o histórico salvo neste aparelho?</p>
+        <div class="confirm-actions">
+          <button type="button" class="secondary" id="cancelClear" style="height:38px">Cancelar</button>
+          <button type="button" class="danger" id="confirmClearBtn" style="height:38px">Apagar tudo</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="note">Este sistema salva os dados somente neste navegador/aparelho. Pronto para hospedagem estática no GitHub + Cloudflare Pages com suporte offline via Service Worker.</p>
+  </main>
+
+  <footer>MINHA ESCALA MARÍTIMA • PWA OFFLINE</footer>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fmt = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const parse = (v) => {
+    if (!v) return null;
+    const [y, m, d] = v.split('-').map(Number);
+    return new Date(y, m - 1, d, 12);
+  };
+  const add = (d, n) => {
+    const x = new Date(d);
+    x.setDate(x.getDate() + n);
+    return x;
+  };
+  const diff = (a, b) => Math.floor((b - a) / 86400000);
+
+  let current = null;
+  let toastTimer = null;
+
+  // Exibe mensagens na tela sem usar alert()
+  function showToast(msg, type = 'error') {
+    const el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast show ' + type;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('show');
+    }, 3500);
+  }
+
+  function calculate() {
+    const embark = parse($('embark').value);
+    const work = Number($('workDays').value);
+    const rest = Number($('restDays').value);
+
+    if (!embark || !Number.isInteger(work) || work < 1 || !Number.isInteger(rest) || rest < 1) {
+      showToast('Informe uma data de embarque e períodos válidos.', 'error');
+      return;
+    }
+
+    const rule = $('countRule').value;
+    const restRule = $('restRule').value;
+    const real = parse($('actualDisembark').value);
+    const predicted = add(embark, rule === 'inclusive' ? work - 1 : work);
+    const end = real || predicted;
+    const restStart = add(end, restRule === 'same' ? 0 : 1);
+    const next = add(restStart, rest - 1);
+
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+
+    const isWorking = today >= embark && today <= end;
+    const isRest = today >= restStart && today <= next;
+    const elapsed = Math.max(0, Math.min(work, diff(embark, today) + (rule === 'inclusive' ? 1 : 0)));
+    const pct = Math.max(0, Math.min(100, Math.round((elapsed / work) * 100)));
+
+    current = { embark, work, rest, predicted, real, end, restStart, next, rule, restRule };
+
+    $('statusLabel').textContent = real ? 'Desembarque confirmado' : 'Seu ciclo atual';
+    $('statusPill').textContent = isWorking
+      ? 'Embarcado'
+      : isRest
+      ? 'Em descanso'
+      : today < embark
+      ? 'Embarque futuro'
+      : 'Previsão calculada';
+    $('mainDate').textContent = isWorking
+      ? 'Você está embarcado'
+      : isRest
+      ? 'Você está de descanso'
+      : 'Seu próximo ciclo';
+    $('mainDescription').textContent = real
+      ? 'Cálculo atualizado com a data real de desembarque.'
+      : 'Previsão calculada a partir da data informada de embarque.';
+    $('disembarkMetric').textContent = fmt(predicted);
+    $('workDaysMetric').textContent = real
+      ? 'Previsão original (desembarque real informado)'
+      : work + ' dias de embarque';
+    $('nextMetric').textContent = fmt(next);
+    $('restDaysMetric').textContent = rest + ' dias de descanso';
+    $('progressCaption').textContent = 'Progresso do período embarcado';
+    $('progressPercent').textContent = pct + '%';
+    $('workBar').style.width = pct + '%';
+    $('restBar').style.width = (100 - pct) + '%';
+    $('workPhase').textContent = fmt(embark) + ' – ' + fmt(end);
+    $('restPhase').textContent = fmt(restStart) + ' – ' + fmt(next);
+
+    renderYearCalendar();
+  }
+
+  let calendarYear = new Date().getFullYear();
+
+  function renderYearCalendar() {
+    if (!current) return;
+    $('calendarYear').textContent = calendarYear;
+    const root = $('yearCalendar');
+    root.innerHTML = '';
+
+    const monthNames = [
+      'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
+    const weekdays = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+    let workCount = 0;
+    let restCount = 0;
+
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+
+    const cycleStart = current.embark;
+    const workLen = current.work;
+    const restLen = current.rest;
+    const workOffset = current.rule === 'inclusive' ? 0 : 1;
+    const firstWork = add(cycleStart, workOffset);
+    const restOffset = current.restRule === 'same' ? 0 : 1;
+    const actualEnd = current.real || null;
+    const anchorEnd = actualEnd || add(cycleStart, current.rule === 'inclusive' ? workLen - 1 : workLen);
+    const anchorRestStart = add(anchorEnd, restOffset);
+    const cycleLen = workLen + restLen;
+
+    function phaseFor(date) {
+      if (date < cycleStart) return 'outside';
+      if (date < firstWork) return 'outside';
+      if (actualEnd && date >= actualEnd && date < anchorRestStart) return 'work';
+      if (actualEnd && date >= anchorRestStart) {
+        const offset = diff(anchorRestStart, date);
+        return offset % cycleLen < restLen ? 'rest' : 'work';
+      }
+      const offset = diff(firstWork, date);
+      const pos = ((offset % cycleLen) + cycleLen) % cycleLen;
+      return pos < workLen ? 'work' : 'rest';
+    }
+
+    for (let m = 0; m < 12; m++) {
+      const box = document.createElement('div');
+      box.className = 'month';
+
+      const name = document.createElement('div');
+      name.className = 'month-name';
+      name.textContent = monthNames[m];
+      box.appendChild(name);
+
+      const days = document.createElement('div');
+      days.className = 'days';
+
+      weekdays.forEach((w) => {
+        const e = document.createElement('div');
+        e.className = 'weekday';
+        e.textContent = w;
+        days.appendChild(e);
+      });
+
+      const first = new Date(calendarYear, m, 1, 12);
+      const offset = first.getDay();
+      const count = new Date(calendarYear, m + 1, 0, 12).getDate();
+
+      for (let k = 0; k < offset; k++) {
+        const e = document.createElement('div');
+        e.className = 'day outside';
+        days.appendChild(e);
+      }
+
+      for (let d = 1; d <= count; d++) {
+        const date = new Date(calendarYear, m, d, 12);
+        const phase = phaseFor(date);
+        const e = document.createElement('div');
+        e.className = 'day ' + (phase === 'work' ? 'workday' : phase === 'rest' ? 'restday' : 'outside');
+        if (date.toDateString() === today.toDateString()) e.classList.add('today');
+        e.textContent = d;
+        e.title = fmt(date) + (phase === 'work' ? ' • Embarcado' : phase === 'rest' ? ' • Descanso' : ' • Sem previsão');
+        if (phase === 'work') workCount++;
+        if (phase === 'rest') restCount++;
+        days.appendChild(e);
+      }
+
+      box.appendChild(days);
+      root.appendChild(box);
+    }
+
+    $('yearWork').textContent = workCount + ' dias';
+    $('yearRest').textContent = restCount + ' dias';
+  }
+
+  $('prevYear').addEventListener('click', () => {
+    calendarYear--;
+    renderYearCalendar();
+  });
+
+  $('nextYear').addEventListener('click', () => {
+    calendarYear++;
+    renderYearCalendar();
+  });
+
+  function getHistory() {
+    try {
+      return JSON.parse(localStorage.getItem('maritimeTrips') || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function renderHistory() {
+    const items = getHistory();
+    const el = $('history');
+    if (!items.length) {
+      el.innerHTML = '<div class="empty">Nenhum embarque salvo neste aparelho.</div>';
+      return;
+    }
+    el.innerHTML = items.map((x, i) => `
+      <div class="history-item">
+        <div>
+          <strong>${escapeHtml(x.vessel || 'Embarque')}</strong>
+          <span>${x.embark} → ${x.disembark}</span><br>
+          <span class="muted">${x.work}x${x.rest}</span>
+        </div>
+        <button class="danger" style="height:32px;padding:0 10px" onclick="removeTrip(${i})">Excluir</button>
+      </div>
+    `).join('');
+  }
+
+  window.removeTrip = (i) => {
+    const a = getHistory();
+    a.splice(i, 1);
+    localStorage.setItem('maritimeTrips', JSON.stringify(a));
+    renderHistory();
+    showToast('Embarque removido do histórico.', 'info');
+  };
+
+  $('calculate').addEventListener('click', calculate);
+
+  $('saveTrip').addEventListener('click', () => {
+    if (!current) {
+      calculate();
+      if (!current) return;
+    }
+    const vessel = $('vessel').value.trim();
+    const item = {
+      vessel,
+      embark: fmt(current.embark),
+      disembark: fmt(current.real || current.predicted),
+      work: current.work,
+      rest: current.rest
+    };
+    const a = getHistory();
+    a.unshift(item);
+    localStorage.setItem('maritimeTrips', JSON.stringify(a));
+    renderHistory();
+    showToast('Embarque salvo no histórico!', 'success');
+  });
+
+  // Fluxo de confirmação inline para limpar histórico
+  $('clearHistory').addEventListener('click', () => {
+    if (!getHistory().length) {
+      showToast('O histórico já está vazio.', 'info');
+      return;
+    }
+    $('confirmClear').classList.add('show');
+  });
+
+  $('cancelClear').addEventListener('click', () => {
+    $('confirmClear').classList.remove('show');
+  });
+
+  $('confirmClearBtn').addEventListener('click', () => {
+    localStorage.removeItem('maritimeTrips');
+    $('confirmClear').classList.remove('show');
+    renderHistory();
+    showToast('Histórico limpo com sucesso.', 'info');
+  });
+
+  // Inicialização padrão com a data de hoje
+  const now = new Date();
+  $('embark').value = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0')
+  ].join('-');
+
+  renderHistory();
+  calculate();
+
+  // Registro do Service Worker (regra do guia: atualização e cache offline)
+  window.addEventListener('load', () => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker
+        .register('./sw.js?v=1')
+        .then((reg) => reg.update())
+        .catch(() => {});
+    }
+  });
+</script>
+</body>
+</html>
