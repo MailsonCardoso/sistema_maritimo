@@ -85,6 +85,7 @@
       width: 100%;
     }
     .cal-day {
+      position: relative;
       width: 100%;
       aspect-ratio: 1;
       display: flex;
@@ -102,6 +103,18 @@
     .dark .cal-day.restday { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
     .cal-day.today { outline: 2px solid #f59e0b; outline-offset: -2px; }
     .cal-day.outside { color: #94a3b8; opacity: 0.45; }
+    .cal-day.holiday { cursor: pointer; }
+    .cal-day.holiday::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: #f43f5e;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     /* Corrige alinhamento vertical e largura mínima do input date no Safari (iOS) */
@@ -244,7 +257,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.12</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.13</span>
       </p>
     </div>
 
@@ -418,6 +431,7 @@
               <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></i>Embarcado</span>
               <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-sky-500 inline-block"></i>Descanso</span>
               <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-amber-500 inline-block"></i>Hoje</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-rose-500 inline-block"></i>Feriado / Data</span>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 mt-3">
@@ -430,6 +444,14 @@
                 <b id="yearRest" class="text-sm font-extrabold">—</b>
               </div>
             </div>
+          </div>
+
+          <!-- Lista de Feriados Nacionais e Datas Comemorativas do Ano -->
+          <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
+            <h3 class="text-sm font-extrabold mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-calendar-check text-rose-500"></i> Feriados e Datas de <span id="holidaysYearLabel">2026</span>
+            </h3>
+            <div id="holidaysList" class="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs"></div>
           </div>
         </section>
 
@@ -510,7 +532,7 @@
 
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.12</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.13</span>
           </p>
         </section>
       </main>
@@ -708,6 +730,62 @@
     };
     const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
     const diffDays = (a, b) => Math.floor((b - a) / 86400000);
+    const keyMD = (d) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+    // Cálculo automático da Páscoa (Algoritmo de Meeus/Jones/Butcher)
+    function getEasterDate(year) {
+      const a = year % 19;
+      const b = Math.floor(year / 100);
+      const c = year % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31) - 1;
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(year, month, day, 12);
+    }
+
+    function nthSundayOfMonth(year, monthIndex, n) {
+      const first = new Date(year, monthIndex, 1, 12);
+      const offset = (7 - first.getDay()) % 7;
+      return new Date(year, monthIndex, 1 + offset + (n - 1) * 7, 12);
+    }
+
+    // Todos os feriados nacionais oficiais e principais datas comemorativas do Brasil
+    function getBrazilHolidays(year) {
+      const easter = getEasterDate(year);
+      const items = [
+        { date: new Date(year, 0, 1, 12), name: 'Confraternização Universal (Ano Novo)', type: 'Feriado nacional' },
+        { date: addDays(easter, -47), name: 'Carnaval', type: 'Ponto facultativo' },
+        { date: addDays(easter, -46), name: 'Quarta-feira de Cinzas', type: 'Ponto facultativo' },
+        { date: new Date(year, 2, 8, 12), name: 'Dia Internacional da Mulher', type: 'Data comemorativa' },
+        { date: addDays(easter, -2), name: 'Sexta-feira Santa (Paixão de Cristo)', type: 'Feriado nacional' },
+        { date: easter, name: 'Páscoa', type: 'Data comemorativa' },
+        { date: new Date(year, 3, 21, 12), name: 'Tiradentes', type: 'Feriado nacional' },
+        { date: new Date(year, 4, 1, 12), name: 'Dia do Trabalhador', type: 'Feriado nacional' },
+        { date: nthSundayOfMonth(year, 4, 2), name: 'Dia das Mães', type: 'Data comemorativa' },
+        { date: addDays(easter, 60), name: 'Corpus Christi', type: 'Ponto facultativo' },
+        { date: new Date(year, 5, 12, 12), name: 'Dia dos Namorados', type: 'Data comemorativa' },
+        { date: new Date(year, 5, 25, 12), name: 'Dia Internacional do Marítimo', type: 'Data comemorativa' },
+        { date: nthSundayOfMonth(year, 7, 2), name: 'Dia dos Pais', type: 'Data comemorativa' },
+        { date: new Date(year, 8, 7, 12), name: 'Independência do Brasil', type: 'Feriado nacional' },
+        { date: new Date(year, 9, 12, 12), name: 'Nossa Senhora Aparecida / Dia das Crianças', type: 'Feriado nacional' },
+        { date: new Date(year, 10, 2, 12), name: 'Finados', type: 'Feriado nacional' },
+        { date: new Date(year, 10, 15, 12), name: 'Proclamação da República', type: 'Feriado nacional' },
+        { date: new Date(year, 10, 20, 12), name: 'Dia da Consciência Negra', type: 'Feriado nacional' },
+        { date: new Date(year, 11, 24, 12), name: 'Véspera de Natal', type: 'Ponto facultativo' },
+        { date: new Date(year, 11, 25, 12), name: 'Natal', type: 'Feriado nacional' },
+        { date: new Date(year, 11, 31, 12), name: 'Véspera de Ano Novo', type: 'Ponto facultativo' }
+      ];
+      items.sort((a, b) => a.date - b.date);
+      return items;
+    }
 
     // Feedback tátil sutil (Android / dispositivos compatíveis)
     function haptic(ms = 10) {
@@ -1140,6 +1218,7 @@
     function renderYearCalendar() {
       if (!currentCalc) return;
       $('calendarYear').textContent = calendarYear;
+      $('holidaysYearLabel').textContent = calendarYear;
       const root = $('yearCalendar');
       root.innerHTML = '';
 
@@ -1169,6 +1248,15 @@
         return pos < workLen ? 'work' : 'rest';
       };
 
+      const holidays = getBrazilHolidays(calendarYear);
+      const holidayMap = new Map();
+      holidays.forEach((h) => {
+        const k = keyMD(h.date);
+        const arr = holidayMap.get(k) || [];
+        arr.push(h);
+        holidayMap.set(k, arr);
+      });
+
       for (let m = 0; m < 12; m++) {
         const box = document.createElement('div');
         box.className = 'p-2.5 rounded-2xl border border-slate-100 dark:border-white/[0.06] bg-slate-50/70 dark:bg-[#0b1120] overflow-hidden min-w-0';
@@ -1190,6 +1278,16 @@
           const el = document.createElement('div');
           el.className = 'cal-day ' + (phase === 'work' ? 'workday' : phase === 'rest' ? 'restday' : 'outside');
           if (date.toDateString() === today.toDateString()) el.classList.add('today');
+          const dayHolidays = holidayMap.get(keyMD(date));
+          if (dayHolidays?.length) {
+            el.classList.add('holiday');
+            const label = dayHolidays.map((h) => h.name).join(' / ');
+            el.title = label;
+            el.onclick = () => {
+              const st = phase === 'work' ? 'Embarcado' : phase === 'rest' ? 'Em descanso' : 'Fora do ciclo';
+              showToast(`${String(d).padStart(2, '0')}/${String(m + 1).padStart(2, '0')} — ${label} • ${st}`);
+            };
+          }
           el.textContent = d;
           if (phase === 'work') workCount++;
           if (phase === 'rest') restCount++;
@@ -1200,6 +1298,29 @@
       }
       $('yearWork').textContent = `${workCount} dias`;
       $('yearRest').textContent = `${restCount} dias`;
+
+      const listEl = $('holidaysList');
+      listEl.innerHTML = holidays.map((h) => {
+        const phase = phaseFor(h.date);
+        const badge = phase === 'work'
+          ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0">Embarcado</span>'
+          : phase === 'rest'
+          ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300 shrink-0">Descanso</span>'
+          : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 shrink-0">—</span>';
+        const dStr = `${String(h.date.getDate()).padStart(2, '0')}/${String(h.date.getMonth() + 1).padStart(2, '0')}`;
+        return `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-[11px] font-extrabold text-rose-500 w-10 shrink-0">${escapeHTML(dStr)}</span>
+              <div class="min-w-0">
+                <strong class="block truncate text-slate-800 dark:text-slate-100">${escapeHTML(h.name)}</strong>
+                <span class="text-[10px] text-slate-400">${escapeHTML(h.type)}</span>
+              </div>
+            </div>
+            ${badge}
+          </div>
+        `;
+      }).join('');
     }
 
     function renderHistory() {
@@ -1479,7 +1600,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=16').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=17').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
