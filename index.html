@@ -508,16 +508,16 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Substitua pelas chaves do seu projeto Firebase ao publicar no GitHub + Cloudflare Pages
+    // Chaves do projeto Firebase (sistemaritimo)
     const firebaseConfig = typeof __firebase_config !== 'undefined'
       ? JSON.parse(__firebase_config)
       : {
-          apiKey: "",
-          authDomain: "",
-          projectId: "",
-          storageBucket: "",
-          messagingSenderId: "",
-          appId: ""
+          apiKey: "AIzaSyDd_3J5fZE7DRvPaytTQrDujWUc8KPTPw4",
+          authDomain: "sistemaritimo.firebaseapp.com",
+          projectId: "sistemaritimo",
+          storageBucket: "sistemaritimo.firebasestorage.app",
+          messagingSenderId: "45558259928",
+          appId: "1:45558259928:web:80f81b12229d816a00f7ad"
         };
 
     const HAS_FIREBASE = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
