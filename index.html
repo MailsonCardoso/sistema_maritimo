@@ -242,8 +242,15 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.8</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.9</span>
       </p>
+    </div>
+
+    <!-- Indicador de Pull-to-Refresh -->
+    <div id="ptrIndicator" class="fixed top-2 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-transform duration-150" style="margin-top: env(safe-area-inset-top); transform: translate(-50%, -56px);">
+      <div class="w-10 h-10 rounded-full bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/10 shadow-lg flex items-center justify-center text-sky-600 dark:text-sky-400">
+        <i id="ptrIcon" class="fa-solid fa-arrow-down text-sm transition-transform duration-150"></i>
+      </div>
     </div>
 
     <!-- ==================== APLICAÇÃO PRINCIPAL ==================== -->
@@ -481,7 +488,7 @@
           </div>
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.8</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.9</span>
           </p>
         </section>
       </main>
@@ -1268,6 +1275,87 @@
       });
     }
 
+    // Pull-to-Refresh nativo (sincroniza nuvem + checa Service Worker)
+    function setupPullToRefresh() {
+      const indicator = $('ptrIndicator');
+      const icon = $('ptrIcon');
+      if (!indicator || !icon) return;
+
+      let startY = 0;
+      let pulling = false;
+      let refreshing = false;
+      const THRESHOLD = 68;
+
+      const resetIndicator = () => {
+        indicator.style.opacity = '0';
+        indicator.style.transform = 'translate(-50%, -56px)';
+        icon.className = 'fa-solid fa-arrow-down text-sm transition-transform duration-150';
+        icon.style.transform = 'rotate(0deg)';
+      };
+
+      const doRefresh = async () => {
+        if (refreshing) return;
+        refreshing = true;
+        haptic(14);
+        indicator.style.opacity = '1';
+        indicator.style.transform = 'translate(-50%, 12px)';
+        icon.className = 'fa-solid fa-spinner fa-spin text-sm';
+
+        try {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg) await reg.update();
+          }
+          if (currentUser && !currentUser.isDemo && db) {
+            await syncUserFromCloud(currentUser);
+          } else {
+            calculateScale();
+            renderHistory();
+          }
+          showToast('Escala atualizada!', 'success');
+        } catch {
+          showToast('Sem conexão no momento.');
+        } finally {
+          setTimeout(() => {
+            resetIndicator();
+            refreshing = false;
+          }, 350);
+        }
+      };
+
+      window.addEventListener('touchstart', (e) => {
+        if (refreshing) return;
+        if ($('appShell')?.classList.contains('hidden')) return;
+        if (window.scrollY > 0) return;
+        startY = e.touches[0].clientY;
+        pulling = true;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!pulling || refreshing) return;
+        const delta = e.touches[0].clientY - startY;
+        if (delta <= 0) {
+          resetIndicator();
+          return;
+        }
+        const dist = Math.min(90, delta * 0.55);
+        indicator.style.opacity = String(Math.min(1, dist / 45));
+        indicator.style.transform = `translate(-50%, ${dist - 44}px)`;
+        icon.style.transform = delta >= THRESHOLD ? 'rotate(180deg)' : 'rotate(0deg)';
+      }, { passive: true });
+
+      window.addEventListener('touchend', (e) => {
+        if (!pulling || refreshing) return;
+        pulling = false;
+        const endY = e.changedTouches[0]?.clientY ?? startY;
+        if (endY - startY >= THRESHOLD) {
+          doRefresh();
+        } else {
+          resetIndicator();
+        }
+      }, { passive: true });
+    }
+
     async function triggerAndroidInstall() {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
@@ -1310,6 +1398,7 @@
       } catch {}
 
       setupDynamicPWA();
+      setupPullToRefresh();
 
       if (!HAS_FIREBASE || !auth) {
         $('demoNotice').classList.remove('hidden');
@@ -1333,7 +1422,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=12').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=13').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
