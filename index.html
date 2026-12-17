@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="light">
+<html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f253e" />
+  <meta name="theme-color" content="#0b1120" />
   <title>Escala Bordo</title>
 
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -42,7 +42,12 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       overscroll-behavior-y: none;
     }
-    /* Animação suave para modais bottom-sheet */
+    .ocean-gradient {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #06b6d4 100%);
+    }
+    .ocean-icon-bg {
+      background: linear-gradient(135deg, #0f253e 0%, #0284c7 55%, #06b6d4 100%);
+    }
     .sheet-backdrop {
       transition: opacity 0.2s ease;
     }
@@ -77,7 +82,6 @@
     .dark .cal-day.restday { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
     .cal-day.today { outline: 2px solid #f59e0b; outline-offset: -2px; }
     .cal-day.outside { color: #94a3b8; opacity: 0.45; }
-    /* Ocultar scrollbar mantendo rolagem */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     /* Corrige largura mínima intrínseca do input date no Safari (iOS) */
@@ -94,90 +98,110 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+<body class="bg-slate-100 dark:bg-[#070d19] text-slate-900 dark:text-slate-100 transition-colors duration-200">
 
   <!-- Container Mobile-First centralizado (~440px) -->
-  <div class="max-w-[440px] mx-auto min-h-screen bg-slate-50 dark:bg-slate-900 shadow-2xl relative flex flex-col">
+  <div class="max-w-[440px] mx-auto min-h-screen bg-slate-50 dark:bg-[#0b1120] shadow-2xl relative flex flex-col">
 
-    <!-- ==================== TELA DE AUTENTICAÇÃO ==================== -->
-    <div id="authScreen" class="flex-1 flex flex-col justify-between p-6 bg-gradient-to-b from-navy-900 via-navy-800 to-slate-900 text-white">
-      <div class="pt-6">
-        <div class="flex items-center justify-between">
-          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-300">
-            <i class="fa-solid fa-anchor"></i> Escala Bordo
-          </div>
-          <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Alternar tema">
-            <i class="fa-solid fa-moon text-sm dark:hidden"></i>
-            <i class="fa-solid fa-sun text-sm hidden dark:inline"></i>
-          </button>
-        </div>
-
-        <h1 class="text-2xl font-extrabold mt-8 tracking-tight">Controle sua escala a bordo e em terra</h1>
-        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
-          Sincronize seus embarques, folgas e calendário anual em tempo real com suporte offline.
-        </p>
-
-        <!-- Aviso caso firebaseConfig ainda não tenha sido preenchido -->
-        <div id="demoNotice" class="hidden mt-5 p-3 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-100 text-xs leading-relaxed">
-          <i class="fa-solid fa-circle-info mr-1"></i>
-          <strong>Modo demonstração local:</strong> adicione suas chaves do Firebase em <code class="bg-black/30 px-1 rounded">firebaseConfig</code> para ativar login e nuvem reais.
-        </div>
-      </div>
-
-      <!-- Card de Login / Cadastro -->
-      <div class="bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-3xl p-5 shadow-2xl mt-6">
-        <div class="flex bg-slate-100 dark:bg-slate-900/60 p-1 rounded-xl mb-5">
-          <button type="button" id="tabLoginBtn" onclick="setAuthMode('login')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm transition">
-            Entrar
-          </button>
-          <button type="button" id="tabRegisterBtn" onclick="setAuthMode('register')" class="flex-1 py-2 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 transition">
-            Criar conta
-          </button>
-        </div>
-
-        <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
-          <div id="nameFieldWrap" class="hidden">
-            <label for="authName" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Seu nome</label>
-            <input id="authName" type="text" autocomplete="name" placeholder="Ex.: João Silva"
-              class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-          </div>
-
-          <div>
-            <label for="authEmail" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">E-mail</label>
-            <input id="authEmail" name="username" type="email" required autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="seu@email.com"
-              class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="authPassword" class="text-xs font-bold text-slate-600 dark:text-slate-300">Senha</label>
-              <button type="button" id="forgotBtn" onclick="handlePasswordReset()" class="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline">
-                Esqueci a senha
-              </button>
-            </div>
-            <div class="relative">
-              <input id="authPassword" name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••"
-                class="w-full h-11 pl-3.5 pr-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              <button type="button" onclick="togglePasswordVisibility()" aria-label="Mostrar ou ocultar senha"
-                class="absolute right-0 top-0 h-11 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
-                <i id="togglePasswordIcon" class="fa-solid fa-eye text-sm"></i>
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" id="authSubmitBtn" class="w-full h-12 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-lg shadow-sky-600/25 transition flex items-center justify-center gap-2">
-            <span id="authSubmitLabel">Entrar na minha escala</span>
-            <i id="authSpinner" class="fa-solid fa-spinner fa-spin hidden"></i>
-          </button>
-        </form>
-
-        <button type="button" id="demoEnterBtn" onclick="enterDemoMode()" class="hidden w-full mt-3 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
-          Testar em modo demonstração local
+    <!-- ==================== TELA DE AUTENTICAÇÃO (ESTILO APP NATIVO) ==================== -->
+    <div id="authScreen" class="flex-1 flex flex-col justify-between px-5 py-6 bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-white">
+      <!-- Topo minimalista -->
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+          Acesso Seguro
+        </span>
+        <button type="button" onclick="toggleTheme()" class="w-10 h-10 rounded-full border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center transition" aria-label="Alternar tema">
+          <i class="fa-solid fa-moon text-sm text-slate-700 dark:hidden"></i>
+          <i class="fa-solid fa-sun text-sm text-sky-300 hidden dark:inline"></i>
         </button>
       </div>
 
-      <p class="text-center text-[11px] text-slate-400 mt-5 pb-2">
-        <span class="text-slate-500">Criado por <strong class="text-slate-300">Mailson Cardoso</strong> • v1.0.4</span>
+      <!-- Centro: Ícone Âncora Branca + Nome + Card -->
+      <div class="my-auto py-6">
+        <div class="flex flex-col items-center text-center mb-7">
+          <div class="w-[74px] h-[74px] rounded-[22px] ocean-icon-bg shadow-xl shadow-sky-500/25 flex items-center justify-center text-white text-3xl mb-4">
+            <i class="fa-solid fa-anchor"></i>
+          </div>
+          <h1 class="text-[28px] font-extrabold tracking-tight leading-tight">Escala Bordo</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+            Entre na sua conta para acessar sua escala
+          </p>
+        </div>
+
+        <!-- Aviso caso firebaseConfig ainda não tenha sido preenchido -->
+        <div id="demoNotice" class="hidden mb-4 p-3 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-800 dark:text-amber-200 text-xs leading-relaxed">
+          <i class="fa-solid fa-circle-info mr-1"></i>
+          <strong>Modo demonstração local:</strong> adicione suas chaves do Firebase em <code class="bg-black/10 dark:bg-black/30 px-1 rounded">firebaseConfig</code>.
+        </div>
+
+        <!-- Card de Login / Cadastro -->
+        <div class="bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.06] rounded-[26px] p-5 shadow-xl shadow-slate-900/5 dark:shadow-black/40">
+          <div class="flex bg-slate-100 dark:bg-[#0b1120] p-1 rounded-2xl mb-5">
+            <button type="button" id="tabLoginBtn" onclick="setAuthMode('login')" class="flex-1 py-2.5 text-xs font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition">
+              Entrar
+            </button>
+            <button type="button" id="tabRegisterBtn" onclick="setAuthMode('register')" class="flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition">
+              Criar conta
+            </button>
+          </div>
+
+          <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+            <div id="nameFieldWrap" class="hidden">
+              <label for="authName" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Seu nome</label>
+              <div class="relative">
+                <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input id="authName" type="text" autocomplete="name" placeholder="Ex.: João Silva"
+                  class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="authEmail" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">E-mail</label>
+              <div class="relative">
+                <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input id="authEmail" name="username" type="email" required autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="seu@email.com"
+                  class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="authPassword" class="text-xs font-bold text-slate-700 dark:text-slate-200">Senha</label>
+                <button type="button" id="forgotBtn" onclick="handlePasswordReset()" class="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline">
+                  Esqueci minha senha
+                </button>
+              </div>
+              <div class="relative">
+                <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input id="authPassword" name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres"
+                  class="w-full h-12 pl-10 pr-11 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <button type="button" onclick="togglePasswordVisibility()" aria-label="Mostrar ou ocultar senha"
+                  class="absolute right-0 top-0 h-12 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
+                  <i id="togglePasswordIcon" class="fa-regular fa-eye text-sm"></i>
+                </button>
+              </div>
+            </div>
+
+            <label class="flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer select-none pt-0.5">
+              <input id="rememberMe" type="checkbox" checked class="w-4 h-4 rounded accent-sky-500" />
+              <span>Lembrar acesso / Face ID</span>
+            </label>
+
+            <button type="submit" id="authSubmitBtn" class="w-full h-12 rounded-2xl ocean-gradient hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-sky-500/25 transition flex items-center justify-center gap-2">
+              <span id="authSubmitLabel">Entrar</span>
+              <i id="authSpinner" class="fa-solid fa-spinner fa-spin hidden"></i>
+            </button>
+          </form>
+
+          <button type="button" id="demoEnterBtn" onclick="enterDemoMode()" class="hidden w-full mt-3 h-10 rounded-2xl border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition">
+            Testar em modo demonstração local
+          </button>
+        </div>
+      </div>
+
+      <!-- Rodapé limpo -->
+      <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1">
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.5</span>
       </p>
     </div>
 
@@ -188,8 +212,8 @@
       <header class="bg-gradient-to-br from-navy-900 to-navy-800 text-white px-5 pt-6 pb-8 rounded-b-[28px] shadow-lg">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-sky-300 text-lg">
-              <i class="fa-solid fa-ship"></i>
+            <div class="w-10 h-10 rounded-2xl ocean-icon-bg flex items-center justify-center text-white text-lg shadow-md">
+              <i class="fa-solid fa-anchor"></i>
             </div>
             <div>
               <div class="text-[10px] uppercase tracking-widest text-sky-300 font-bold">Escala Bordo</div>
@@ -198,10 +222,10 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button type="button" onclick="openInstallModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Instalar App">
+            <button type="button" onclick="openInstallModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Instalar App">
               <i class="fa-solid fa-download text-sm"></i>
             </button>
-            <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Alternar tema">
+            <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Alternar tema">
               <i class="fa-solid fa-moon text-sm dark:hidden"></i>
               <i class="fa-solid fa-sun text-sm hidden dark:inline"></i>
             </button>
@@ -218,7 +242,7 @@
 
         <!-- ABA: INÍCIO / STATUS -->
         <section id="tab-home" class="tab-view space-y-4">
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60">
+          <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
             <div class="flex items-center justify-between gap-2">
               <span id="statusLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Seu ciclo atual</span>
               <span id="statusPill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
@@ -232,12 +256,12 @@
             </p>
 
             <div class="grid grid-cols-2 gap-2.5 mt-4">
-              <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/60 rounded-xl p-3">
+              <div class="bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] rounded-2xl p-3">
                 <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Previsão desembarque</span>
                 <strong id="disembarkMetric" class="text-base font-extrabold block mt-1">—</strong>
                 <small id="workDaysMetric" class="text-[10px] text-slate-400 block mt-0.5">—</small>
               </div>
-              <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/60 rounded-xl p-3">
+              <div class="bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] rounded-2xl p-3">
                 <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Próximo embarque</span>
                 <strong id="nextMetric" class="text-base font-extrabold block mt-1">—</strong>
                 <small id="restDaysMetric" class="text-[10px] text-slate-400 block mt-0.5">—</small>
@@ -260,11 +284,11 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2 mt-4">
-              <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10">
+              <div class="p-2.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10">
                 <b id="workPhase" class="text-xs block text-emerald-900 dark:text-emerald-200">—</b>
                 <span class="text-[10px] text-emerald-700 dark:text-emerald-400">Período embarcado</span>
               </div>
-              <div class="p-2.5 rounded-xl bg-sky-50/70 dark:bg-sky-500/10">
+              <div class="p-2.5 rounded-2xl bg-sky-50/70 dark:bg-sky-500/10">
                 <b id="restPhase" class="text-xs block text-sky-900 dark:text-sky-200">—</b>
                 <span class="text-[10px] text-sky-700 dark:text-sky-400">Período de descanso</span>
               </div>
@@ -272,47 +296,47 @@
           </div>
 
           <!-- Configuração rápida da escala -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60 overflow-hidden">
+          <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06] overflow-hidden">
             <h2 class="text-sm font-extrabold mb-3 flex items-center gap-2">
               <i class="fa-solid fa-sliders text-sky-500"></i> Configurar minha escala
             </h2>
             <div class="grid grid-cols-2 gap-3">
               <div class="min-w-0">
                 <label for="embark" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Data do embarque</label>
-                <input type="date" id="embark" class="w-full min-w-0 max-w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <input type="date" id="embark" class="w-full min-w-0 max-w-full h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
               <div class="min-w-0">
                 <label for="actualDisembark" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Desembarque real</label>
-                <input type="date" id="actualDisembark" class="w-full min-w-0 max-w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <input type="date" id="actualDisembark" class="w-full min-w-0 max-w-full h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
               <div class="min-w-0">
                 <label for="workDays" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Dias embarcado</label>
-                <input type="number" id="workDays" min="1" max="365" value="45" class="w-full min-w-0 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <input type="number" id="workDays" min="1" max="365" value="45" class="w-full min-w-0 h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
               <div class="min-w-0">
                 <label for="restDays" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Dias de descanso</label>
-                <input type="number" id="restDays" min="1" max="365" value="45" class="w-full min-w-0 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <input type="number" id="restDays" min="1" max="365" value="45" class="w-full min-w-0 h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 gap-2.5 mt-3">
               <div>
                 <label for="countRule" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Como contar o embarque?</label>
-                <select id="countRule" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <select id="countRule" class="w-full h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
                   <option value="inclusive">O dia do embarque conta como dia 1</option>
                   <option value="next">A contagem começa no dia seguinte</option>
                 </select>
               </div>
               <div>
                 <label for="restRule" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Início do descanso</label>
-                <select id="restRule" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <select id="restRule" class="w-full h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
                   <option value="next">No dia seguinte ao desembarque</option>
                   <option value="same">No próprio dia do desembarque</option>
                 </select>
               </div>
             </div>
 
-            <button type="button" onclick="calculateAndSaveConfig()" class="w-full mt-3.5 h-11 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-600/20 transition flex items-center justify-center gap-2">
+            <button type="button" onclick="calculateAndSaveConfig()" class="w-full mt-4 h-12 rounded-2xl ocean-gradient hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-calculator"></i> Calcular e salvar escala
             </button>
           </div>
@@ -320,31 +344,31 @@
 
         <!-- ABA: CALENDÁRIO ANUAL -->
         <section id="tab-calendar" class="tab-view hidden space-y-4">
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60">
+          <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
             <div class="flex items-center justify-between mb-3">
-              <button type="button" onclick="changeYear(-1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-sm font-bold" aria-label="Ano anterior">
+              <button type="button" onclick="changeYear(-1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm font-bold" aria-label="Ano anterior">
                 <i class="fa-solid fa-chevron-left"></i>
               </button>
               <strong id="calendarYear" class="text-base font-extrabold">2026</strong>
-              <button type="button" onclick="changeYear(1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-sm font-bold" aria-label="Próximo ano">
+              <button type="button" onclick="changeYear(1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm font-bold" aria-label="Próximo ano">
                 <i class="fa-solid fa-chevron-right"></i>
               </button>
             </div>
 
             <div id="yearCalendar" class="cal-grid"></div>
 
-            <div class="flex flex-wrap gap-3 text-[10px] text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60">
+            <div class="flex flex-wrap gap-3 text-[10px] text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
               <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></i>Embarcado</span>
               <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-sky-500 inline-block"></i>Descanso</span>
               <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-amber-500 inline-block"></i>Hoje</span>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 mt-3">
-              <div class="bg-slate-50 dark:bg-slate-900/60 rounded-xl p-3">
+              <div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-3">
                 <small class="text-[10px] text-slate-500 dark:text-slate-400 block">Dias embarcado no ano</small>
                 <b id="yearWork" class="text-sm font-extrabold">—</b>
               </div>
-              <div class="bg-slate-50 dark:bg-slate-900/60 rounded-xl p-3">
+              <div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-3">
                 <small class="text-[10px] text-slate-500 dark:text-slate-400 block">Dias de descanso no ano</small>
                 <b id="yearRest" class="text-sm font-extrabold">—</b>
               </div>
@@ -354,7 +378,7 @@
 
         <!-- ABA: HISTÓRICO -->
         <section id="tab-history" class="tab-view hidden space-y-4">
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60">
+          <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
             <div class="flex items-center justify-between mb-3">
               <h2 class="text-sm font-extrabold flex items-center gap-2">
                 <i class="fa-solid fa-clock-rotate-left text-sky-500"></i> Histórico de embarques
@@ -363,7 +387,7 @@
                 Limpar tudo
               </button>
             </div>
-            <div id="historyList" class="divide-y divide-slate-100 dark:divide-slate-700/60">
+            <div id="historyList" class="divide-y divide-slate-100 dark:divide-white/[0.06]">
               <p class="text-xs text-slate-400 py-4 text-center">Nenhum embarque salvo ainda.</p>
             </div>
           </div>
@@ -371,10 +395,10 @@
 
         <!-- ABA: CONTA / CONFIGURAÇÕES -->
         <section id="tab-account" class="tab-view hidden space-y-4">
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60 space-y-4">
+          <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06] space-y-4">
             <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 flex items-center justify-center text-xl">
-                <i class="fa-solid fa-user-astronaut"></i>
+              <div class="w-12 h-12 rounded-2xl ocean-icon-bg text-white flex items-center justify-center text-xl shadow-md">
+                <i class="fa-solid fa-anchor"></i>
               </div>
               <div class="min-w-0">
                 <div id="accountNameDisplay" class="text-sm font-extrabold truncate">Marítimo</div>
@@ -382,35 +406,35 @@
               </div>
             </div>
 
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-700/60 space-y-2.5">
+            <div class="pt-2 border-t border-slate-100 dark:border-white/[0.06] space-y-2.5">
               <label for="profileNameInput" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">Alterar nome de exibição</label>
               <div class="flex gap-2">
-                <input id="profileNameInput" type="text" placeholder="Seu nome" class="flex-1 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
-                <button type="button" onclick="saveProfileName()" class="px-4 h-10 rounded-xl bg-sky-600 text-white text-xs font-bold">Salvar</button>
+                <input id="profileNameInput" type="text" placeholder="Seu nome" class="flex-1 h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <button type="button" onclick="saveProfileName()" class="px-4 h-11 rounded-2xl ocean-gradient text-white text-xs font-bold">Salvar</button>
               </div>
             </div>
 
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-700/60 space-y-2">
-              <button type="button" onclick="openInstallModal()" class="w-full h-11 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs font-bold flex items-center justify-center gap-2 transition">
+            <div class="pt-2 border-t border-slate-100 dark:border-white/[0.06] space-y-2">
+              <button type="button" onclick="openInstallModal()" class="w-full h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-mobile-screen-button"></i> Instalar aplicativo no celular
               </button>
-              <button type="button" onclick="toggleTheme()" class="w-full h-11 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs font-bold flex items-center justify-center gap-2 transition">
+              <button type="button" onclick="toggleTheme()" class="w-full h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-circle-half-stroke"></i> Alternar tema Claro / Escuro
               </button>
-              <button type="button" onclick="handleLogout()" class="w-full h-11 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-2 transition">
+              <button type="button" onclick="handleLogout()" class="w-full h-11 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-right-from-bracket"></i> Sair da conta
               </button>
             </div>
           </div>
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed">
             UID: <span id="accountUidDisplay">—</span><br />
-            <span class="font-semibold text-slate-500 dark:text-slate-400">Escala Bordo v1.0.4</span> • Criado por <strong>Mailson Cardoso</strong>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.5</span>
           </p>
         </section>
       </main>
 
       <!-- Barra de Navegação Inferior com Botão Central (+) -->
-      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-3 py-2 flex items-center justify-around z-30">
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-t border-slate-200 dark:border-white/[0.06] px-3 py-2 flex items-center justify-around z-30">
         <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-1 text-sky-600 dark:text-sky-400 text-[10px] font-bold w-14">
           <i class="fa-solid fa-house text-base"></i>
           <span>Início</span>
@@ -421,7 +445,7 @@
         </button>
 
         <!-- Botão Central (+) -->
-        <button type="button" onclick="openAddTripModal()" aria-label="Novo embarque" class="-mt-7 w-14 h-14 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white shadow-xl shadow-sky-600/35 flex items-center justify-center text-xl transition active:scale-95">
+        <button type="button" onclick="openAddTripModal()" aria-label="Novo embarque" class="-mt-7 w-14 h-14 rounded-2xl ocean-gradient text-white shadow-xl shadow-sky-500/35 flex items-center justify-center text-xl transition active:scale-95">
           <i class="fa-solid fa-plus"></i>
         </button>
 
@@ -440,7 +464,7 @@
   <!-- ==================== MODAL BOTTOM-SHEET: SALVAR EMBARQUE ==================== -->
   <div id="addTripModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('addTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-slate-800 rounded-t-3xl p-5 shadow-2xl">
+    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 shadow-2xl">
       <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
       <h3 class="text-base font-extrabold mb-1">Salvar embarque no histórico</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Registra o ciclo atual calculado na sua conta.</p>
@@ -448,12 +472,12 @@
       <div class="space-y-3">
         <div>
           <label for="modalVessel" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Embarcação (opcional)</label>
-          <input id="modalVessel" type="text" placeholder="Ex.: PSV Ocean, Navio Graneleiro..." class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <input id="modalVessel" type="text" placeholder="Ex.: PSV Ocean, Navio Graneleiro..." class="w-full h-11 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
-        <div id="modalTripSummary" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 text-xs text-slate-600 dark:text-slate-300"></div>
+        <div id="modalTripSummary" class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120] text-xs text-slate-600 dark:text-slate-300"></div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Cancelar</button>
-          <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-11 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Salvar agora</button>
+          <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Cancelar</button>
+          <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-11 rounded-2xl ocean-gradient text-white text-xs font-bold">Salvar agora</button>
         </div>
       </div>
     </div>
@@ -462,47 +486,47 @@
   <!-- ==================== MODAL BOTTOM-SHEET: INSTALAÇÃO PWA ==================== -->
   <div id="installModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('installModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-slate-800 rounded-t-3xl p-5 shadow-2xl">
+    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 shadow-2xl">
       <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
       <h3 class="text-base font-extrabold mb-2 flex items-center gap-2">
         <i class="fa-solid fa-mobile-screen text-sky-500"></i> Instalar no celular
       </h3>
 
-      <button type="button" id="pwaInstallBtn" onclick="triggerAndroidInstall()" class="hidden w-full mb-3 h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2">
+      <button type="button" id="pwaInstallBtn" onclick="triggerAndroidInstall()" class="hidden w-full mb-3 h-11 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2">
         <i class="fa-solid fa-download"></i> Instalar App agora (Android)
       </button>
 
       <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60">
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120]">
           <strong class="block mb-1 text-slate-800 dark:text-white"><i class="fa-brands fa-android text-emerald-500 mr-1"></i> Android (Chrome)</strong>
           Toque no menu <strong>⋮</strong> (canto superior direito) e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60">
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120]">
           <strong class="block mb-1 text-slate-800 dark:text-white"><i class="fa-brands fa-apple mr-1"></i> iPhone (Safari)</strong>
           Toque no ícone <strong>Compartilhar</strong> (quadrado com seta para cima) e selecione <strong>"Adicionar à Tela de Início"</strong>.
         </div>
       </div>
 
-      <button type="button" onclick="closeModal('installModal')" class="w-full mt-4 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Fechar</button>
+      <button type="button" onclick="closeModal('installModal')" class="w-full mt-4 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Fechar</button>
     </div>
   </div>
 
   <!-- ==================== MODAL BOTTOM-SHEET: CONFIRMAR EXCLUSÃO ==================== -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('confirmModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-slate-800 rounded-t-3xl p-5 shadow-2xl">
+    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 shadow-2xl">
       <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
       <h3 class="text-base font-extrabold mb-1">Limpar todo o histórico?</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Esta ação remove todos os embarques salvos da sua conta.</p>
       <div class="flex gap-2">
-        <button type="button" onclick="closeModal('confirmModal')" class="flex-1 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Cancelar</button>
-        <button type="button" onclick="clearAllHistory()" class="flex-1 h-11 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Sim, apagar</button>
+        <button type="button" onclick="closeModal('confirmModal')" class="flex-1 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Cancelar</button>
+        <button type="button" onclick="clearAllHistory()" class="flex-1 h-11 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Sim, apagar</button>
       </div>
     </div>
   </div>
 
   <!-- Toast discreto -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-20 opacity-0 pointer-events-none z-[100] bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl transition-all duration-200 max-w-[90vw] text-center"></div>
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-20 opacity-0 pointer-events-none z-[100] bg-slate-900 dark:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-white/10 transition-all duration-200 max-w-[90vw] text-center"></div>
 
   <!-- ==================== SCRIPT MODULAR (ES + FIREBASE v11.6.1) ==================== -->
   <script type="module">
@@ -525,7 +549,6 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Chaves do projeto Firebase (sistemaritimo)
     const firebaseConfig = typeof __firebase_config !== 'undefined'
       ? JSON.parse(__firebase_config)
       : {
@@ -587,7 +610,6 @@
       }
     }
 
-    // ==================== UTILITÁRIOS ====================
     const $ = (id) => document.getElementById(id);
     const escapeHTML = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -604,8 +626,8 @@
     function showToast(msg, type = 'info') {
       const el = $('toast');
       el.textContent = msg;
-      el.className = 'fixed top-4 left-1/2 -translate-x-1/2 opacity-100 translate-y-0 pointer-events-none z-[100] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl transition-all duration-200 max-w-[90vw] text-center ' +
-        (type === 'error' ? 'bg-rose-600' : type === 'success' ? 'bg-emerald-600' : 'bg-slate-900 dark:bg-slate-700');
+      el.className = 'fixed top-4 left-1/2 -translate-x-1/2 opacity-100 translate-y-0 pointer-events-none z-[100] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-white/10 transition-all duration-200 max-w-[90vw] text-center ' +
+        (type === 'error' ? 'bg-rose-600' : type === 'success' ? 'bg-emerald-600' : 'bg-slate-900 dark:bg-slate-800');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.classList.remove('opacity-100', 'translate-y-0');
@@ -622,7 +644,6 @@
       icon.classList.toggle('fa-eye-slash', !showing);
     }
 
-    // ==================== TEMA CLARO / ESCURO ====================
     function applyTheme(theme) {
       const root = document.documentElement;
       if (theme === 'dark') root.classList.add('dark');
@@ -635,7 +656,6 @@
       applyTheme(isDark ? 'light' : 'dark');
     }
 
-    // ==================== NAVEGAÇÃO & MODAIS ====================
     function switchTab(name) {
       document.querySelectorAll('.tab-view').forEach((s) => s.classList.add('hidden'));
       $('tab-' + name)?.classList.remove('hidden');
@@ -674,21 +694,20 @@
       $('confirmModal').classList.remove('hidden');
     }
 
-    // ==================== AUTENTICAÇÃO ====================
     function setAuthMode(mode) {
       authMode = mode;
       const isReg = mode === 'register';
       $('nameFieldWrap').classList.toggle('hidden', !isReg);
       $('forgotBtn').classList.toggle('hidden', isReg);
-      $('authSubmitLabel').textContent = isReg ? 'Criar minha conta' : 'Entrar na minha escala';
+      $('authSubmitLabel').textContent = isReg ? 'Criar conta' : 'Entrar';
       $('authPassword').setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
 
       $('tabLoginBtn').className = !isReg
-        ? 'flex-1 py-2 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm transition'
-        : 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 transition';
+        ? 'flex-1 py-2.5 text-xs font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition'
+        : 'flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition';
       $('tabRegisterBtn').className = isReg
-        ? 'flex-1 py-2 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm transition'
-        : 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 transition';
+        ? 'flex-1 py-2.5 text-xs font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition'
+        : 'flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition';
     }
 
     async function handleAuthSubmit(e) {
@@ -706,7 +725,10 @@
       $('authSubmitBtn').disabled = true;
 
       try {
-        try { localStorage.setItem(STORAGE_EMAIL_KEY, email); } catch {}
+        try {
+          if ($('rememberMe').checked) localStorage.setItem(STORAGE_EMAIL_KEY, email);
+          else localStorage.removeItem(STORAGE_EMAIL_KEY);
+        } catch {}
         if (authMode === 'register') {
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           if (name) await updateProfile(cred.user, { displayName: name });
@@ -753,7 +775,7 @@
       }
       $('appShell').classList.add('hidden');
       $('authScreen').classList.remove('hidden');
-      showToast('Você saiu da sua conta.');
+      showToast('Você saiu da conta.');
     }
 
     function enterDemoMode() {
@@ -763,7 +785,6 @@
       loadLocalThenRender(currentUser.uid);
     }
 
-    // ==================== SINCRONIZAÇÃO (LOCAL -> GETDOC 10s -> ONSNAPSHOT -> SETDOC) ====================
     function loadLocalThenRender(uid) {
       try {
         const cached = localStorage.getItem(userStorageKey(uid));
@@ -836,7 +857,6 @@
       );
     }
 
-    // ==================== RENDERIZAÇÃO & CÁLCULO ====================
     function applyUserDataToUI() {
       const nome = userData.nome || currentUser?.displayName || 'Marítimo';
       const email = userData.email || currentUser?.email || '';
@@ -961,7 +981,7 @@
 
       for (let m = 0; m < 12; m++) {
         const box = document.createElement('div');
-        box.className = 'p-2.5 rounded-2xl border border-slate-100 dark:border-slate-700/60 bg-slate-50/70 dark:bg-slate-900/40 overflow-hidden min-w-0';
+        box.className = 'p-2.5 rounded-2xl border border-slate-100 dark:border-white/[0.06] bg-slate-50/70 dark:bg-[#0b1120] overflow-hidden min-w-0';
         box.innerHTML = `<div class="text-center text-[11px] font-extrabold uppercase tracking-wide text-slate-700 dark:text-slate-200 mb-2">${monthNames[m]}</div>`;
         const days = document.createElement('div');
         days.className = 'cal-days';
@@ -1004,9 +1024,9 @@
           <div class="min-w-0">
             <strong class="text-xs font-extrabold block truncate">${escapeHTML(t.vessel || 'Embarque')}</strong>
             <span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)}</span>
-            <span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700">${escapeHTML(t.work)}x${escapeHTML(t.rest)}</span>
+            <span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${escapeHTML(t.work)}x${escapeHTML(t.rest)}</span>
           </div>
-          <button type="button" onclick="deleteTrip('${escapeHTML(t.id)}')" class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs flex items-center justify-center shrink-0" aria-label="Excluir">
+          <button type="button" onclick="deleteTrip('${escapeHTML(t.id)}')" class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs flex items-center justify-center shrink-0" aria-label="Excluir">
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>
@@ -1058,29 +1078,49 @@
       showToast('Nome atualizado!', 'success');
     }
 
-    // ==================== PWA DINÂMICO (ÍCONE CANVAS + MANIFEST BLOB) ====================
+    // Ícone PWA com Âncora Branca sobre degradê marítimo
     function createAppIconDataURL(size) {
       const c = document.createElement('canvas');
       c.width = size; c.height = size;
       const ctx = c.getContext('2d');
       const g = ctx.createLinearGradient(0, 0, size, size);
       g.addColorStop(0, '#0f253e');
-      g.addColorStop(1, '#0284c7');
+      g.addColorStop(0.55, '#0284c7');
+      g.addColorStop(1, '#06b6d4');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.roundRect(0, 0, size, size, size * 0.22);
+      ctx.roundRect(0, 0, size, size, size * 0.24);
       ctx.fill();
-      ctx.fillStyle = '#38bdf8';
+
+      // Desenho vetorial da âncora branca
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = size * 0.075;
+      const cx = size / 2;
+
+      // Argola superior
       ctx.beginPath();
-      ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
-      ctx.lineWidth = Math.max(2, size * 0.025);
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.arc(cx, size * 0.26, size * 0.07, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = `800 ${size * 0.38}px "Plus Jakarta Sans", system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('EB', size / 2, size / 2 + size * 0.02);
+
+      // Haste vertical
+      ctx.beginPath();
+      ctx.moveTo(cx, size * 0.33);
+      ctx.lineTo(cx, size * 0.78);
+      ctx.stroke();
+
+      // Travessa horizontal
+      ctx.beginPath();
+      ctx.moveTo(cx - size * 0.16, size * 0.45);
+      ctx.lineTo(cx + size * 0.16, size * 0.45);
+      ctx.stroke();
+
+      // Braços curvos da âncora
+      ctx.beginPath();
+      ctx.arc(cx, size * 0.56, size * 0.23, Math.PI * 0.12, Math.PI * 0.88);
+      ctx.stroke();
+
       return c.toDataURL('image/png');
     }
 
@@ -1093,8 +1133,8 @@
           short_name: 'Escala Bordo',
           start_url: './',
           display: 'standalone',
-          background_color: '#0f253e',
-          theme_color: '#0f253e',
+          background_color: '#0b1120',
+          theme_color: '#0b1120',
           icons: [
             { src: icon192, sizes: '192x192', type: 'image/png' },
             { src: icon512, sizes: '512x512', type: 'image/png' }
@@ -1130,7 +1170,6 @@
       closeModal('installModal');
     }
 
-    // Expor funções para os atributos HTML (onclick / onsubmit)
     Object.assign(window, {
       toggleTheme,
       togglePasswordVisibility,
@@ -1153,11 +1192,11 @@
       triggerAndroidInstall
     });
 
-    // ==================== INICIALIZAÇÃO ====================
     (() => {
       try {
         const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
         if (savedTheme) applyTheme(savedTheme);
+        else applyTheme('dark');
         const lastEmail = localStorage.getItem(STORAGE_EMAIL_KEY);
         if (lastEmail) $('authEmail').value = lastEmail;
       } catch {}
@@ -1183,7 +1222,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=8').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=9').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
