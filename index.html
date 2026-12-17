@@ -44,30 +44,30 @@
     }
     /* Animação suave para modais bottom-sheet */
     .sheet-backdrop {
-      transition: opacity 0.22s ease;
-    }
-    .sheet-panel {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    /* Calendário anual compacto */
+    /* Calendário anual compacto e responsivo para mobile */
     .cal-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
     .cal-days {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 2px;
       text-align: center;
+      width: 100%;
     }
     .cal-day {
+      width: 100%;
       aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      border-radius: 5px;
-      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-size: 10px;
       font-weight: 600;
+      line-height: 1;
+      min-width: 0;
     }
     .cal-day.workday { background: #d1fae5; color: #065f46; font-weight: 800; }
     .cal-day.restday { background: #dbeafe; color: #1e40af; font-weight: 800; }
@@ -130,7 +130,7 @@
 
           <div>
             <label for="authEmail" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">E-mail</label>
-            <input id="authEmail" type="email" required autocomplete="username" placeholder="seu@email.com"
+            <input id="authEmail" name="username" type="email" required autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="seu@email.com"
               class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
 
@@ -141,8 +141,14 @@
                 Esqueci a senha
               </button>
             </div>
-            <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••"
-              class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <div class="relative">
+              <input id="authPassword" name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••"
+                class="w-full h-11 pl-3.5 pr-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <button type="button" onclick="togglePasswordVisibility()" aria-label="Mostrar ou ocultar senha"
+                class="absolute right-0 top-0 h-11 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
+                <i id="togglePasswordIcon" class="fa-solid fa-eye text-sm"></i>
+              </button>
+            </div>
           </div>
 
           <button type="submit" id="authSubmitBtn" class="w-full h-12 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-lg shadow-sky-600/25 transition flex items-center justify-center gap-2">
@@ -158,7 +164,7 @@
 
       <p class="text-center text-[11px] text-slate-400 mt-5 pb-2">
         PWA pronto para instalar no Android e iPhone<br />
-        <span class="text-slate-500">Criado por <strong class="text-slate-300">Mailson Cardoso</strong> • v1.0.0</span>
+        <span class="text-slate-500">Criado por <strong class="text-slate-300">Mailson Cardoso</strong> • v1.0.2</span>
       </p>
     </div>
 
@@ -388,7 +394,7 @@
           </div>
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed">
             UID: <span id="accountUidDisplay">—</span><br />
-            <span class="font-semibold text-slate-500 dark:text-slate-400">Escala Bordo v1.0.0</span> • Criado por <strong>Mailson Cardoso</strong>
+            <span class="font-semibold text-slate-500 dark:text-slate-400">Escala Bordo v1.0.2</span> • Criado por <strong>Mailson Cardoso</strong>
           </p>
         </section>
       </main>
@@ -588,12 +594,22 @@
     function showToast(msg, type = 'info') {
       const el = $('toast');
       el.textContent = msg;
-      el.className = 'fixed top-4 left-1/2 -translate-x-1/2 opacity-100 translate-y-0 z-[100] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl transition-all duration-200 max-w-[90vw] text-center ' +
+      el.className = 'fixed top-4 left-1/2 -translate-x-1/2 opacity-100 translate-y-0 pointer-events-none z-[100] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl transition-all duration-200 max-w-[90vw] text-center ' +
         (type === 'error' ? 'bg-rose-600' : type === 'success' ? 'bg-emerald-600' : 'bg-slate-900 dark:bg-slate-700');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
         el.classList.add('opacity-0', '-translate-y-20');
-      }, 3200);
+      }, 3000);
+    }
+
+    function togglePasswordVisibility() {
+      const input = $('authPassword');
+      const icon = $('togglePasswordIcon');
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      icon.classList.toggle('fa-eye', showing);
+      icon.classList.toggle('fa-eye-slash', !showing);
     }
 
     // ==================== TEMA CLARO / ESCURO ====================
@@ -938,13 +954,13 @@
 
       for (let m = 0; m < 12; m++) {
         const box = document.createElement('div');
-        box.className = 'p-2 rounded-xl border border-slate-100 dark:border-slate-700/60 bg-slate-50/60 dark:bg-slate-900/40';
-        box.innerHTML = `<div class="text-center text-[10px] font-extrabold uppercase text-slate-600 dark:text-slate-300 mb-1.5">${monthNames[m]}</div>`;
+        box.className = 'p-2.5 rounded-2xl border border-slate-100 dark:border-slate-700/60 bg-slate-50/70 dark:bg-slate-900/40 overflow-hidden min-w-0';
+        box.innerHTML = `<div class="text-center text-[11px] font-extrabold uppercase tracking-wide text-slate-700 dark:text-slate-200 mb-2">${monthNames[m]}</div>`;
         const days = document.createElement('div');
         days.className = 'cal-days';
         weekdays.forEach((w) => {
           const el = document.createElement('div');
-          el.className = 'text-[8px] font-bold text-slate-400 pb-0.5';
+          el.className = 'text-[9px] font-bold text-slate-400 pb-1 flex items-center justify-center min-w-0';
           el.textContent = w;
           days.appendChild(el);
         });
@@ -1110,6 +1126,7 @@
     // Expor funções para os atributos HTML (onclick / onsubmit)
     Object.assign(window, {
       toggleTheme,
+      togglePasswordVisibility,
       setAuthMode,
       handleAuthSubmit,
       handlePasswordReset,
@@ -1159,7 +1176,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=4').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=6').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
