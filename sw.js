@@ -1,3 +1,3 @@
-// Incremente sempre a versão ao publicar grandes mudanças (ex.: v2 -> v3)
-const CACHE_NAME = 'app-offline-v3';
+// Incremente sempre a versão ao publicar grandes mudanças (ex.: v3 -> v4)
+const CACHE_NAME = 'app-offline-v4';
 // ... existing code ...

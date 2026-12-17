@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f253e" />
-  <title>Minha Escala Marítima</title>
+  <title>Escala Bordo</title>
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -90,7 +90,7 @@
       <div class="pt-6">
         <div class="flex items-center justify-between">
           <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-300">
-            <i class="fa-solid fa-anchor"></i> Minha Escala Marítima
+            <i class="fa-solid fa-anchor"></i> Escala Bordo
           </div>
           <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Alternar tema">
             <i class="fa-solid fa-moon text-sm dark:hidden"></i>
@@ -157,7 +157,8 @@
       </div>
 
       <p class="text-center text-[11px] text-slate-400 mt-5 pb-2">
-        PWA pronto para instalar no Android e iPhone
+        PWA pronto para instalar no Android e iPhone<br />
+        <span class="text-slate-500">Criado por <strong class="text-slate-300">Mailson Cardoso</strong> • v1.0.0</span>
       </p>
     </div>
 
@@ -172,7 +173,7 @@
               <i class="fa-solid fa-ship"></i>
             </div>
             <div>
-              <div class="text-[10px] uppercase tracking-widest text-sky-300 font-bold">Minha Escala</div>
+              <div class="text-[10px] uppercase tracking-widest text-sky-300 font-bold">Escala Bordo</div>
               <div id="headerUserName" class="text-sm font-extrabold leading-tight">Marítimo</div>
             </div>
           </div>
@@ -385,9 +386,9 @@
               </button>
             </div>
           </div>
-
-          <p class="text-center text-[10px] text-slate-400 px-2">
-            UID: <span id="accountUidDisplay">—</span>
+          <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed">
+            UID: <span id="accountUidDisplay">—</span><br />
+            <span class="font-semibold text-slate-500 dark:text-slate-400">Escala Bordo v1.0.0</span> • Criado por <strong>Mailson Cardoso</strong>
           </p>
         </section>
       </main>
@@ -1046,11 +1047,17 @@
       ctx.beginPath();
       ctx.roundRect(0, 0, size, size, size * 0.22);
       ctx.fill();
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(2, size * 0.025);
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.stroke();
       ctx.fillStyle = '#ffffff';
-      ctx.font = `bold ${size * 0.48}px sans-serif`;
+      ctx.font = `800 ${size * 0.38}px "Plus Jakarta Sans", system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('⚓', size / 2, size / 2 + size * 0.03);
+      ctx.fillText('EB', size / 2, size / 2 + size * 0.02);
       return c.toDataURL('image/png');
     }
 
@@ -1059,8 +1066,8 @@
         const icon192 = createAppIconDataURL(192);
         const icon512 = createAppIconDataURL(512);
         const manifest = {
-          name: 'Minha Escala Marítima',
-          short_name: 'Escala Marítima',
+          name: 'Escala Bordo',
+          short_name: 'Escala Bordo',
           start_url: './',
           display: 'standalone',
           background_color: '#0f253e',
@@ -1152,7 +1159,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=3').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=4').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
