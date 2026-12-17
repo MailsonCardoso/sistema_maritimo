@@ -215,7 +215,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.6</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.7</span>
       </p>
     </div>
 
@@ -351,7 +351,10 @@
             </div>
 
             <button type="button" onclick="calculateAndSaveConfig()" class="w-full mt-4 h-12 rounded-2xl ocean-gradient hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition flex items-center justify-center gap-2">
-              <i class="fa-solid fa-calculator"></i> Calcular e salvar escala
+              <i class="fa-solid fa-calculator"></i> Atualizar previsão
+            </button>
+            <button type="button" onclick="openAddTripModal()" class="w-full mt-2.5 h-11 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 font-bold text-xs transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-bookmark text-sky-500"></i> Registrar no histórico
             </button>
           </div>
         </section>
@@ -393,13 +396,18 @@
         <!-- ABA: HISTÓRICO -->
         <section id="tab-history" class="tab-view hidden space-y-4">
           <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center justify-between mb-3 gap-2">
               <h2 class="text-sm font-extrabold flex items-center gap-2">
-                <i class="fa-solid fa-clock-rotate-left text-sky-500"></i> Histórico de embarques
+                <i class="fa-solid fa-clock-rotate-left text-sky-500"></i> Histórico
               </h2>
-              <button type="button" onclick="confirmClearHistory()" class="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline">
-                Limpar tudo
-              </button>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="openAddTripModal()" class="text-[11px] font-bold px-2.5 py-1 rounded-xl ocean-gradient text-white flex items-center gap-1 shadow-sm">
+                  <i class="fa-solid fa-plus text-[10px]"></i> Registrar
+                </button>
+                <button type="button" onclick="confirmClearHistory()" class="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline">
+                  Limpar
+                </button>
+              </div>
             </div>
             <div id="historyList" class="divide-y divide-slate-100 dark:divide-white/[0.06]">
               <p class="text-xs text-slate-400 py-4 text-center">Nenhum embarque salvo ainda.</p>
@@ -442,7 +450,7 @@
           </div>
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.6</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.7</span>
           </p>
         </section>
       </main>
@@ -459,7 +467,7 @@
         </button>
 
         <!-- Botão Central (+) -->
-        <button type="button" onclick="openAddTripModal()" aria-label="Novo embarque" class="-mt-7 w-14 h-14 rounded-2xl ocean-gradient text-white shadow-xl shadow-sky-500/35 flex items-center justify-center text-xl transition active:scale-95">
+        <button type="button" onclick="openAddTripModal()" aria-label="Registrar embarque no histórico" title="Registrar embarque no histórico" class="-mt-7 w-14 h-14 rounded-2xl ocean-gradient text-white shadow-xl shadow-sky-500/35 flex items-center justify-center text-xl transition active:scale-95">
           <i class="fa-solid fa-plus"></i>
         </button>
 
@@ -1236,7 +1244,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=10').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=11').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
