@@ -44,6 +44,8 @@
     }
     /* Animação suave para modais bottom-sheet */
     .sheet-backdrop {
+      transition: opacity 0.2s ease;
+    }
     /* Calendário anual compacto e responsivo para mobile */
     .cal-grid {
       display: grid;
@@ -78,6 +80,18 @@
     /* Ocultar scrollbar mantendo rolagem */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Corrige largura mínima intrínseca do input date no Safari (iOS) */
+    input[type="date"] {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+    }
   </style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
@@ -163,8 +177,7 @@
       </div>
 
       <p class="text-center text-[11px] text-slate-400 mt-5 pb-2">
-        PWA pronto para instalar no Android e iPhone<br />
-        <span class="text-slate-500">Criado por <strong class="text-slate-300">Mailson Cardoso</strong> • v1.0.2</span>
+        <span class="text-slate-500">Criado por <strong class="text-slate-300">Mailson Cardoso</strong> • v1.0.4</span>
       </p>
     </div>
 
@@ -195,10 +208,7 @@
           </div>
         </div>
 
-        <div class="mt-4 flex items-center justify-between text-[11px] text-sky-200/90">
-          <span id="syncStatus" class="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-full">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Sincronizado
-          </span>
+        <div class="mt-4 flex items-center justify-end text-[11px] text-sky-200/90">
           <span id="headerCycleLabel" class="font-semibold">Ciclo 45x45</span>
         </div>
       </header>
@@ -262,26 +272,26 @@
           </div>
 
           <!-- Configuração rápida da escala -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/60 overflow-hidden">
             <h2 class="text-sm font-extrabold mb-3 flex items-center gap-2">
               <i class="fa-solid fa-sliders text-sky-500"></i> Configurar minha escala
             </h2>
             <div class="grid grid-cols-2 gap-3">
-              <div>
+              <div class="min-w-0">
                 <label for="embark" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Data do embarque</label>
-                <input type="date" id="embark" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <input type="date" id="embark" class="w-full min-w-0 max-w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label for="actualDisembark" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Desembarque real</label>
-                <input type="date" id="actualDisembark" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <input type="date" id="actualDisembark" class="w-full min-w-0 max-w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label for="workDays" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Dias embarcado</label>
-                <input type="number" id="workDays" min="1" max="365" value="45" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <input type="number" id="workDays" min="1" max="365" value="45" class="w-full min-w-0 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label for="restDays" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Dias de descanso</label>
-                <input type="number" id="restDays" min="1" max="365" value="45" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <input type="number" id="restDays" min="1" max="365" value="45" class="w-full min-w-0 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
             </div>
 
@@ -394,7 +404,7 @@
           </div>
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed">
             UID: <span id="accountUidDisplay">—</span><br />
-            <span class="font-semibold text-slate-500 dark:text-slate-400">Escala Bordo v1.0.2</span> • Criado por <strong>Mailson Cardoso</strong>
+            <span class="font-semibold text-slate-500 dark:text-slate-400">Escala Bordo v1.0.4</span> • Criado por <strong>Mailson Cardoso</strong>
           </p>
         </section>
       </main>
@@ -751,7 +761,6 @@
       $('authScreen').classList.add('hidden');
       $('appShell').classList.remove('hidden');
       loadLocalThenRender(currentUser.uid);
-      $('syncStatus').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Modo local';
     }
 
     // ==================== SINCRONIZAÇÃO (LOCAL -> GETDOC 10s -> ONSNAPSHOT -> SETDOC) ====================
@@ -819,12 +828,10 @@
             userData = { ...structuredClone(DEFAULT_DB), ...snap.data() };
             try { localStorage.setItem(userStorageKey(user.uid), JSON.stringify(userData)); } catch {}
             applyUserDataToUI();
-            $('syncStatus').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Sincronizado';
           }
         },
         (err) => {
           console.error('Erro no onSnapshot:', err);
-          $('syncStatus').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Offline';
         }
       );
     }
@@ -1176,7 +1183,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=6').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=8').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
