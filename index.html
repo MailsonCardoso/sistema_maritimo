@@ -244,7 +244,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.10</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.11</span>
       </p>
     </div>
 
@@ -488,9 +488,29 @@
               </button>
             </div>
           </div>
+
+          <!-- Painel Admin (visível APENAS para o e-mail do administrador) -->
+          <div id="adminPanel" class="hidden bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-sky-500/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold flex items-center gap-2 text-sky-600 dark:text-sky-400">
+                <i class="fa-solid fa-shield-halved"></i> Painel Admin
+              </h3>
+              <button type="button" onclick="loadAdminStats()" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 transition flex items-center gap-1">
+                <i class="fa-solid fa-rotate text-[10px]"></i> Atualizar
+              </button>
+            </div>
+            <div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-3 flex items-center justify-between">
+              <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Usuários cadastrados</span>
+              <strong id="adminUserCount" class="text-xl font-extrabold text-slate-900 dark:text-white">—</strong>
+            </div>
+            <div id="adminUsersList" class="max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
+              <p class="text-slate-400 text-center py-2">Toque em Atualizar para carregar.</p>
+            </div>
+          </div>
+
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.10</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.11</span>
           </p>
         </section>
       </main>
@@ -605,6 +625,8 @@
     import {
       initializeFirestore,
       persistentLocalCache,
+      collection,
+      getDocs,
       doc,
       getDoc,
       setDoc,
@@ -622,6 +644,7 @@
           appId: "1:45558259928:web:80f81b12229d816a00f7ad"
         };
 
+    const ADMIN_EMAIL = 'mailsonccardoso@gmail.com';
     const HAS_FIREBASE = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
     const STORAGE_EMAIL_KEY = 'escala_last_email';
     const STORAGE_THEME_KEY = 'escala_theme';
@@ -676,6 +699,7 @@
     const escapeHTML = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
+    const isAdminUser = () => Boolean(currentUser?.email && currentUser.email.toLowerCase() === ADMIN_EMAIL);
     const fmtDate = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
     const parseDate = (v) => {
       if (!v) return null;
@@ -748,6 +772,7 @@
         btn.classList.toggle('text-slate-400', !active);
       });
       if (name === 'calendar') renderYearCalendar();
+      if (name === 'account' && isAdminUser()) loadAdminStats();
     }
 
     function closeModal(id) {
@@ -776,6 +801,37 @@
         return;
       }
       $('confirmModal').classList.remove('hidden');
+    }
+
+    async function loadAdminStats() {
+      if (!isAdminUser() || !db) return;
+      const listEl = $('adminUsersList');
+      const countEl = $('adminUserCount');
+      listEl.innerHTML = '<p class="text-slate-400 text-center py-2"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Carregando...</p>';
+      try {
+        const snap = await getDocs(collection(db, 'usuarios'));
+        countEl.textContent = String(snap.size);
+        if (snap.empty) {
+          listEl.innerHTML = '<p class="text-slate-400 text-center py-2">Nenhum usuário encontrado.</p>';
+          return;
+        }
+        const items = [];
+        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+        items.sort((a, b) => (b.atualizadoEm || 0) - (a.atualizadoEm || 0));
+        listEl.innerHTML = items.map((u) => `
+          <div class="py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <strong class="block truncate text-slate-800 dark:text-slate-100">${escapeHTML(u.nome || 'Sem nome')}</strong>
+              <span class="block truncate text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(u.email || u.id)}</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">${escapeHTML((u.trips || []).length)} reg.</span>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Erro ao carregar painel admin:', err);
+        countEl.textContent = '!';
+        listEl.innerHTML = '<p class="text-rose-500 text-center py-2 text-[11px]">Sem permissão no Firestore. Atualize a regra de segurança para o e-mail admin.</p>';
+      }
     }
 
     async function shareScale() {
@@ -884,6 +940,7 @@
       haptic(10);
       if (unsubscribeDoc) { unsubscribeDoc(); unsubscribeDoc = null; }
       currentUser = null;
+      $('adminPanel').classList.add('hidden');
       if (HAS_FIREBASE && auth) {
         try { await signOut(auth); } catch {}
       }
@@ -980,6 +1037,7 @@
       $('accountEmailDisplay').textContent = email;
       $('accountUidDisplay').textContent = currentUser?.uid || '—';
       $('profileNameInput').value = nome;
+      $('adminPanel').classList.toggle('hidden', !isAdminUser());
 
       const cfg = userData.config || DEFAULT_DB.config;
       $('embark').value = cfg.embark || todayISO();
@@ -1368,6 +1426,7 @@
       deleteTrip,
       clearAllHistory,
       saveProfileName,
+      loadAdminStats,
       triggerAndroidInstall
     });
 
@@ -1405,7 +1464,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=14').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=15').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
