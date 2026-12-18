@@ -257,7 +257,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-xs text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.21</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.22</span>
       </p>
     </div>
 
@@ -308,26 +308,11 @@
           <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
             <div class="flex items-center justify-between gap-2">
               <span id="statusLabel" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Seu ciclo atual</span>
-              <span id="statusPill" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 whitespace-nowrap">
-                Aguardando dados
-              </span>
-            </div>
-
-            <div id="mainDate" class="text-2xl font-extrabold mt-2.5 tracking-tight">Informe seu embarque</div>
-            <p id="mainDescription" class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Configure as datas para calcular sua previsão automaticamente.
-            </p>
-
-            <div class="grid grid-cols-2 gap-3 mt-4">
-              <div class="bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] rounded-2xl p-3.5 min-w-0">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block whitespace-nowrap">Previsão desembarque</span>
-                <strong id="disembarkMetric" class="text-base font-extrabold block mt-1 whitespace-nowrap">—</strong>
-                <small id="workDaysMetric" class="text-xs text-slate-400 block mt-0.5 whitespace-nowrap">—</small>
-              </div>
-              <div class="bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] rounded-2xl p-3.5 min-w-0">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block whitespace-nowrap">Próximo embarque</span>
-                <strong id="nextMetric" class="text-base font-extrabold block mt-1 whitespace-nowrap">—</strong>
-                <small id="restDaysMetric" class="text-xs text-slate-400 block mt-0.5 whitespace-nowrap">—</small>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="extraDaysBadge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 whitespace-nowrap"></span>
+                <span id="statusPill" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 whitespace-nowrap">
+                  Aguardando dados
+                </span>
               </div>
             </div>
 
@@ -409,6 +394,9 @@
             <button type="button" onclick="openAddTripModal()" class="w-full mt-2.5 h-12 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 font-bold text-sm transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-bookmark text-sky-500"></i> Registrar no histórico
             </button>
+            <button type="button" onclick="openExtraDaysModal()" class="w-full mt-2.5 h-12 rounded-2xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-calendar-plus"></i> Registrar dobra / extensão
+            </button>
           </div>
         </section>
 
@@ -475,6 +463,20 @@
               <p class="text-sm text-slate-400 py-5 text-center">Nenhum embarque salvo ainda.</p>
             </div>
           </div>
+
+          <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <h3 class="text-base font-extrabold flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-calendar-plus text-amber-500"></i> Dobras / Extensões
+              </h3>
+              <button type="button" onclick="openExtraDaysModal()" class="text-xs font-bold h-9 px-3 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center gap-1.5 whitespace-nowrap">
+                <i class="fa-solid fa-plus text-[11px]"></i> Nova dobra
+              </button>
+            </div>
+            <div id="dobrasList" class="divide-y divide-slate-100 dark:divide-white/[0.06]">
+              <p class="text-sm text-slate-400 py-4 text-center">Nenhuma dobra registrada ainda.</p>
+            </div>
+          </div>
         </section>
 
         <!-- ABA: CONTA / CONFIGURAÇÕES -->
@@ -532,7 +534,7 @@
 
           <p class="text-center text-xs text-slate-400 px-2 leading-relaxed no-select">
             <span class="text-[11px]">UID: <span id="accountUidDisplay">—</span></span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.21</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.22</span>
           </p>
         </section>
       </main>
@@ -565,39 +567,81 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL BOTTOM-SHEET: SALVAR EMBARQUE ==================== -->
+  <!-- ==================== MODAL CENTRAL: REGISTRAR EMBARQUE ==================== -->
   <div id="addTripModal" class="fixed inset-0 z-50 hidden">
-    <div onclick="closeModal('addTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 safe-bottom shadow-2xl">
-      <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
-      <h3 class="text-base font-extrabold mb-1 flex items-center gap-2">
-        <i class="fa-solid fa-bookmark text-sky-500"></i> Registrar no histórico
-      </h3>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">Salve este período de embarque na sua lista.</p>
-      <div id="modalTripSummary" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] text-sm leading-relaxed mb-3.5"></div>
-      <label for="modalVessel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Navio / Unidade (opcional)</label>
-      <input id="modalVessel" type="text" placeholder="Ex.: FPSO Pioneiro" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 mb-4" />
-      <div class="flex gap-2.5">
-        <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
-        <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-12 rounded-2xl ocean-gradient hover:opacity-95 text-white text-sm font-bold shadow-md shadow-sky-500/20">Salvar embarque</button>
+    <div onclick="closeModal('addTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-5 pointer-events-none">
+      <div class="pointer-events-auto w-full max-w-[360px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl">
+        <h3 class="text-base font-extrabold mb-1 text-slate-900 dark:text-white">Registrar no histórico</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Salve este ciclo na lista de embarques.</p>
+        <div id="modalTripSummary" class="text-xs bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] rounded-2xl p-3 mb-3 leading-relaxed"></div>
+        <label for="modalVessel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Embarcação / Unidade (opcional)</label>
+        <input id="modalVessel" type="text" placeholder="Ex.: FPSO P-70" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        <div class="flex gap-2.5 mt-4">
+          <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
+          <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-12 rounded-2xl ocean-gradient text-white text-sm font-bold">Salvar</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL CENTRAL: DETALHE DO FERIADO ==================== -->
+  <!-- ==================== MODAL CENTRAL: FERIADOS E DATAS ==================== -->
   <div id="holidayModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('holidayModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
     <div class="absolute inset-0 flex items-center justify-center p-5 pointer-events-none">
       <div class="pointer-events-auto w-full max-w-[340px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl text-center">
-        <div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-xl mx-auto mb-3">
+        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl mx-auto mb-3">
           <i class="fa-solid fa-calendar-day"></i>
         </div>
-        <div id="holidayModalDate" class="text-xs font-bold uppercase tracking-wider text-rose-500 mb-1">—</div>
-        <h3 id="holidayModalTitle" class="text-lg font-extrabold leading-snug text-slate-900 dark:text-white mb-1">—</h3>
-        <div id="holidayModalSubtitle" class="text-sm text-slate-500 dark:text-slate-400 mb-3">—</div>
-        <div id="holidayModalBadge" class="flex justify-center mb-4"></div>
-        <div id="holidayModalList" class="hidden space-y-2 mb-4 text-left"></div>
-        <button type="button" onclick="closeModal('holidayModal')" class="w-full h-12 rounded-2xl ocean-gradient hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-sky-500/20 transition">Fechar</button>
+        <div id="holidayModalDate" class="text-xs font-bold uppercase tracking-wider text-rose-500 mb-1"></div>
+        <h3 id="holidayModalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug"></h3>
+        <div id="holidayModalType" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4"></div>
+        <div id="holidayModalStatus" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5"></div>
+        <button type="button" onclick="closeModal('holidayModal')" class="w-full h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold transition">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CENTRAL: DOBRA / EXTENSÃO ==================== -->
+  <div id="extraDaysModal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeModal('extraDaysModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-5 pointer-events-none">
+      <div class="pointer-events-auto w-full max-w-[360px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-calendar-plus"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Dobra / Extensão</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Ajuste dias extras a bordo neste ciclo.</p>
+          </div>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label for="extraDaysInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Dias extras (dobra)</label>
+            <input id="extraDaysInput" type="number" min="0" max="365" value="0" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+
+          <div>
+            <label for="extraRuleInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">O que acontece com o descanso?</label>
+            <select id="extraRuleInput" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="keep">Manter descanso normal</option>
+              <option value="deduct">Descontar do descanso (dias comprados)</option>
+              <option value="add">Somar no descanso</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="extraNoteInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Observação (opcional)</label>
+            <input id="extraNoteInput" type="text" placeholder="Ex.: Atraso de rendição / voo" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 mt-5">
+          <button type="button" onclick="removeExtraDays()" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold">Remover dobra</button>
+          <button type="button" onclick="applyExtraDays()" class="flex-1 h-12 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-md shadow-amber-500/20">Aplicar dobra</button>
+        </div>
       </div>
     </div>
   </div>
@@ -702,9 +746,12 @@
         restDays: 45,
         actualDisembark: '',
         countRule: 'inclusive',
-        restRule: 'next'
+        restRule: 'next',
+        extraDays: 0,
+        extraRule: 'keep'
       },
-      trips: []
+      trips: [],
+      dobras: []
     };
 
     let app = null;
@@ -888,40 +935,87 @@
       $('installModal').classList.remove('hidden');
     }
 
-    function openHolidayModal(date, dayHolidays, phase) {
+    function openExtraDaysModal() {
       haptic(10);
-      const weekday = date.toLocaleDateString('pt-BR', { weekday: 'long' });
-      const dateStr = date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-      $('holidayModalDate').textContent = `${weekday}, ${dateStr}`;
+      const cfg = userData.config || DEFAULT_DB.config;
+      $('extraDaysInput').value = Number(cfg.extraDays || 0);
+      $('extraRuleInput').value = cfg.extraRule || 'keep';
+      $('extraNoteInput').value = '';
+      $('extraDaysModal').classList.remove('hidden');
+    }
 
-      const badgeHTML = phase === 'work'
-        ? '<span class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"><i class="w-2 h-2 rounded-full bg-emerald-500"></i>Embarcado</span>'
-        : phase === 'rest'
-        ? '<span class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300"><i class="w-2 h-2 rounded-full bg-sky-500"></i>Em descanso</span>'
-        : '<span class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><i class="w-2 h-2 rounded-full bg-slate-400"></i>Fora do ciclo</span>';
-      $('holidayModalBadge').innerHTML = badgeHTML;
+    async function applyExtraDays() {
+      haptic(14);
+      const extraDays = Number($('extraDaysInput').value || 0);
+      if (!Number.isInteger(extraDays) || extraDays < 0 || extraDays > 365) {
+        showToast('Informe um número válido de dias extras.', 'error');
+        return;
+      }
+      const extraRule = $('extraRuleInput').value || 'keep';
+      const note = $('extraNoteInput').value.trim();
 
-      const listEl = $('holidayModalList');
-      const subtitleEl = $('holidayModalSubtitle');
+      const config = {
+        ...(userData.config || DEFAULT_DB.config),
+        extraDays,
+        extraRule
+      };
 
-      if (dayHolidays.length === 1) {
-        $('holidayModalTitle').textContent = dayHolidays[0].name;
-        subtitleEl.textContent = dayHolidays[0].type;
-        subtitleEl.classList.remove('hidden');
-        listEl.classList.add('hidden');
-        listEl.innerHTML = '';
-      } else {
-        $('holidayModalTitle').textContent = `${dayHolidays.length} datas comemorativas`;
-        subtitleEl.classList.add('hidden');
-        listEl.classList.remove('hidden');
-        listEl.innerHTML = dayHolidays.map((h) => `
-          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06]">
-            <strong class="block text-sm font-extrabold text-slate-800 dark:text-slate-100">${escapeHTML(h.name)}</strong>
-            <span class="text-xs text-slate-500 dark:text-slate-400">${escapeHTML(h.type)}</span>
-          </div>
-        `).join('');
+      const dobras = [...(userData.dobras || [])];
+      if (extraDays > 0) {
+        const embarkDate = parseDate(config.embark);
+        dobras.unshift({
+          id: String(Date.now()),
+          date: embarkDate ? fmtDate(embarkDate) : fmtDate(new Date()),
+          days: extraDays,
+          rule: extraRule,
+          note
+        });
       }
 
+      closeModal('extraDaysModal');
+      await saveUserData({ config, dobras });
+      applyUserDataToUI();
+      showToast(extraDays > 0 ? `Dobra de +${extraDays}d aplicada!` : 'Dobra zerada.', 'success');
+    }
+
+    async function removeExtraDays() {
+      haptic(10);
+      const config = {
+        ...(userData.config || DEFAULT_DB.config),
+        extraDays: 0,
+        extraRule: 'keep'
+      };
+      closeModal('extraDaysModal');
+      await saveUserData({ config });
+      applyUserDataToUI();
+      showToast('Dobra removida. Ciclo normal restaurado.');
+    }
+
+    async function deleteDobra(id) {
+      haptic(10);
+      const dobras = (userData.dobras || []).filter((d) => d.id !== id);
+      await saveUserData({ dobras });
+      renderDobras();
+      showToast('Registro de dobra removido.');
+    }
+
+    function openHolidayModal(date, dayHolidays, phase) {
+      haptic(10);
+      const dateStr = date.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+      $('holidayModalDate').textContent = dateStr;
+      $('holidayModalTitle').textContent = dayHolidays.map((h) => h.name).join(' / ');
+      $('holidayModalType').textContent = dayHolidays.map((h) => h.type).join(' • ');
+      const statusEl = $('holidayModalStatus');
+      if (phase === 'work') {
+        statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300';
+        statusEl.textContent = '● Embarcado';
+      } else if (phase === 'rest') {
+        statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300';
+        statusEl.textContent = '● Em descanso';
+      } else {
+        statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+        statusEl.textContent = '● Fora do ciclo';
+      }
       $('holidayModal').classList.remove('hidden');
     }
 
@@ -1195,6 +1289,7 @@
 
       calculateScale();
       renderHistory();
+      renderDobras();
     }
 
     function calculateScale() {
@@ -1205,31 +1300,70 @@
         return;
       }
 
+      const cfg = userData.config || DEFAULT_DB.config;
+      const extraDays = Number(cfg.extraDays || 0);
+      const extraRule = cfg.extraRule || 'keep';
+      const effectiveWork = work + extraDays;
+      const effectiveRest = extraRule === 'deduct'
+        ? Math.max(1, rest - extraDays)
+        : extraRule === 'add'
+        ? rest + extraDays
+        : rest;
+
       const rule = $('countRule').value;
       const restRule = $('restRule').value;
       const real = parseDate($('actualDisembark').value);
-      const predicted = addDays(embark, rule === 'inclusive' ? work - 1 : work);
+      const predicted = addDays(embark, rule === 'inclusive' ? effectiveWork - 1 : effectiveWork);
       const end = real || predicted;
       const restStart = addDays(end, restRule === 'same' ? 0 : 1);
-      const next = addDays(restStart, rest - 1);
+      const next = addDays(restStart, effectiveRest - 1);
 
       const today = new Date();
       today.setHours(12, 0, 0, 0);
       const isWorking = today >= embark && today <= end;
       const isRest = today >= restStart && today <= next;
-      const elapsed = Math.max(0, Math.min(work, diffDays(embark, today) + (rule === 'inclusive' ? 1 : 0)));
-      const pct = Math.max(0, Math.min(100, Math.round((elapsed / work) * 100)));
+      const elapsed = Math.max(0, Math.min(effectiveWork, diffDays(embark, today) + (rule === 'inclusive' ? 1 : 0)));
+      const pct = Math.max(0, Math.min(100, Math.round((elapsed / effectiveWork) * 100)));
 
-      currentCalc = { embark, work, rest, predicted, real, end, restStart, next, rule, restRule };
+      currentCalc = {
+        embark,
+        work: effectiveWork,
+        rest: effectiveRest,
+        baseWork: work,
+        baseRest: rest,
+        extraDays,
+        extraRule,
+        predicted,
+        real,
+        end,
+        restStart,
+        next,
+        rule,
+        restRule
+      };
+
+      const badgeEl = $('extraDaysBadge');
+      if (extraDays > 0) {
+        badgeEl.textContent = `+${extraDays}d dobra`;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
 
       $('statusLabel').textContent = real ? 'Desembarque confirmado' : 'Seu ciclo atual';
       $('statusPill').textContent = isWorking ? 'Embarcado' : isRest ? 'Em descanso' : today < embark ? 'Embarque futuro' : 'Previsão';
       $('mainDate').textContent = isWorking ? 'Você está embarcado' : isRest ? 'Você está de descanso' : 'Seu próximo ciclo';
-      $('mainDescription').textContent = real ? 'Atualizado com a data real de desembarque.' : 'Previsão baseada na data informada.';
+      $('mainDescription').textContent = real
+        ? 'Atualizado com a data real de desembarque.'
+        : extraDays > 0
+        ? `Inclui +${extraDays} ${extraDays === 1 ? 'dia extra' : 'dias extras'} de dobra.`
+        : 'Previsão baseada na data informada.';
       $('disembarkMetric').textContent = fmtDate(predicted);
-      $('workDaysMetric').textContent = real ? 'Previsão original' : `${work} dias embarcado`;
+      $('workDaysMetric').textContent = extraDays > 0
+        ? `${work} + ${extraDays} dobra`
+        : real ? 'Previsão original' : `${work} dias embarcado`;
       $('nextMetric').textContent = fmtDate(next);
-      $('restDaysMetric').textContent = `${rest} dias de descanso`;
+      $('restDaysMetric').textContent = `${effectiveRest} dias de descanso`;
       $('progressPercent').textContent = `${pct}%`;
       $('workBar').style.width = `${pct}%`;
       $('restBar').style.width = `${100 - pct}%`;
@@ -1249,6 +1383,7 @@
         return;
       }
       const config = {
+        ...(userData.config || DEFAULT_DB.config),
         embark: embarkVal,
         workDays: work,
         restDays: rest,
@@ -1359,12 +1494,9 @@
         const dStr = `${String(h.date.getDate()).padStart(2, '0')}/${String(h.date.getMonth() + 1).padStart(2, '0')}`;
         return `
           <div class="py-3 flex items-center justify-between gap-2.5">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="text-xs font-extrabold text-rose-500 w-11 shrink-0 whitespace-nowrap">${escapeHTML(dStr)}</span>
-              <div class="min-w-0">
-                <strong class="block truncate text-sm text-slate-800 dark:text-slate-100">${escapeHTML(h.name)}</strong>
-                <span class="text-xs text-slate-400">${escapeHTML(h.type)}</span>
-              </div>
+            <div class="min-w-0">
+              <strong class="block text-sm font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHTML(h.name)}</strong>
+              <span class="text-xs text-slate-500 dark:text-slate-400">${dStr} • ${escapeHTML(h.type)}</span>
             </div>
             ${badge}
           </div>
@@ -1375,20 +1507,54 @@
     function renderHistory() {
       const list = userData.trips || [];
       const el = $('historyList');
+      if (!el) return;
       if (!list.length) {
         el.innerHTML = '<p class="text-sm text-slate-400 py-5 text-center">Nenhum embarque salvo ainda.</p>';
         return;
       }
       el.innerHTML = list.map((t) => `
-        <div class="py-3.5 flex items-center justify-between gap-3">
+        <div class="py-3 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <strong class="text-sm font-extrabold block truncate">${escapeHTML(t.vessel || 'Embarque')}</strong>
-            <div class="flex items-center gap-2 mt-0.5 flex-wrap">
-              <span class="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)}</span>
-              <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap">${escapeHTML(t.work)}x${escapeHTML(t.rest)}</span>
+            <strong class="block text-sm font-extrabold text-slate-800 dark:text-slate-100 truncate">${escapeHTML(t.vessel || 'Embarque')}</strong>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)} • ${escapeHTML(t.work)}x${escapeHTML(t.rest)}</div>
+          </div>
+          <button type="button" onclick="deleteTrip('${escapeHTML(t.id)}')" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm flex items-center justify-center shrink-0" aria-label="Excluir embarque">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderDobras() {
+      const list = userData.dobras || [];
+      const el = $('dobrasList');
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = '<p class="text-sm text-slate-400 py-4 text-center">Nenhuma dobra registrada ainda.</p>';
+        return;
+      }
+      const ruleLabel = {
+        keep: 'Descanso mantido',
+        deduct: 'Descontado na folga',
+        add: 'Somado na folga'
+      };
+      const ruleBadge = {
+        keep: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
+        deduct: 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300',
+        add: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+      };
+      el.innerHTML = list.map((d) => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <strong class="text-sm font-extrabold text-amber-600 dark:text-amber-400">+${escapeHTML(d.days)} ${Number(d.days) === 1 ? 'dia' : 'dias'}</strong>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg whitespace-nowrap ${ruleBadge[d.rule] || ruleBadge.keep}">${escapeHTML(ruleLabel[d.rule] || ruleLabel.keep)}</span>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+              Ciclo ${escapeHTML(d.date || '—')}${d.note ? ' • ' + escapeHTML(d.note) : ''}
             </div>
           </div>
-          <button type="button" onclick="deleteTrip('${escapeHTML(t.id)}')" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm flex items-center justify-center shrink-0" aria-label="Excluir">
+          <button type="button" onclick="deleteDobra('${escapeHTML(d.id)}')" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm flex items-center justify-center shrink-0" aria-label="Excluir dobra">
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>
@@ -1604,6 +1770,10 @@
       switchTab,
       openAddTripModal,
       openInstallModal,
+      openExtraDaysModal,
+      applyExtraDays,
+      removeExtraDays,
+      deleteDobra,
       closeModal,
       confirmClearHistory,
       shareScale,
@@ -1651,7 +1821,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=25').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=27').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();

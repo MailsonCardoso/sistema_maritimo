@@ -1,5 +1,5 @@
-// Incremente sempre a versão ao publicar grandes mudanças (ex.: v24 -> v25)
-const CACHE_NAME = 'app-offline-v25';
+// Incremente sempre a versão ao publicar grandes mudanças (ex.: v26 -> v27)
+const CACHE_NAME = 'app-offline-v27';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -7,10 +7,10 @@ const STATIC_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
   );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -21,8 +21,9 @@ self.addEventListener('activate', (event) => {
           .filter((key) => key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       )
-    ).then(() => self.clients.claim())
+    )
   );
+  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -30,39 +31,24 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  const isHTML =
-    req.mode === 'navigate' ||
-    url.pathname === '/' ||
-    url.pathname.endsWith('.html');
+  if (url.origin !== self.location.origin) return;
 
-  // 1. Estratégia Network-First para index.html
-  if (isHTML) {
+  // Network-first para navegação / HTML: garante sempre a versão mais nova quando online
+  if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
-      fetch(req, { cache: 'no-store' })
+      fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+        .catch(() => caches.match('./index.html'))
     );
     return;
   }
 
-  // 2. Estratégia Cache-First (com atualização em segundo plano) para CSS, fontes, ícones e CDNs
+  // Cache-first para os demais arquivos locais
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
-    })
+    caches.match(req).then((cached) => cached || fetch(req))
   );
 });
