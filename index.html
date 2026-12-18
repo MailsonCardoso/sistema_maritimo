@@ -1352,18 +1352,6 @@
 
       $('statusLabel').textContent = real ? 'Desembarque confirmado' : 'Seu ciclo atual';
       $('statusPill').textContent = isWorking ? 'Embarcado' : isRest ? 'Em descanso' : today < embark ? 'Embarque futuro' : 'Previsão';
-      $('mainDate').textContent = isWorking ? 'Você está embarcado' : isRest ? 'Você está de descanso' : 'Seu próximo ciclo';
-      $('mainDescription').textContent = real
-        ? 'Atualizado com a data real de desembarque.'
-        : extraDays > 0
-        ? `Inclui +${extraDays} ${extraDays === 1 ? 'dia extra' : 'dias extras'} de dobra.`
-        : 'Previsão baseada na data informada.';
-      $('disembarkMetric').textContent = fmtDate(predicted);
-      $('workDaysMetric').textContent = extraDays > 0
-        ? `${work} + ${extraDays} dobra`
-        : real ? 'Previsão original' : `${work} dias embarcado`;
-      $('nextMetric').textContent = fmtDate(next);
-      $('restDaysMetric').textContent = `${effectiveRest} dias de descanso`;
       $('progressPercent').textContent = `${pct}%`;
       $('workBar').style.width = `${pct}%`;
       $('restBar').style.width = `${100 - pct}%`;
