@@ -257,7 +257,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-xs text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.20</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.21</span>
       </p>
     </div>
 
@@ -347,13 +347,13 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 mt-4">
-              <div class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 min-w-0">
-                <b id="workPhase" class="text-xs font-bold block text-emerald-900 dark:text-emerald-200 truncate">—</b>
-                <span class="text-xs text-emerald-700 dark:text-emerald-400 block mt-0.5 whitespace-nowrap">Período embarcado</span>
+              <div class="p-2.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 min-w-0">
+                <b id="workPhase" class="text-[11px] font-bold block text-emerald-900 dark:text-emerald-200 tracking-tight whitespace-nowrap">—</b>
+                <span class="text-[11px] text-emerald-700 dark:text-emerald-400 block mt-0.5 whitespace-nowrap">Período embarcado</span>
               </div>
-              <div class="p-3 rounded-2xl bg-sky-50/70 dark:bg-sky-500/10 min-w-0">
-                <b id="restPhase" class="text-xs font-bold block text-sky-900 dark:text-sky-200 truncate">—</b>
-                <span class="text-xs text-sky-700 dark:text-sky-400 block mt-0.5 whitespace-nowrap">Período de descanso</span>
+              <div class="p-2.5 rounded-2xl bg-sky-50/70 dark:bg-sky-500/10 min-w-0">
+                <b id="restPhase" class="text-[11px] font-bold block text-sky-900 dark:text-sky-200 tracking-tight whitespace-nowrap">—</b>
+                <span class="text-[11px] text-sky-700 dark:text-sky-400 block mt-0.5 whitespace-nowrap">Período de descanso</span>
               </div>
             </div>
 
@@ -532,7 +532,7 @@
 
           <p class="text-center text-xs text-slate-400 px-2 leading-relaxed no-select">
             <span class="text-[11px]">UID: <span id="accountUidDisplay">—</span></span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.20</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.21</span>
           </p>
         </section>
       </main>
@@ -1651,7 +1651,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=24').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=25').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
