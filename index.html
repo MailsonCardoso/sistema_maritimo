@@ -256,8 +256,8 @@
       </div>
 
       <!-- Rodapé limpo -->
-      <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.18</span>
+      <p class="text-center text-xs text-slate-500 dark:text-slate-400 pb-1 no-select">
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.19</span>
       </p>
     </div>
 
@@ -530,9 +530,9 @@
             </div>
           </div>
 
-          <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
-            UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.18</span>
+          <p class="text-center text-xs text-slate-400 px-2 leading-relaxed no-select">
+            <span class="text-[10px]">UID: <span id="accountUidDisplay">—</span></span><br />
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.19</span>
           </p>
         </section>
       </main>
@@ -1649,7 +1649,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=22').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=23').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
