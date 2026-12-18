@@ -257,7 +257,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.16</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.17</span>
       </p>
     </div>
 
@@ -532,7 +532,7 @@
 
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.16</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.17</span>
           </p>
         </section>
       </main>
@@ -569,6 +569,21 @@
   <div id="addTripModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('addTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
     <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 safe-bottom shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
+      <h3 class="text-base font-extrabold mb-1 flex items-center gap-2">
+        <i class="fa-solid fa-bookmark text-sky-500"></i> Registrar no histórico
+      </h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Salve este período de embarque na sua lista.</p>
+      <div id="modalTripSummary" class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] text-xs leading-relaxed mb-3"></div>
+      <label for="modalVessel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Navio / Unidade (opcional)</label>
+      <input id="modalVessel" type="text" placeholder="Ex.: FPSO Pioneiro" class="w-full h-11 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 mb-4" />
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Cancelar</button>
+        <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-11 rounded-2xl ocean-gradient hover:opacity-95 text-white text-xs font-bold shadow-md shadow-sky-500/20">Salvar embarque</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL CENTRAL: DETALHE DO FERIADO ==================== -->
   <div id="holidayModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('holidayModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
@@ -626,23 +641,6 @@
         <button type="button" onclick="closeModal('confirmModal')" class="flex-1 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Cancelar</button>
         <button type="button" onclick="clearAllHistory()" class="flex-1 h-11 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Sim, apagar</button>
       </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL BOTTOM-SHEET: DETALHE DO FERIADO ==================== -->
-  <div id="holidayModal" class="fixed inset-0 z-50 hidden">
-    <div onclick="closeModal('holidayModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 safe-bottom shadow-2xl">
-      <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
-      <div class="flex items-start justify-between gap-3 mb-3">
-        <div class="min-w-0">
-          <div id="holidayModalDate" class="text-[11px] font-bold uppercase tracking-wider text-rose-500 mb-1">—</div>
-          <h3 id="holidayModalTitle" class="text-base font-extrabold leading-snug text-slate-900 dark:text-white">—</h3>
-        </div>
-        <div id="holidayModalBadge" class="shrink-0"></div>
-      </div>
-      <div id="holidayModalList" class="space-y-2 mb-4"></div>
-      <button type="button" onclick="closeModal('holidayModal')" class="w-full h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">Fechar</button>
     </div>
   </div>
 
@@ -1651,7 +1649,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=20').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=21').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();

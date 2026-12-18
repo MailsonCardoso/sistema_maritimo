@@ -1,5 +1,5 @@
-// Incremente sempre a versão ao publicar grandes mudanças (ex.: v19 -> v20)
-const CACHE_NAME = 'app-offline-v20';
+// Incremente sempre a versão ao publicar grandes mudanças (ex.: v20 -> v21)
+const CACHE_NAME = 'app-offline-v21';
 const STATIC_ASSETS = [
   './',
   './index.html',
