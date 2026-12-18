@@ -257,7 +257,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.14</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.15</span>
       </p>
     </div>
 
@@ -532,7 +532,7 @@
 
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.14</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.15</span>
           </p>
         </section>
       </main>
@@ -569,20 +569,20 @@
   <div id="addTripModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('addTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
     <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 safe-bottom shadow-2xl">
-      <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
-      <h3 class="text-base font-extrabold mb-1">Salvar embarque no histórico</h3>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Registra o ciclo atual calculado na sua conta.</p>
-
-      <div class="space-y-3">
-        <div>
-          <label for="modalVessel" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Embarcação (opcional)</label>
-          <input id="modalVessel" type="text" placeholder="Ex.: PSV Ocean, Navio Graneleiro..." class="w-full h-11 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+  <!-- ==================== MODAL CENTRAL: DETALHE DO FERIADO ==================== -->
+  <div id="holidayModal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeModal('holidayModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-5 pointer-events-none">
+      <div class="pointer-events-auto w-full max-w-[340px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl text-center">
+        <div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-xl mx-auto mb-3">
+          <i class="fa-solid fa-calendar-day"></i>
         </div>
-        <div id="modalTripSummary" class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120] text-xs text-slate-600 dark:text-slate-300"></div>
-        <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Cancelar</button>
-          <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-11 rounded-2xl ocean-gradient text-white text-xs font-bold">Salvar agora</button>
-        </div>
+        <div id="holidayModalDate" class="text-[11px] font-bold uppercase tracking-wider text-rose-500 mb-1">—</div>
+        <h3 id="holidayModalTitle" class="text-lg font-extrabold leading-snug text-slate-900 dark:text-white mb-1">—</h3>
+        <div id="holidayModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mb-3">—</div>
+        <div id="holidayModalBadge" class="flex justify-center mb-4"></div>
+        <div id="holidayModalList" class="hidden space-y-2 mb-4 text-left"></div>
+        <button type="button" onclick="closeModal('holidayModal')" class="w-full h-11 rounded-2xl ocean-gradient hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-sky-500/20 transition">Fechar</button>
       </div>
     </div>
   </div>
@@ -895,26 +895,34 @@
       const weekday = date.toLocaleDateString('pt-BR', { weekday: 'long' });
       const dateStr = date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
       $('holidayModalDate').textContent = `${weekday}, ${dateStr}`;
-      $('holidayModalTitle').textContent = dayHolidays.length === 1
-        ? dayHolidays[0].name
-        : `${dayHolidays.length} datas comemorativas`;
 
       const badgeHTML = phase === 'work'
-        ? '<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"><i class="w-2 h-2 rounded-full bg-emerald-500"></i>Embarcado</span>'
+        ? '<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"><i class="w-2 h-2 rounded-full bg-emerald-500"></i>Embarcado</span>'
         : phase === 'rest'
-        ? '<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300"><i class="w-2 h-2 rounded-full bg-sky-500"></i>Em descanso</span>'
-        : '<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><i class="w-2 h-2 rounded-full bg-slate-400"></i>Fora do ciclo</span>';
+        ? '<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300"><i class="w-2 h-2 rounded-full bg-sky-500"></i>Em descanso</span>'
+        : '<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><i class="w-2 h-2 rounded-full bg-slate-400"></i>Fora do ciclo</span>';
       $('holidayModalBadge').innerHTML = badgeHTML;
 
-      $('holidayModalList').innerHTML = dayHolidays.map((h) => `
-        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] flex items-center justify-between gap-2">
-          <div class="min-w-0">
+      const listEl = $('holidayModalList');
+      const subtitleEl = $('holidayModalSubtitle');
+
+      if (dayHolidays.length === 1) {
+        $('holidayModalTitle').textContent = dayHolidays[0].name;
+        subtitleEl.textContent = dayHolidays[0].type;
+        subtitleEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+      } else {
+        $('holidayModalTitle').textContent = `${dayHolidays.length} datas comemorativas`;
+        subtitleEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+        listEl.innerHTML = dayHolidays.map((h) => `
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06]">
             <strong class="block text-xs font-extrabold text-slate-800 dark:text-slate-100">${escapeHTML(h.name)}</strong>
             <span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(h.type)}</span>
           </div>
-          <i class="fa-solid fa-calendar-day text-rose-500/80 text-sm shrink-0"></i>
-        </div>
-      `).join('');
+        `).join('');
+      }
 
       $('holidayModal').classList.remove('hidden');
     }
@@ -1643,7 +1651,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=18').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=19').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
