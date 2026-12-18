@@ -257,7 +257,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.17</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.18</span>
       </p>
     </div>
 
@@ -532,33 +532,33 @@
 
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.17</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.18</span>
           </p>
         </section>
       </main>
 
       <!-- Barra de Navegação Inferior com Botão Central (+) e Safe Area -->
-      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-t border-slate-200 dark:border-white/[0.06] px-3 pt-2 safe-bottom flex items-center justify-around z-30">
-        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-1 text-sky-600 dark:text-sky-400 text-[10px] font-bold w-14">
-          <i class="fa-solid fa-house text-base"></i>
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-t border-slate-200 dark:border-white/[0.06] px-2 pt-2.5 safe-bottom flex items-center justify-around z-30">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-1 text-sky-600 dark:text-sky-400 text-[11px] font-bold w-16">
+          <i class="fa-solid fa-house text-xl"></i>
           <span>Início</span>
         </button>
-        <button type="button" data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[10px] font-bold w-14">
-          <i class="fa-solid fa-calendar-days text-base"></i>
+        <button type="button" data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16">
+          <i class="fa-solid fa-calendar-days text-xl"></i>
           <span>Calendário</span>
         </button>
 
         <!-- Botão Central (+) -->
-        <button type="button" onclick="openAddTripModal()" aria-label="Registrar embarque no histórico" title="Registrar embarque no histórico" class="-mt-7 w-14 h-14 rounded-2xl ocean-gradient text-white shadow-xl shadow-sky-500/35 flex items-center justify-center text-xl transition active:scale-95">
+        <button type="button" onclick="openAddTripModal()" aria-label="Registrar embarque no histórico" title="Registrar embarque no histórico" class="-mt-8 w-16 h-16 rounded-2xl ocean-gradient text-white shadow-xl shadow-sky-500/40 flex items-center justify-center text-2xl transition active:scale-95">
           <i class="fa-solid fa-plus"></i>
         </button>
 
-        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[10px] font-bold w-14">
-          <i class="fa-solid fa-clock-rotate-left text-base"></i>
+        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16">
+          <i class="fa-solid fa-clock-rotate-left text-xl"></i>
           <span>Histórico</span>
         </button>
-        <button type="button" data-tab="account" onclick="switchTab('account')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[10px] font-bold w-14">
-          <i class="fa-solid fa-user text-base"></i>
+        <button type="button" data-tab="account" onclick="switchTab('account')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16">
+          <i class="fa-solid fa-user text-xl"></i>
           <span>Conta</span>
         </button>
       </nav>
@@ -1649,7 +1649,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=21').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=22').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
