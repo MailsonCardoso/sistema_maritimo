@@ -124,8 +124,8 @@
       width: 100%;
       min-width: 0;
       max-width: 100%;
-      height: 44px;
-      line-height: 44px;
+      height: 48px;
+      line-height: 48px;
       padding-top: 0;
       padding-bottom: 0;
       -webkit-appearance: none;
@@ -163,7 +163,7 @@
     <div id="authScreen" class="hidden flex-1 flex flex-col justify-between px-5 pb-6 safe-top bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-white">
       <!-- Topo minimalista -->
       <div class="flex items-center justify-between pt-1">
-        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 no-select">
+        <span class="text-xs font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 no-select whitespace-nowrap">
           Acesso Seguro
         </span>
         <button type="button" onclick="toggleTheme()" class="w-10 h-10 rounded-full border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center transition" aria-label="Alternar tema">
@@ -179,13 +179,13 @@
             <i class="fa-solid fa-anchor"></i>
           </div>
           <h1 class="text-[28px] font-extrabold tracking-tight leading-tight">Escala Bordo</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
             Entre na sua conta para acessar sua escala
           </p>
         </div>
 
         <!-- Aviso caso firebaseConfig ainda não tenha sido preenchido -->
-        <div id="demoNotice" class="hidden mb-4 p-3 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-800 dark:text-amber-200 text-xs leading-relaxed">
+        <div id="demoNotice" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-800 dark:text-amber-200 text-xs leading-relaxed">
           <i class="fa-solid fa-circle-info mr-1"></i>
           <strong>Modo demonstração local:</strong> adicione suas chaves do Firebase em <code class="bg-black/10 dark:bg-black/30 px-1 rounded">firebaseConfig</code>.
         </div>
@@ -193,17 +193,17 @@
         <!-- Card de Login / Cadastro -->
         <div class="bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.06] rounded-[26px] p-5 shadow-xl shadow-slate-900/5 dark:shadow-black/40">
           <div class="flex bg-slate-100 dark:bg-[#0b1120] p-1 rounded-2xl mb-5">
-            <button type="button" id="tabLoginBtn" onclick="setAuthMode('login')" class="flex-1 py-2.5 text-xs font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition">
+            <button type="button" id="tabLoginBtn" onclick="setAuthMode('login')" class="flex-1 h-11 text-sm font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition whitespace-nowrap">
               Entrar
             </button>
-            <button type="button" id="tabRegisterBtn" onclick="setAuthMode('register')" class="flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition">
+            <button type="button" id="tabRegisterBtn" onclick="setAuthMode('register')" class="flex-1 h-11 text-sm font-bold rounded-xl text-slate-500 dark:text-slate-400 transition whitespace-nowrap">
               Criar conta
             </button>
           </div>
 
           <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
             <div id="nameFieldWrap" class="hidden">
-              <label for="authName" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Seu nome</label>
+              <label for="authName" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5 whitespace-nowrap">Seu nome</label>
               <div class="relative">
                 <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                 <input id="authName" type="text" autocomplete="name" placeholder="Ex.: João Silva"
@@ -212,7 +212,7 @@
             </div>
 
             <div>
-              <label for="authEmail" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">E-mail</label>
+              <label for="authEmail" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5 whitespace-nowrap">E-mail</label>
               <div class="relative">
                 <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                 <input id="authEmail" name="username" type="email" required autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="seu@email.com"
@@ -221,9 +221,9 @@
             </div>
 
             <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="authPassword" class="text-xs font-bold text-slate-700 dark:text-slate-200">Senha</label>
-                <button type="button" id="forgotBtn" onclick="handlePasswordReset()" class="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline">
+              <div class="flex items-center justify-between mb-1.5 gap-2">
+                <label for="authPassword" class="text-xs font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">Senha</label>
+                <button type="button" id="forgotBtn" onclick="handlePasswordReset()" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap">
                   Esqueci minha senha
                 </button>
               </div>
@@ -249,7 +249,7 @@
             </button>
           </form>
 
-          <button type="button" id="demoEnterBtn" onclick="enterDemoMode()" class="hidden w-full mt-3 h-10 rounded-2xl border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition">
+          <button type="button" id="demoEnterBtn" onclick="enterDemoMode()" class="hidden w-full mt-3 h-12 rounded-2xl border border-slate-200 dark:border-white/10 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition">
             Testar em modo demonstração local
           </button>
         </div>
@@ -257,7 +257,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-xs text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.19</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.20</span>
       </p>
     </div>
 
@@ -273,30 +273,30 @@
 
       <!-- Cabeçalho -->
       <header class="bg-gradient-to-br from-navy-900 to-navy-800 text-white px-5 pb-8 safe-top rounded-b-[28px] shadow-lg">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-2xl ocean-icon-bg flex items-center justify-center text-white text-lg shadow-md">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl ocean-icon-bg flex items-center justify-center text-white text-lg shadow-md shrink-0">
               <i class="fa-solid fa-anchor"></i>
             </div>
-            <div>
-              <div class="text-[10px] uppercase tracking-widest text-sky-300 font-bold">Escala Bordo</div>
-              <div id="headerUserName" class="text-sm font-extrabold leading-tight">Marítimo</div>
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-widest text-sky-300 font-bold whitespace-nowrap">Escala Bordo</div>
+              <div id="headerUserName" class="text-base font-extrabold leading-tight truncate">Marítimo</div>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="openInstallModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Instalar App">
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="openInstallModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Instalar App">
               <i class="fa-solid fa-download text-sm"></i>
             </button>
-            <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Alternar tema">
+            <button type="button" onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Alternar tema">
               <i class="fa-solid fa-moon text-sm dark:hidden"></i>
               <i class="fa-solid fa-sun text-sm hidden dark:inline"></i>
             </button>
           </div>
         </div>
 
-        <div class="mt-4 flex items-center justify-end text-[11px] text-sky-200/90">
-          <span id="headerCycleLabel" class="font-semibold">Ciclo 45x45</span>
+        <div class="mt-4 flex items-center justify-end text-xs text-sky-200/90">
+          <span id="headerCycleLabel" class="font-bold whitespace-nowrap">Ciclo 45x45</span>
         </div>
       </header>
 
@@ -307,57 +307,57 @@
         <section id="tab-home" class="tab-view space-y-4">
           <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
             <div class="flex items-center justify-between gap-2">
-              <span id="statusLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Seu ciclo atual</span>
-              <span id="statusPill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+              <span id="statusLabel" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Seu ciclo atual</span>
+              <span id="statusPill" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 whitespace-nowrap">
                 Aguardando dados
               </span>
             </div>
 
-            <div id="mainDate" class="text-2xl font-extrabold mt-2 tracking-tight">Informe seu embarque</div>
-            <p id="mainDescription" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <div id="mainDate" class="text-2xl font-extrabold mt-2.5 tracking-tight">Informe seu embarque</div>
+            <p id="mainDescription" class="text-sm text-slate-500 dark:text-slate-400 mt-1">
               Configure as datas para calcular sua previsão automaticamente.
             </p>
 
-            <div class="grid grid-cols-2 gap-2.5 mt-4">
-              <div class="bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] rounded-2xl p-3">
-                <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Previsão desembarque</span>
-                <strong id="disembarkMetric" class="text-base font-extrabold block mt-1">—</strong>
-                <small id="workDaysMetric" class="text-[10px] text-slate-400 block mt-0.5">—</small>
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              <div class="bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] rounded-2xl p-3.5 min-w-0">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block whitespace-nowrap">Previsão desembarque</span>
+                <strong id="disembarkMetric" class="text-base font-extrabold block mt-1 whitespace-nowrap">—</strong>
+                <small id="workDaysMetric" class="text-xs text-slate-400 block mt-0.5 whitespace-nowrap">—</small>
               </div>
-              <div class="bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] rounded-2xl p-3">
-                <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Próximo embarque</span>
-                <strong id="nextMetric" class="text-base font-extrabold block mt-1">—</strong>
-                <small id="restDaysMetric" class="text-[10px] text-slate-400 block mt-0.5">—</small>
+              <div class="bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] rounded-2xl p-3.5 min-w-0">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block whitespace-nowrap">Próximo embarque</span>
+                <strong id="nextMetric" class="text-base font-extrabold block mt-1 whitespace-nowrap">—</strong>
+                <small id="restDaysMetric" class="text-xs text-slate-400 block mt-0.5 whitespace-nowrap">—</small>
               </div>
             </div>
 
             <div class="mt-4">
-              <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-1.5">
+              <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
                 <span>Progresso do período embarcado</span>
-                <strong id="progressPercent" class="text-slate-800 dark:text-slate-200">0%</strong>
+                <strong id="progressPercent" class="text-slate-800 dark:text-slate-200 whitespace-nowrap">0%</strong>
               </div>
-              <div class="h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden flex">
+              <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden flex">
                 <div id="workBar" class="bg-emerald-500 transition-all duration-300" style="width:0%"></div>
                 <div id="restBar" class="bg-sky-500 transition-all duration-300" style="width:0%"></div>
               </div>
-              <div class="flex gap-4 mt-2 text-[11px] text-slate-500 dark:text-slate-400">
-                <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-emerald-500"></i>Embarcado</span>
-                <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-sky-500"></i>Descanso</span>
+              <div class="flex gap-4 mt-2.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2.5 h-2.5 rounded-full bg-emerald-500"></i>Embarcado</span>
+                <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2.5 h-2.5 rounded-full bg-sky-500"></i>Descanso</span>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 mt-4">
-              <div class="p-2.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10">
-                <b id="workPhase" class="text-xs block text-emerald-900 dark:text-emerald-200">—</b>
-                <span class="text-[10px] text-emerald-700 dark:text-emerald-400">Período embarcado</span>
+            <div class="grid grid-cols-2 gap-2.5 mt-4">
+              <div class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 min-w-0">
+                <b id="workPhase" class="text-xs font-bold block text-emerald-900 dark:text-emerald-200 truncate">—</b>
+                <span class="text-xs text-emerald-700 dark:text-emerald-400 block mt-0.5 whitespace-nowrap">Período embarcado</span>
               </div>
-              <div class="p-2.5 rounded-2xl bg-sky-50/70 dark:bg-sky-500/10">
-                <b id="restPhase" class="text-xs block text-sky-900 dark:text-sky-200">—</b>
-                <span class="text-[10px] text-sky-700 dark:text-sky-400">Período de descanso</span>
+              <div class="p-3 rounded-2xl bg-sky-50/70 dark:bg-sky-500/10 min-w-0">
+                <b id="restPhase" class="text-xs font-bold block text-sky-900 dark:text-sky-200 truncate">—</b>
+                <span class="text-xs text-sky-700 dark:text-sky-400 block mt-0.5 whitespace-nowrap">Período de descanso</span>
               </div>
             </div>
 
-            <button type="button" onclick="shareScale()" class="w-full mt-3 h-10 rounded-2xl bg-slate-100 dark:bg-[#0b1120] hover:bg-slate-200 dark:hover:bg-white/5 border border-slate-200/70 dark:border-white/[0.06] text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition">
+            <button type="button" onclick="shareScale()" class="w-full mt-3.5 h-12 rounded-2xl bg-slate-100 dark:bg-[#0b1120] hover:bg-slate-200 dark:hover:bg-white/5 border border-slate-200/70 dark:border-white/[0.06] text-slate-700 dark:text-slate-200 text-sm font-bold flex items-center justify-center gap-2 transition">
               <i class="fa-solid fa-share-nodes text-sky-500"></i> Compartilhar resumo da escala
             </button>
           </div>
@@ -406,7 +406,7 @@
             <button type="button" onclick="calculateAndSaveConfig()" class="w-full mt-4 h-12 rounded-2xl ocean-gradient hover:opacity-95 text-white font-bold text-sm shadow-md shadow-sky-500/20 transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-calculator"></i> Atualizar previsão
             </button>
-            <button type="button" onclick="openAddTripModal()" class="w-full mt-2.5 h-11 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 font-bold text-sm transition flex items-center justify-center gap-2">
+            <button type="button" onclick="openAddTripModal()" class="w-full mt-2.5 h-12 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 font-bold text-sm transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-bookmark text-sky-500"></i> Registrar no histórico
             </button>
           </div>
@@ -416,42 +416,42 @@
         <section id="tab-calendar" class="tab-view hidden space-y-4">
           <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
             <div class="flex items-center justify-between mb-3">
-              <button type="button" onclick="changeYear(-1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm font-bold" aria-label="Ano anterior">
+              <button type="button" onclick="changeYear(-1)" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm font-bold" aria-label="Ano anterior">
                 <i class="fa-solid fa-chevron-left"></i>
               </button>
-              <strong id="calendarYear" class="text-base font-extrabold">2026</strong>
-              <button type="button" onclick="changeYear(1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm font-bold" aria-label="Próximo ano">
+              <strong id="calendarYear" class="text-lg font-extrabold">2026</strong>
+              <button type="button" onclick="changeYear(1)" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm font-bold" aria-label="Próximo ano">
                 <i class="fa-solid fa-chevron-right"></i>
               </button>
             </div>
 
             <div id="yearCalendar" class="cal-grid"></div>
 
-            <div class="flex flex-wrap gap-3 text-[10px] text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
-              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></i>Embarcado</span>
-              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-sky-500 inline-block"></i>Descanso</span>
-              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-amber-500 inline-block"></i>Hoje</span>
-              <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-rose-500 inline-block"></i>Feriado / Data</span>
+            <div class="flex flex-wrap gap-3 text-xs font-medium text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
+              <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></i>Embarcado</span>
+              <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2.5 h-2.5 rounded bg-sky-500 inline-block"></i>Descanso</span>
+              <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2.5 h-2.5 rounded bg-amber-500 inline-block"></i>Hoje</span>
+              <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2 h-2 rounded-full bg-rose-500 inline-block"></i>Feriado / Data</span>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 mt-3">
-              <div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-3">
-                <small class="text-[10px] text-slate-500 dark:text-slate-400 block">Dias embarcado no ano</small>
-                <b id="yearWork" class="text-sm font-extrabold">—</b>
+              <div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-3.5 min-w-0">
+                <small class="text-xs text-slate-500 dark:text-slate-400 block whitespace-nowrap">Embarcado no ano</small>
+                <b id="yearWork" class="text-base font-extrabold block mt-0.5 whitespace-nowrap">—</b>
               </div>
-              <div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-3">
-                <small class="text-[10px] text-slate-500 dark:text-slate-400 block">Dias de descanso no ano</small>
-                <b id="yearRest" class="text-sm font-extrabold">—</b>
+              <div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-3.5 min-w-0">
+                <small class="text-xs text-slate-500 dark:text-slate-400 block whitespace-nowrap">Descanso no ano</small>
+                <b id="yearRest" class="text-base font-extrabold block mt-0.5 whitespace-nowrap">—</b>
               </div>
             </div>
           </div>
 
           <!-- Lista de Feriados Nacionais e Datas Comemorativas do Ano -->
           <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
-            <h3 class="text-sm font-extrabold mb-3 flex items-center gap-2">
+            <h3 class="text-base font-extrabold mb-3 flex items-center gap-2">
               <i class="fa-solid fa-calendar-check text-rose-500"></i> Feriados e Datas de <span id="holidaysYearLabel">2026</span>
             </h3>
-            <div id="holidaysList" class="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs"></div>
+            <div id="holidaysList" class="divide-y divide-slate-100 dark:divide-white/[0.06] text-sm"></div>
           </div>
         </section>
 
@@ -459,20 +459,20 @@
         <section id="tab-history" class="tab-view hidden space-y-4">
           <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
             <div class="flex items-center justify-between mb-3 gap-2">
-              <h2 class="text-sm font-extrabold flex items-center gap-2">
+              <h2 class="text-base font-extrabold flex items-center gap-2 whitespace-nowrap">
                 <i class="fa-solid fa-clock-rotate-left text-sky-500"></i> Histórico
               </h2>
-              <div class="flex items-center gap-3">
-                <button type="button" onclick="openAddTripModal()" class="text-[11px] font-bold px-2.5 py-1 rounded-xl ocean-gradient text-white flex items-center gap-1 shadow-sm">
-                  <i class="fa-solid fa-plus text-[10px]"></i> Registrar
+              <div class="flex items-center gap-3 shrink-0">
+                <button type="button" onclick="openAddTripModal()" class="text-xs font-bold h-9 px-3 rounded-xl ocean-gradient text-white flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+                  <i class="fa-solid fa-plus text-[11px]"></i> Registrar
                 </button>
-                <button type="button" onclick="confirmClearHistory()" class="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline">
+                <button type="button" onclick="confirmClearHistory()" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline whitespace-nowrap">
                   Limpar
                 </button>
               </div>
             </div>
             <div id="historyList" class="divide-y divide-slate-100 dark:divide-white/[0.06]">
-              <p class="text-xs text-slate-400 py-4 text-center">Nenhum embarque salvo ainda.</p>
+              <p class="text-sm text-slate-400 py-5 text-center">Nenhum embarque salvo ainda.</p>
             </div>
           </div>
         </section>
@@ -480,32 +480,32 @@
         <!-- ABA: CONTA / CONFIGURAÇÕES -->
         <section id="tab-account" class="tab-view hidden space-y-4">
           <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06] space-y-4">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl ocean-icon-bg text-white flex items-center justify-center text-xl shadow-md">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl ocean-icon-bg text-white flex items-center justify-center text-xl shadow-md shrink-0">
                 <i class="fa-solid fa-anchor"></i>
               </div>
               <div class="min-w-0">
-                <div id="accountNameDisplay" class="text-sm font-extrabold truncate">Marítimo</div>
-                <div id="accountEmailDisplay" class="text-xs text-slate-500 dark:text-slate-400 truncate">—</div>
+                <div id="accountNameDisplay" class="text-base font-extrabold truncate">Marítimo</div>
+                <div id="accountEmailDisplay" class="text-sm text-slate-500 dark:text-slate-400 truncate">—</div>
               </div>
             </div>
 
-            <div class="pt-2 border-t border-slate-100 dark:border-white/[0.06] space-y-2.5">
-              <label for="profileNameInput" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">Alterar nome de exibição</label>
+            <div class="pt-3 border-t border-slate-100 dark:border-white/[0.06] space-y-2">
+              <label for="profileNameInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400">Alterar nome de exibição</label>
               <div class="flex gap-2">
-                <input id="profileNameInput" type="text" placeholder="Seu nome" class="flex-1 h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
-                <button type="button" onclick="saveProfileName()" class="px-4 h-11 rounded-2xl ocean-gradient text-white text-xs font-bold">Salvar</button>
+                <input id="profileNameInput" type="text" placeholder="Seu nome" class="flex-1 h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <button type="button" onclick="saveProfileName()" class="px-5 h-12 rounded-2xl ocean-gradient text-white text-sm font-bold whitespace-nowrap">Salvar</button>
               </div>
             </div>
 
-            <div class="pt-2 border-t border-slate-100 dark:border-white/[0.06] space-y-2">
-              <button type="button" onclick="openInstallModal()" class="w-full h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition">
+            <div class="pt-3 border-t border-slate-100 dark:border-white/[0.06] space-y-2.5">
+              <button type="button" onclick="openInstallModal()" class="w-full h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-mobile-screen-button"></i> Instalar aplicativo no celular
               </button>
-              <button type="button" onclick="toggleTheme()" class="w-full h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition">
+              <button type="button" onclick="toggleTheme()" class="w-full h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-circle-half-stroke"></i> Alternar tema Claro / Escuro
               </button>
-              <button type="button" onclick="handleLogout()" class="w-full h-11 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-2 transition">
+              <button type="button" onclick="handleLogout()" class="w-full h-12 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm font-bold flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-right-from-bracket"></i> Sair da conta
               </button>
             </div>
@@ -513,37 +513,37 @@
 
           <!-- Painel Admin (visível APENAS para o e-mail do administrador) -->
           <div id="adminPanel" class="hidden bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-sky-500/30 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold flex items-center gap-2 text-sky-600 dark:text-sky-400">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold flex items-center gap-2 text-sky-600 dark:text-sky-400 whitespace-nowrap">
                 <i class="fa-solid fa-shield-halved"></i> Painel Admin
               </h3>
-              <button type="button" onclick="loadAdminStats()" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 transition flex items-center gap-1">
-                <i class="fa-solid fa-rotate text-[10px]"></i> Atualizar
+              <button type="button" onclick="loadAdminStats()" class="text-xs font-bold h-9 px-3 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 transition flex items-center gap-1.5 whitespace-nowrap">
+                <i class="fa-solid fa-rotate text-[11px]"></i> Atualizar
               </button>
             </div>
-            <div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-3 flex items-center justify-between">
-              <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Usuários cadastrados</span>
+            <div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-3.5 flex items-center justify-between">
+              <span class="text-sm text-slate-500 dark:text-slate-400 font-semibold">Usuários cadastrados</span>
               <strong id="adminUserCount" class="text-xl font-extrabold text-slate-900 dark:text-white">—</strong>
             </div>
-            <div id="adminUsersList" class="max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
+            <div id="adminUsersList" class="max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.06] text-sm">
               <p class="text-slate-400 text-center py-2">Toque em Atualizar para carregar.</p>
             </div>
           </div>
 
           <p class="text-center text-xs text-slate-400 px-2 leading-relaxed no-select">
-            <span class="text-[10px]">UID: <span id="accountUidDisplay">—</span></span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.19</span>
+            <span class="text-[11px]">UID: <span id="accountUidDisplay">—</span></span><br />
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.20</span>
           </p>
         </section>
       </main>
 
       <!-- Barra de Navegação Inferior com Botão Central (+) e Safe Area -->
       <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-t border-slate-200 dark:border-white/[0.06] px-2 pt-2.5 safe-bottom flex items-center justify-around z-30">
-        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-1 text-sky-600 dark:text-sky-400 text-[11px] font-bold w-16">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-1 text-sky-600 dark:text-sky-400 text-[11px] font-bold w-16 whitespace-nowrap">
           <i class="fa-solid fa-house text-xl"></i>
           <span>Início</span>
         </button>
-        <button type="button" data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16">
+        <button type="button" data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16 whitespace-nowrap">
           <i class="fa-solid fa-calendar-days text-xl"></i>
           <span>Calendário</span>
         </button>
@@ -553,11 +553,11 @@
           <i class="fa-solid fa-plus"></i>
         </button>
 
-        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16">
+        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16 whitespace-nowrap">
           <i class="fa-solid fa-clock-rotate-left text-xl"></i>
           <span>Histórico</span>
         </button>
-        <button type="button" data-tab="account" onclick="switchTab('account')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16">
+        <button type="button" data-tab="account" onclick="switchTab('account')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16 whitespace-nowrap">
           <i class="fa-solid fa-user text-xl"></i>
           <span>Conta</span>
         </button>
@@ -573,13 +573,13 @@
       <h3 class="text-base font-extrabold mb-1 flex items-center gap-2">
         <i class="fa-solid fa-bookmark text-sky-500"></i> Registrar no histórico
       </h3>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Salve este período de embarque na sua lista.</p>
-      <div id="modalTripSummary" class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] text-xs leading-relaxed mb-3"></div>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">Salve este período de embarque na sua lista.</p>
+      <div id="modalTripSummary" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] text-sm leading-relaxed mb-3.5"></div>
       <label for="modalVessel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Navio / Unidade (opcional)</label>
-      <input id="modalVessel" type="text" placeholder="Ex.: FPSO Pioneiro" class="w-full h-11 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 mb-4" />
-      <div class="flex gap-2">
-        <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Cancelar</button>
-        <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-11 rounded-2xl ocean-gradient hover:opacity-95 text-white text-xs font-bold shadow-md shadow-sky-500/20">Salvar embarque</button>
+      <input id="modalVessel" type="text" placeholder="Ex.: FPSO Pioneiro" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 mb-4" />
+      <div class="flex gap-2.5">
+        <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
+        <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-12 rounded-2xl ocean-gradient hover:opacity-95 text-white text-sm font-bold shadow-md shadow-sky-500/20">Salvar embarque</button>
       </div>
     </div>
   </div>
@@ -592,12 +592,12 @@
         <div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-xl mx-auto mb-3">
           <i class="fa-solid fa-calendar-day"></i>
         </div>
-        <div id="holidayModalDate" class="text-[11px] font-bold uppercase tracking-wider text-rose-500 mb-1">—</div>
+        <div id="holidayModalDate" class="text-xs font-bold uppercase tracking-wider text-rose-500 mb-1">—</div>
         <h3 id="holidayModalTitle" class="text-lg font-extrabold leading-snug text-slate-900 dark:text-white mb-1">—</h3>
-        <div id="holidayModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mb-3">—</div>
+        <div id="holidayModalSubtitle" class="text-sm text-slate-500 dark:text-slate-400 mb-3">—</div>
         <div id="holidayModalBadge" class="flex justify-center mb-4"></div>
         <div id="holidayModalList" class="hidden space-y-2 mb-4 text-left"></div>
-        <button type="button" onclick="closeModal('holidayModal')" class="w-full h-11 rounded-2xl ocean-gradient hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-sky-500/20 transition">Fechar</button>
+        <button type="button" onclick="closeModal('holidayModal')" class="w-full h-12 rounded-2xl ocean-gradient hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-sky-500/20 transition">Fechar</button>
       </div>
     </div>
   </div>
@@ -607,26 +607,26 @@
     <div onclick="closeModal('installModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
     <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 safe-bottom shadow-2xl">
       <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
-      <h3 class="text-base font-extrabold mb-2 flex items-center gap-2">
+      <h3 class="text-base font-extrabold mb-3 flex items-center gap-2">
         <i class="fa-solid fa-mobile-screen text-sky-500"></i> Instalar no celular
       </h3>
 
-      <button type="button" id="pwaInstallBtn" onclick="triggerAndroidInstall()" class="hidden w-full mb-3 h-11 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2">
+      <button type="button" id="pwaInstallBtn" onclick="triggerAndroidInstall()" class="hidden w-full mb-3 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-2">
         <i class="fa-solid fa-download"></i> Instalar App agora (Android)
       </button>
 
-      <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
-        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120]">
+      <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0b1120]">
           <strong class="block mb-1 text-slate-800 dark:text-white"><i class="fa-brands fa-android text-emerald-500 mr-1"></i> Android (Chrome)</strong>
           Toque no menu <strong>⋮</strong> (canto superior direito) e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.
         </div>
-        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120]">
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0b1120]">
           <strong class="block mb-1 text-slate-800 dark:text-white"><i class="fa-brands fa-apple mr-1"></i> iPhone (Safari)</strong>
           Toque no ícone <strong>Compartilhar</strong> (quadrado com seta para cima) e selecione <strong>"Adicionar à Tela de Início"</strong>.
         </div>
       </div>
 
-      <button type="button" onclick="closeModal('installModal')" class="w-full mt-4 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Fechar</button>
+      <button type="button" onclick="closeModal('installModal')" class="w-full mt-4 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Fechar</button>
     </div>
   </div>
 
@@ -636,10 +636,10 @@
     <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 safe-bottom shadow-2xl">
       <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
       <h3 class="text-base font-extrabold mb-1">Limpar todo o histórico?</h3>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Esta ação remove todos os embarques salvos da sua conta.</p>
-      <div class="flex gap-2">
-        <button type="button" onclick="closeModal('confirmModal')" class="flex-1 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Cancelar</button>
-        <button type="button" onclick="clearAllHistory()" class="flex-1 h-11 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Sim, apagar</button>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Esta ação remove todos os embarques salvos da sua conta.</p>
+      <div class="flex gap-2.5">
+        <button type="button" onclick="closeModal('confirmModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
+        <button type="button" onclick="clearAllHistory()" class="flex-1 h-12 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Sim, apagar</button>
       </div>
     </div>
   </div>
@@ -895,10 +895,10 @@
       $('holidayModalDate').textContent = `${weekday}, ${dateStr}`;
 
       const badgeHTML = phase === 'work'
-        ? '<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"><i class="w-2 h-2 rounded-full bg-emerald-500"></i>Embarcado</span>'
+        ? '<span class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"><i class="w-2 h-2 rounded-full bg-emerald-500"></i>Embarcado</span>'
         : phase === 'rest'
-        ? '<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300"><i class="w-2 h-2 rounded-full bg-sky-500"></i>Em descanso</span>'
-        : '<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><i class="w-2 h-2 rounded-full bg-slate-400"></i>Fora do ciclo</span>';
+        ? '<span class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300"><i class="w-2 h-2 rounded-full bg-sky-500"></i>Em descanso</span>'
+        : '<span class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><i class="w-2 h-2 rounded-full bg-slate-400"></i>Fora do ciclo</span>';
       $('holidayModalBadge').innerHTML = badgeHTML;
 
       const listEl = $('holidayModalList');
@@ -916,8 +916,8 @@
         listEl.classList.remove('hidden');
         listEl.innerHTML = dayHolidays.map((h) => `
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06]">
-            <strong class="block text-xs font-extrabold text-slate-800 dark:text-slate-100">${escapeHTML(h.name)}</strong>
-            <span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(h.type)}</span>
+            <strong class="block text-sm font-extrabold text-slate-800 dark:text-slate-100">${escapeHTML(h.name)}</strong>
+            <span class="text-xs text-slate-500 dark:text-slate-400">${escapeHTML(h.type)}</span>
           </div>
         `).join('');
       }
@@ -949,18 +949,18 @@
         snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
         items.sort((a, b) => (b.atualizadoEm || 0) - (a.atualizadoEm || 0));
         listEl.innerHTML = items.map((u) => `
-          <div class="py-2 flex items-center justify-between gap-2">
+          <div class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <strong class="block truncate text-slate-800 dark:text-slate-100">${escapeHTML(u.nome || 'Sem nome')}</strong>
-              <span class="block truncate text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(u.email || u.id)}</span>
+              <span class="block truncate text-xs text-slate-500 dark:text-slate-400">${escapeHTML(u.email || u.id)}</span>
             </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">${escapeHTML((u.trips || []).length)} reg.</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0 whitespace-nowrap">${escapeHTML((u.trips || []).length)} reg.</span>
           </div>
         `).join('');
       } catch (err) {
         console.error('Erro ao carregar painel admin:', err);
         countEl.textContent = '!';
-        listEl.innerHTML = '<p class="text-rose-500 text-center py-2 text-[11px]">Sem permissão no Firestore. Atualize a regra de segurança para o e-mail admin.</p>';
+        listEl.innerHTML = '<p class="text-rose-500 text-center py-2 text-xs">Sem permissão no Firestore. Atualize a regra de segurança para o e-mail admin.</p>';
       }
     }
 
@@ -1002,11 +1002,11 @@
       $('authPassword').setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
 
       $('tabLoginBtn').className = !isReg
-        ? 'flex-1 py-2.5 text-xs font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition'
-        : 'flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition';
+        ? 'flex-1 h-11 text-sm font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition whitespace-nowrap'
+        : 'flex-1 h-11 text-sm font-bold rounded-xl text-slate-500 dark:text-slate-400 transition whitespace-nowrap';
       $('tabRegisterBtn').className = isReg
-        ? 'flex-1 py-2.5 text-xs font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition'
-        : 'flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition';
+        ? 'flex-1 h-11 text-sm font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition whitespace-nowrap'
+        : 'flex-1 h-11 text-sm font-bold rounded-xl text-slate-500 dark:text-slate-400 transition whitespace-nowrap';
     }
 
     async function handleAuthSubmit(e) {
@@ -1352,18 +1352,18 @@
       listEl.innerHTML = holidays.map((h) => {
         const phase = phaseFor(h.date);
         const badge = phase === 'work'
-          ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0">Embarcado</span>'
+          ? '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0 whitespace-nowrap">Embarcado</span>'
           : phase === 'rest'
-          ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300 shrink-0">Descanso</span>'
-          : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 shrink-0">—</span>';
+          ? '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300 shrink-0 whitespace-nowrap">Descanso</span>'
+          : '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 shrink-0 whitespace-nowrap">—</span>';
         const dStr = `${String(h.date.getDate()).padStart(2, '0')}/${String(h.date.getMonth() + 1).padStart(2, '0')}`;
         return `
-          <div class="py-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="text-[11px] font-extrabold text-rose-500 w-10 shrink-0">${escapeHTML(dStr)}</span>
+          <div class="py-3 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-xs font-extrabold text-rose-500 w-11 shrink-0 whitespace-nowrap">${escapeHTML(dStr)}</span>
               <div class="min-w-0">
-                <strong class="block truncate text-slate-800 dark:text-slate-100">${escapeHTML(h.name)}</strong>
-                <span class="text-[10px] text-slate-400">${escapeHTML(h.type)}</span>
+                <strong class="block truncate text-sm text-slate-800 dark:text-slate-100">${escapeHTML(h.name)}</strong>
+                <span class="text-xs text-slate-400">${escapeHTML(h.type)}</span>
               </div>
             </div>
             ${badge}
@@ -1376,17 +1376,19 @@
       const list = userData.trips || [];
       const el = $('historyList');
       if (!list.length) {
-        el.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">Nenhum embarque salvo ainda.</p>';
+        el.innerHTML = '<p class="text-sm text-slate-400 py-5 text-center">Nenhum embarque salvo ainda.</p>';
         return;
       }
       el.innerHTML = list.map((t) => `
-        <div class="py-3 flex items-center justify-between gap-3">
+        <div class="py-3.5 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <strong class="text-xs font-extrabold block truncate">${escapeHTML(t.vessel || 'Embarque')}</strong>
-            <span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)}</span>
-            <span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${escapeHTML(t.work)}x${escapeHTML(t.rest)}</span>
+            <strong class="text-sm font-extrabold block truncate">${escapeHTML(t.vessel || 'Embarque')}</strong>
+            <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+              <span class="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 whitespace-nowrap">${escapeHTML(t.work)}x${escapeHTML(t.rest)}</span>
+            </div>
           </div>
-          <button type="button" onclick="deleteTrip('${escapeHTML(t.id)}')" class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs flex items-center justify-center shrink-0" aria-label="Excluir">
+          <button type="button" onclick="deleteTrip('${escapeHTML(t.id)}')" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm flex items-center justify-center shrink-0" aria-label="Excluir">
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>
@@ -1649,7 +1651,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=23').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=24').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
