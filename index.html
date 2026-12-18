@@ -257,7 +257,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-[11px] text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.15</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.16</span>
       </p>
     </div>
 
@@ -364,49 +364,49 @@
 
           <!-- Configuração rápida da escala -->
           <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06] overflow-hidden">
-            <h2 class="text-sm font-extrabold mb-3 flex items-center gap-2">
+            <h2 class="text-base font-extrabold mb-3.5 flex items-center gap-2">
               <i class="fa-solid fa-sliders text-sky-500"></i> Configurar minha escala
             </h2>
             <div class="grid grid-cols-2 gap-3">
               <div class="min-w-0">
-                <label for="embark" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Data do embarque</label>
-                <input type="date" id="embark" class="w-full min-w-0 max-w-full h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <label for="embark" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 whitespace-nowrap">Data do embarque</label>
+                <input type="date" id="embark" class="w-full min-w-0 max-w-full h-12 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
               <div class="min-w-0">
-                <label for="actualDisembark" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Desembarque real</label>
-                <input type="date" id="actualDisembark" class="w-full min-w-0 max-w-full h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <label for="actualDisembark" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 whitespace-nowrap">Desembarque real</label>
+                <input type="date" id="actualDisembark" class="w-full min-w-0 max-w-full h-12 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
               <div class="min-w-0">
-                <label for="workDays" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Dias embarcado</label>
-                <input type="number" id="workDays" min="1" max="365" value="45" class="w-full min-w-0 h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <label for="workDays" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 whitespace-nowrap">Dias embarcado</label>
+                <input type="number" id="workDays" min="1" max="365" value="45" class="w-full min-w-0 h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
               <div class="min-w-0">
-                <label for="restDays" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Dias de descanso</label>
-                <input type="number" id="restDays" min="1" max="365" value="45" class="w-full min-w-0 h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <label for="restDays" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 whitespace-nowrap">Dias de descanso</label>
+                <input type="number" id="restDays" min="1" max="365" value="45" class="w-full min-w-0 h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-2.5 mt-3">
+            <div class="grid grid-cols-1 gap-3 mt-3">
               <div>
-                <label for="countRule" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Como contar o embarque?</label>
-                <select id="countRule" class="w-full h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <label for="countRule" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Como contar o embarque?</label>
+                <select id="countRule" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
                   <option value="inclusive">O dia do embarque conta como dia 1</option>
                   <option value="next">A contagem começa no dia seguinte</option>
                 </select>
               </div>
               <div>
-                <label for="restRule" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Início do descanso</label>
-                <select id="restRule" class="w-full h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <label for="restRule" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Início do descanso</label>
+                <select id="restRule" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
                   <option value="next">No dia seguinte ao desembarque</option>
                   <option value="same">No próprio dia do desembarque</option>
                 </select>
               </div>
             </div>
 
-            <button type="button" onclick="calculateAndSaveConfig()" class="w-full mt-4 h-12 rounded-2xl ocean-gradient hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition flex items-center justify-center gap-2">
+            <button type="button" onclick="calculateAndSaveConfig()" class="w-full mt-4 h-12 rounded-2xl ocean-gradient hover:opacity-95 text-white font-bold text-sm shadow-md shadow-sky-500/20 transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-calculator"></i> Atualizar previsão
             </button>
-            <button type="button" onclick="openAddTripModal()" class="w-full mt-2.5 h-11 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 font-bold text-xs transition flex items-center justify-center gap-2">
+            <button type="button" onclick="openAddTripModal()" class="w-full mt-2.5 h-11 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 font-bold text-sm transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-bookmark text-sky-500"></i> Registrar no histórico
             </button>
           </div>
@@ -532,7 +532,7 @@
 
           <p class="text-center text-[10px] text-slate-400 px-2 leading-relaxed no-select">
             UID: <span id="accountUidDisplay">—</span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.15</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.16</span>
           </p>
         </section>
       </main>
@@ -1651,7 +1651,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=19').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=20').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
