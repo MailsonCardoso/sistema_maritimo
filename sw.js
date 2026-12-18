@@ -1,9 +1,11 @@
-// Incremente sempre a versão ao publicar grandes mudanças (ex.: v26 -> v27)
-const CACHE_NAME = 'app-offline-v27';
+// Incremente sempre a versão ao publicar grandes mudanças (ex.: v27 -> v28)
+const CACHE_NAME = 'app-offline-v28';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
