@@ -257,7 +257,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-xs text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.22</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.23</span>
       </p>
     </div>
 
@@ -534,7 +534,7 @@
 
           <p class="text-center text-xs text-slate-400 px-2 leading-relaxed no-select">
             <span class="text-[11px]">UID: <span id="accountUidDisplay">—</span></span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.22</span>
+            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.23</span>
           </p>
         </section>
       </main>
@@ -1809,7 +1809,7 @@
 
       window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js?v=27').then((reg) => reg.update()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js').then((reg) => reg.update()).catch(() => {});
         }
       });
     })();
