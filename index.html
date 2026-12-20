@@ -522,6 +522,60 @@
                 <button type="button" onclick="saveProfileName()" class="px-5 h-12 rounded-2xl ocean-gradient text-white text-sm font-bold whitespace-nowrap">Salvar</button>
               </div>
             </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-xs">
+              <span class="text-slate-500 dark:text-slate-400">ID da conta</span>
+              <code id="accountUidDisplay" class="font-mono text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-[#0b1120] px-2 py-1 rounded-lg truncate max-w-[200px]">—</code>
+            </div>
+
+            <button type="button" onclick="handleLogout()" class="w-full h-12 rounded-2xl bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 dark:hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 font-bold text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-right-from-bracket"></i> Sair da conta
+            </button>
+          </div>
+
+          <!-- Painel Admin (visível apenas para o e-mail administrador) -->
+          <div id="adminPanel" class="hidden bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-extrabold flex items-center gap-2">
+                <i class="fa-solid fa-users-gear text-sky-500"></i> Usuários
+              </h3>
+              <span id="adminUserCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">0</span>
+            </div>
+            <div id="adminUsersList" class="divide-y divide-slate-100 dark:divide-white/[0.06] text-sm">
+              <p class="text-slate-400 text-center py-2">Carregando...</p>
+            </div>
+          </div>
+
+          <p class="text-center text-xs text-slate-400 pb-2">
+            Escala Bordo • <strong>v1.0.25</strong>
+          </p>
+        </section>
+
+      </main>
+
+      <!-- Barra de Navegação Inferior Fixa -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-white/[0.06] px-2 pt-2 safe-bottom z-30">
+        <div class="grid grid-cols-4 items-center">
+          <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-1 py-1.5 text-sky-600 dark:text-sky-400 transition">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] font-bold">Início</span>
+          </button>
+          <button type="button" data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn flex flex-col items-center gap-1 py-1.5 text-slate-400 transition">
+            <i class="fa-solid fa-calendar-days text-lg"></i>
+            <span class="text-[10px] font-bold">Calendário</span>
+          </button>
+          <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn flex flex-col items-center gap-1 py-1.5 text-slate-400 transition">
+            <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+            <span class="text-[10px] font-bold">Histórico</span>
+          </button>
+          <button type="button" data-tab="account" onclick="switchTab('account')" class="nav-btn flex flex-col items-center gap-1 py-1.5 text-slate-400 transition">
+            <i class="fa-solid fa-user text-lg"></i>
+            <span class="text-[10px] font-bold">Conta</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
   <!-- ==================== MODAL CENTRAL: REGISTRAR EMBARQUE ATUAL ==================== -->
   <div id="addTripModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('addTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>

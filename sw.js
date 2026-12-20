@@ -1,6 +1,8 @@
-// Incremente sempre a versão ao publicar grandes mudanças (ex.: v33 -> v34)
-const CACHE_NAME = 'app-offline-v34';
-const ASSETS_TO_CACHE = [
+// Incremente sempre a versão ao publicar grandes mudanças (ex.: v34 -> v35)
+const CACHE_NAME = 'app-offline-v35';
+
+// Arquivos essenciais que devem ficar disponíveis offline
+const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
@@ -8,41 +10,58 @@ const ASSETS_TO_CACHE = [
   './icon-512.png'
 ];
 
+// Instalação: baixa e armazena os arquivos principais no cache
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE).catch(() => {});
-    })
+      return cache.addAll(CORE_ASSETS).catch((err) => {
+        console.warn('[SW] Falha ao adicionar algum arquivo ao cache:', err);
+      });
+    }).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
+// Ativação: remove caches antigos e assume controle imediato das abas
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
+    caches.keys().then((keys) => {
+      return Promise.all(
         keys
           .filter((key) => key !== CACHE_NAME)
           .map((key) => caches.delete(key))
-      )
-    )
+      );
+    }).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
+// Interceptação de requisições
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const { request } = event;
 
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+  // Ignora requisições que não sejam GET ou que sejam de outros protocolos (ex.: chrome-extension://)
+  if (request.method !== 'GET' || !request.url.startsWith('http')) {
+    return;
+  }
 
-  // Network-first para o index.html (garante sempre a versão mais nova)
-  if (event.request.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
+  const url = new URL(request.url);
+
+  // Não faz cache de chamadas do Firebase / Google APIs (mantém dados sempre em tempo real)
+  if (
+    url.hostname.includes('firestore.googleapis.com') ||
+    url.hostname.includes('identitytoolkit.googleapis.com') ||
+    url.hostname.includes('securetoken.googleapis.com') ||
+    url.hostname.includes('firebase')
+  ) {
+    return;
+  }
+
+  // Estratégia Network-First para páginas HTML (garante sempre a versão mais recente quando online)
+  if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
-      fetch(event.request)
+      fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
           return response;
         })
         .catch(() => caches.match('./index.html'))
@@ -50,19 +69,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first com fallback para rede nos demais arquivos locais
+  // Estratégia Cache-First para ícones, manifest e recursos estáticos
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return (
-        cached ||
-        fetch(event.request).then((response) => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+
+      return fetch(request)
+        .then((response) => {
+          if (!response || response.status !== 200 || response.type !== 'basic') {
+            return response;
           }
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           return response;
         })
-      );
+        .catch(() => caches.match(request));
     })
   );
 });
