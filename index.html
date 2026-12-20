@@ -736,11 +736,11 @@
     <div onclick="closeModal('confirmModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
     <div class="sheet-panel absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white dark:bg-[#111827] rounded-t-3xl p-5 safe-bottom shadow-2xl">
       <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
-      <h3 class="text-base font-extrabold mb-1">Limpar todo o histórico?</h3>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Esta ação remove todos os embarques salvos da sua conta.</p>
+      <h3 id="confirmModalTitle" class="text-base font-extrabold mb-1">Limpar todo o histórico?</h3>
+      <p id="confirmModalText" class="text-sm text-slate-500 dark:text-slate-400 mb-4">Esta ação remove todos os embarques salvos da sua conta.</p>
       <div class="flex gap-2.5">
         <button type="button" onclick="closeModal('confirmModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
-        <button type="button" onclick="clearAllHistory()" class="flex-1 h-12 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Sim, apagar</button>
+        <button type="button" onclick="executeConfirmedAction()" class="flex-1 h-12 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Sim, apagar</button>
       </div>
     </div>
   </div>
@@ -822,7 +822,7 @@
     let calendarYear = new Date().getFullYear();
     let toastTimer = null;
     let deferredPrompt = null;
-
+    let pendingConfirmAction = null;
     if (HAS_FIREBASE) {
       try {
         app = initializeApp(firebaseConfig);
@@ -1112,272 +1112,34 @@
       showToast('Registro de dobra removido.');
     }
 
-    function openHolidayModal(date, dayHolidays, phase) {
+    function openConfirmModal(title, text, action) {
       haptic(10);
-      const dateStr = date.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
-      $('holidayModalDate').textContent = dateStr;
-      $('holidayModalTitle').textContent = dayHolidays.map((h) => h.name).join(' / ');
-      $('holidayModalType').textContent = dayHolidays.map((h) => h.type).join(' • ');
-      const statusEl = $('holidayModalStatus');
-      if (phase === 'work') {
-        statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300';
-        statusEl.textContent = '● Embarcado';
-      } else if (phase === 'rest') {
-        statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300';
-        statusEl.textContent = '● Em descanso';
-      } else {
-        statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
-        statusEl.textContent = '● Fora do ciclo';
-      }
-      $('holidayModal').classList.remove('hidden');
-    }
-
-    function confirmClearHistory() {
-      if (!userData.trips?.length) {
-        showToast('O histórico já está vazio.');
-        return;
-      }
+      $('confirmModalTitle').textContent = title;
+      $('confirmModalText').textContent = text;
+      pendingConfirmAction = action;
       $('confirmModal').classList.remove('hidden');
     }
 
-    async function loadAdminStats() {
-      if (!isAdminUser() || !db) return;
-      const listEl = $('adminUsersList');
-      const countEl = $('adminUserCount');
-      listEl.innerHTML = '<p class="text-slate-400 text-center py-2"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Carregando...</p>';
-      try {
-        const snap = await getDocs(collection(db, 'usuarios'));
-        countEl.textContent = String(snap.size);
-        if (snap.empty) {
-          listEl.innerHTML = '<p class="text-slate-400 text-center py-2">Nenhum usuário encontrado.</p>';
-          return;
-        }
-        const items = [];
-        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
-        items.sort((a, b) => (b.atualizadoEm || 0) - (a.atualizadoEm || 0));
-        listEl.innerHTML = items.map((u) => `
-          <div class="py-2.5 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <strong class="block truncate text-slate-800 dark:text-slate-100">${escapeHTML(u.nome || 'Sem nome')}</strong>
-              <span class="block truncate text-xs text-slate-500 dark:text-slate-400">${escapeHTML(u.email || u.id)}</span>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0 whitespace-nowrap">${escapeHTML((u.trips || []).length)} reg.</span>
-          </div>
-        `).join('');
-      } catch (err) {
-        console.error('Erro ao carregar painel admin:', err);
-        countEl.textContent = '!';
-        listEl.innerHTML = '<p class="text-rose-500 text-center py-2 text-xs">Sem permissão no Firestore. Atualize a regra de segurança para o e-mail admin.</p>';
-      }
+    async function executeConfirmedAction() {
+      const action = pendingConfirmAction;
+      pendingConfirmAction = null;
+      closeModal('confirmModal');
+      if (typeof action === 'function') await action();
     }
 
-    async function shareScale() {
-      haptic(10);
-      if (!currentCalc) calculateScale();
-      if (!currentCalc) return;
-      const text = [
-        '⚓ Escala Bordo',
-        `Escala: ${currentCalc.work}x${currentCalc.rest}`,
-        `Embarque: ${fmtDate(currentCalc.embark)}`,
-        `Previsão de desembarque: ${fmtDate(currentCalc.predicted)}`,
-        currentCalc.real ? `Desembarque real: ${fmtDate(currentCalc.real)}` : null,
-        `Próximo embarque: ${fmtDate(currentCalc.next)}`
-      ].filter(Boolean).join('\n');
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'Minha Escala Bordo', text });
-          return;
-        } catch (err) {
-          if (err?.name === 'AbortError') return;
-        }
-      }
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast('Resumo copiado para compartilhar!', 'success');
-      } catch {
-        showToast('Não foi possível compartilhar agora.', 'error');
-      }
+    function confirmDeleteTrip(id) {
+      openConfirmModal(
+        'Excluir este embarque?',
+        'Esta ação remove o registro do seu histórico e do cálculo da CIR.',
+        () => deleteTrip(id)
+      );
     }
 
-    function setAuthMode(mode) {
-      authMode = mode;
-      const isReg = mode === 'register';
-      $('nameFieldWrap').classList.toggle('hidden', !isReg);
-      $('forgotBtn').classList.toggle('hidden', isReg);
-      $('authSubmitLabel').textContent = isReg ? 'Criar conta' : 'Entrar';
-      $('authPassword').setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
-
-      $('tabLoginBtn').className = !isReg
-        ? 'flex-1 h-11 text-sm font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition whitespace-nowrap'
-        : 'flex-1 h-11 text-sm font-bold rounded-xl text-slate-500 dark:text-slate-400 transition whitespace-nowrap';
-      $('tabRegisterBtn').className = isReg
-        ? 'flex-1 h-11 text-sm font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition whitespace-nowrap'
-        : 'flex-1 h-11 text-sm font-bold rounded-xl text-slate-500 dark:text-slate-400 transition whitespace-nowrap';
-    }
-
-    async function handleAuthSubmit(e) {
-      e.preventDefault();
-      if (!HAS_FIREBASE || !auth) {
-        enterDemoMode();
-        return;
-      }
-
-      const email = $('authEmail').value.trim();
-      const password = $('authPassword').value;
-      const name = $('authName').value.trim();
-
-      $('authSpinner').classList.remove('hidden');
-      $('authSubmitBtn').disabled = true;
-
-      try {
-        try {
-          if ($('rememberMe').checked) localStorage.setItem(STORAGE_EMAIL_KEY, email);
-          else localStorage.removeItem(STORAGE_EMAIL_KEY);
-        } catch {}
-        if (authMode === 'register') {
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          if (name) {
-            await updateProfile(cred.user, { displayName: name });
-            // Garante que o nome do cadastro seja gravado imediatamente no Firestore
-            userData.nome = name;
-            userData.email = email;
-            if (db) {
-              try {
-                await setDoc(doc(db, 'usuarios', cred.user.uid), { nome: name, email, atualizadoEm: Date.now() }, { merge: true });
-              } catch {}
-            }
-          }
-          showToast('Conta criada com sucesso!', 'success');
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-          showToast('Bem-vindo de volta!', 'success');
-        }
-      } catch (err) {
-        const msg = err.code === 'auth/invalid-credential' ? 'E-mail ou senha incorretos.'
-          : err.code === 'auth/email-already-in-use' ? 'Este e-mail já está cadastrado.'
-          : err.code === 'auth/weak-password' ? 'A senha deve ter pelo menos 6 caracteres.'
-          : 'Erro ao autenticar. Verifique sua conexão.';
-        showToast(msg, 'error');
-      } finally {
-        $('authSpinner').classList.add('hidden');
-        $('authSubmitBtn').disabled = false;
-      }
-    }
-
-    async function handlePasswordReset() {
-      const email = $('authEmail').value.trim();
-      if (!email) {
-        showToast('Digite seu e-mail acima primeiro.', 'error');
-        return;
-      }
-      if (!HAS_FIREBASE || !auth) {
-        showToast('Configure o Firebase para redefinir senha.');
-        return;
-      }
-      try {
-        await sendPasswordResetEmail(auth, email);
-        showToast('E-mail de redefinição enviado!', 'success');
-      } catch {
-        showToast('Não foi possível enviar o e-mail.', 'error');
-      }
-    }
-
-    async function handleLogout() {
-      haptic(10);
-      if (unsubscribeDoc) { unsubscribeDoc(); unsubscribeDoc = null; }
-      currentUser = null;
-      $('adminPanel').classList.add('hidden');
-      if (HAS_FIREBASE && auth) {
-        try { await signOut(auth); } catch {}
-      }
-      $('appShell').classList.add('hidden');
-      $('authScreen').classList.remove('hidden');
-      showToast('Você saiu da conta.');
-    }
-
-    function enterDemoMode() {
-      currentUser = { uid: 'demo-local', email: 'demo@local', displayName: 'Usuário Demo', isDemo: true };
-      $('authScreen').classList.add('hidden');
-      $('appShell').classList.remove('hidden');
-      hideSplash();
-      loadLocalThenRender(currentUser.uid);
-    }
-
-    function loadLocalThenRender(uid) {
-      try {
-        const cached = localStorage.getItem(userStorageKey(uid));
-        if (cached) userData = { ...structuredClone(DEFAULT_DB), ...JSON.parse(cached) };
-        else userData = structuredClone(DEFAULT_DB);
-      } catch {
-        userData = structuredClone(DEFAULT_DB);
-      }
-      applyUserDataToUI();
-    }
-
-    async function saveUserData(patch = {}) {
-      if (!currentUser) return;
-      userData = { ...userData, ...patch, atualizadoEm: Date.now() };
-      try { localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(userData)); } catch {}
-
-      if (currentUser.isDemo || !db) return;
-      try {
-        const ref = doc(db, 'usuarios', currentUser.uid);
-        await setDoc(ref, userData, { merge: true });
-      } catch (err) {
-        console.error('Erro ao salvar no Firestore:', err);
-        showToast('Salvo localmente (sem conexão).', 'info');
-      }
-    }
-
-    function getDocWithTimeout(ref, ms = 10000) {
-      return Promise.race([
-        getDoc(ref),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
-      ]);
-    }
-
-    async function syncUserFromCloud(user) {
-      loadLocalThenRender(user.uid);
-      const ref = doc(db, 'usuarios', user.uid);
-
-      try {
-        const snap = await getDocWithTimeout(ref, 10000);
-        if (snap.exists()) {
-          userData = { ...structuredClone(DEFAULT_DB), ...snap.data() };
-          // Se o documento estiver com o nome padrão, recupera automaticamente do Auth
-          if ((!userData.nome || userData.nome === 'Marítimo') && user.displayName) {
-            userData.nome = user.displayName;
-            await setDoc(ref, { nome: user.displayName, atualizadoEm: Date.now() }, { merge: true });
-          }
-          try { localStorage.setItem(userStorageKey(user.uid), JSON.stringify(userData)); } catch {}
-          applyUserDataToUI();
-        } else {
-          userData = {
-            ...structuredClone(DEFAULT_DB),
-            nome: user.displayName || 'Marítimo',
-            email: user.email || ''
-          };
-          await setDoc(ref, userData, { merge: true });
-          applyUserDataToUI();
-        }
-      } catch (err) {
-        console.warn('Leitura inicial falhou ou expirou (usando cache local):', err);
-      }
-
-      if (unsubscribeDoc) unsubscribeDoc();
-      unsubscribeDoc = onSnapshot(
-        ref,
-        (snap) => {
-          if (snap.exists()) {
-            userData = { ...structuredClone(DEFAULT_DB), ...snap.data() };
-            try { localStorage.setItem(userStorageKey(user.uid), JSON.stringify(userData)); } catch {}
-            applyUserDataToUI();
-          }
-        },
-        (err) => {
-          console.error('Erro no onSnapshot:', err);
-        }
+    function confirmDeleteDobra(id) {
+      openConfirmModal(
+        'Excluir esta dobra?',
+        'Esta ação remove o registro de dobra/extensão da sua conta.',
+        () => deleteDobra(id)
       );
     }
 
@@ -1393,16 +1155,28 @@
 
       const cfg = userData.config || DEFAULT_DB.config;
       $('embark').value = cfg.embark || todayISO();
-      $('workDays').value = cfg.workDays || 45;
-      $('restDays').value = cfg.restDays || 45;
+      $('workDays').value = cfg.workDays ?? 45;
+      $('restDays').value = cfg.restDays ?? 45;
       $('actualDisembark').value = cfg.actualDisembark || '';
       $('countRule').value = cfg.countRule || 'inclusive';
       $('restRule').value = cfg.restRule || 'next';
-      $('headerCycleLabel').textContent = `Ciclo ${cfg.workDays || 45}x${cfg.restDays || 45}`;
+      $('headerCycleLabel').textContent = `Ciclo ${cfg.workDays ?? 45}x${cfg.restDays ?? 45}`;
 
       calculateScale();
       renderHistory();
       renderDobras();
+    }
+
+    function confirmClearHistory() {
+      if (!userData.trips?.length) {
+        showToast('O histórico já está vazio.');
+        return;
+      }
+      openConfirmModal(
+        'Limpar todo o histórico?',
+        'Esta ação remove todos os embarques salvos da sua conta.',
+        () => clearAllHistory()
+      );
     }
 
     function calculateScale() {
@@ -1636,7 +1410,7 @@
             <strong class="block text-sm font-extrabold text-slate-800 dark:text-slate-100 truncate">${escapeHTML(t.vessel || 'Embarque')}</strong>
             <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)} • <span class="font-bold text-emerald-600 dark:text-emerald-400">${realDays}d reais</span> (escala ${escapeHTML(t.work)}x${escapeHTML(t.rest)})</div>
           </div>
-          <button type="button" onclick="deleteTrip('${escapeHTML(t.id)}')" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm flex items-center justify-center shrink-0" aria-label="Excluir embarque">
+          <button type="button" onclick="confirmDeleteTrip('${escapeHTML(t.id)}')" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm flex items-center justify-center shrink-0" aria-label="Excluir embarque">
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>
@@ -1673,7 +1447,7 @@
               Ciclo ${escapeHTML(d.date || '—')}${d.note ? ' • ' + escapeHTML(d.note) : ''}
             </div>
           </div>
-          <button type="button" onclick="deleteDobra('${escapeHTML(d.id)}')" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm flex items-center justify-center shrink-0" aria-label="Excluir dobra">
+          <button type="button" onclick="confirmDeleteDobra('${escapeHTML(d.id)}')" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm flex items-center justify-center shrink-0" aria-label="Excluir dobra">
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>
@@ -1878,6 +1652,229 @@
       closeModal('installModal');
     }
 
+    // ==================== AUTENTICAÇÃO E SINCRONIZAÇÃO ====================
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      $('nameFieldWrap').classList.toggle('hidden', !isReg);
+      $('forgotBtn').classList.toggle('hidden', isReg);
+      $('authSubmitLabel').textContent = isReg ? 'Criar conta' : 'Entrar';
+      $('tabLoginBtn').className = isReg
+        ? 'flex-1 h-11 text-sm font-bold rounded-xl text-slate-500 dark:text-slate-400 transition whitespace-nowrap'
+        : 'flex-1 h-11 text-sm font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition whitespace-nowrap';
+      $('tabRegisterBtn').className = isReg
+        ? 'flex-1 h-11 text-sm font-bold rounded-xl ocean-gradient text-white shadow-md shadow-sky-500/20 transition whitespace-nowrap'
+        : 'flex-1 h-11 text-sm font-bold rounded-xl text-slate-500 dark:text-slate-400 transition whitespace-nowrap';
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (!HAS_FIREBASE || !auth) {
+        showToast('Use o modo demonstração local ou configure o Firebase.', 'error');
+        return;
+      }
+      const email = $('authEmail').value.trim();
+      const pass = $('authPassword').value;
+      const name = $('authName').value.trim();
+      const btn = $('authSubmitBtn');
+      const spinner = $('authSpinner');
+
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+
+      try {
+        if ($('rememberMe').checked) {
+          try { localStorage.setItem(STORAGE_EMAIL_KEY, email); } catch {}
+        }
+        if (authMode === 'register') {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          if (name) {
+            try { await updateProfile(cred.user, { displayName: name }); } catch {}
+          }
+          userData = structuredClone(DEFAULT_DB);
+          userData.nome = name || 'Marítimo';
+          userData.email = email;
+          await saveUserData({ nome: userData.nome, email });
+          showToast('Conta criada com sucesso!', 'success');
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+          showToast('Bem-vindo de volta!', 'success');
+        }
+      } catch (err) {
+        console.error(err);
+        const msg = err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password'
+          ? 'E-mail ou senha incorretos.'
+          : err.code === 'auth/email-already-in-use'
+          ? 'Este e-mail já está cadastrado.'
+          : err.code === 'auth/weak-password'
+          ? 'A senha deve ter pelo menos 6 caracteres.'
+          : 'Erro ao autenticar. Verifique sua conexão.';
+        showToast(msg, 'error');
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+      }
+    }
+
+    async function handlePasswordReset() {
+      const email = $('authEmail').value.trim();
+      if (!email) {
+        showToast('Digite seu e-mail primeiro.', 'error');
+        return;
+      }
+      if (!HAS_FIREBASE || !auth) return;
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast('E-mail de redefinição enviado!', 'success');
+      } catch {
+        showToast('Não foi possível enviar o e-mail.', 'error');
+      }
+    }
+
+    async function handleLogout() {
+      haptic(10);
+      if (unsubscribeDoc) {
+        unsubscribeDoc();
+        unsubscribeDoc = null;
+      }
+      if (currentUser?.isDemo) {
+        currentUser = null;
+        $('appShell').classList.add('hidden');
+        $('authScreen').classList.remove('hidden');
+        return;
+      }
+      if (auth) {
+        await signOut(auth);
+      }
+    }
+
+    function enterDemoMode() {
+      currentUser = { uid: 'demo-local', email: 'demo@local', displayName: 'Marítimo Demo', isDemo: true };
+      try {
+        const saved = localStorage.getItem(userStorageKey(currentUser.uid));
+        userData = saved ? { ...structuredClone(DEFAULT_DB), ...JSON.parse(saved) } : structuredClone(DEFAULT_DB);
+      } catch {
+        userData = structuredClone(DEFAULT_DB);
+      }
+      $('authScreen').classList.add('hidden');
+      $('appShell').classList.remove('hidden');
+      applyUserDataToUI();
+    }
+
+    async function syncUserFromCloud(user) {
+      if (!user || user.isDemo) return;
+      try {
+        const localRaw = localStorage.getItem(userStorageKey(user.uid));
+        if (localRaw) {
+          userData = { ...structuredClone(DEFAULT_DB), ...JSON.parse(localRaw) };
+          applyUserDataToUI();
+        }
+      } catch {}
+
+      if (!db) return;
+      const ref = doc(db, 'usuarios', user.uid);
+      try {
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          userData = { ...structuredClone(DEFAULT_DB), ...snap.data() };
+        } else {
+          userData = structuredClone(DEFAULT_DB);
+          userData.nome = user.displayName || 'Marítimo';
+          userData.email = user.email || '';
+          await setDoc(ref, userData, { merge: true });
+        }
+        try { localStorage.setItem(userStorageKey(user.uid), JSON.stringify(userData)); } catch {}
+        applyUserDataToUI();
+      } catch (err) {
+        console.warn('Falha ao ler nuvem (usando cache local):', err);
+        applyUserDataToUI();
+      }
+
+      if (unsubscribeDoc) unsubscribeDoc();
+      unsubscribeDoc = onSnapshot(ref, (snap) => {
+        if (!snap.exists()) return;
+        userData = { ...structuredClone(DEFAULT_DB), ...snap.data() };
+        try { localStorage.setItem(userStorageKey(user.uid), JSON.stringify(userData)); } catch {}
+        applyUserDataToUI();
+      }, () => {});
+    }
+
+    async function saveUserData(patch) {
+      userData = { ...userData, ...patch, atualizadoEm: Date.now() };
+      if (currentUser?.uid) {
+        try { localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(userData)); } catch {}
+      }
+      if (!currentUser || currentUser.isDemo || !db) return;
+      try {
+        const ref = doc(db, 'usuarios', currentUser.uid);
+        await setDoc(ref, { ...patch, atualizadoEm: userData.atualizadoEm }, { merge: true });
+      } catch (err) {
+        console.warn('Erro ao salvar no Firestore:', err);
+      }
+    }
+
+    async function loadAdminStats() {
+      if (!isAdminUser() || !db) return;
+      const listEl = $('adminUsersList');
+      const countEl = $('adminUserCount');
+      try {
+        const snap = await getDocs(collection(db, 'usuarios'));
+        countEl.textContent = String(snap.size);
+        const rows = [];
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          rows.push(`
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <strong class="block text-sm font-bold truncate">${escapeHTML(d.nome || 'Sem nome')}</strong>
+                <span class="text-xs text-slate-400 truncate block">${escapeHTML(d.email || docSnap.id)}</span>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">${(d.trips || []).length} emb.</span>
+            </div>
+          `);
+        });
+        listEl.innerHTML = rows.join('') || '<p class="text-slate-400 text-center py-2">Nenhum usuário encontrado.</p>';
+      } catch {
+        listEl.innerHTML = '<p class="text-slate-400 text-center py-2">Sem permissão para listar usuários.</p>';
+      }
+    }
+
+    function openHolidayModal(date, dayHolidays, phase) {
+      haptic(8);
+      $('holidayModalDate').textContent = fmtDate(date);
+      $('holidayModalTitle').textContent = dayHolidays.map((h) => h.name).join(' / ');
+      $('holidayModalType').textContent = dayHolidays.map((h) => h.type).join(' • ');
+      const statusEl = $('holidayModalStatus');
+      if (phase === 'work') {
+        statusEl.textContent = 'Você estará Embarcado';
+        statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300';
+      } else if (phase === 'rest') {
+        statusEl.textContent = 'Você estará de Descanso';
+        statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300';
+      } else {
+        statusEl.textContent = 'Fora do ciclo atual';
+        statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+      }
+      $('holidayModal').classList.remove('hidden');
+    }
+
+    async function shareScale() {
+      haptic(10);
+      if (!currentCalc) calculateScale();
+      if (!currentCalc) return;
+      const text = `Escala Bordo (${currentCalc.work}x${currentCalc.rest})\n` +
+        `Embarcado: ${fmtDate(currentCalc.embark)} até ${fmtDate(currentCalc.end)}\n` +
+        `Descanso: ${fmtDate(currentCalc.restStart)} até ${fmtDate(currentCalc.next)}`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: 'Minha Escala Bordo', text });
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(text);
+          showToast('Resumo copiado!', 'success');
+        }
+      } catch {}
+    }
+
     Object.assign(window, {
       toggleTheme,
       togglePasswordVisibility,
@@ -1897,6 +1894,9 @@
       deleteDobra,
       closeModal,
       confirmClearHistory,
+      confirmDeleteTrip,
+      confirmDeleteDobra,
+      executeConfirmedAction,
       shareScale,
       calculateAndSaveConfig,
       changeYear,
