@@ -1452,11 +1452,11 @@
       el.innerHTML = list.map((t, idx) => {
         const realDays = getTripRealDays(t);
         return `
-          <div class="py-3 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <strong class="block text-sm font-bold truncate">${escapeHTML(t.vessel || 'Embarcação não informada')}</strong>
-              <span class="text-xs text-slate-500 dark:text-slate-400 block">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)}</span>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">${realDays} dias reais${t.work ? ` • Escala ${escapeHTML(t.work)}x${escapeHTML(t.rest || t.work)}` : ''}</span>
+          <div class="py-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 space-y-0.5">
+              <strong class="block text-base font-extrabold truncate text-slate-900 dark:text-white">${escapeHTML(t.vessel || 'Embarcação não informada')}</strong>
+              <span class="text-sm text-slate-500 dark:text-slate-300 block font-medium">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)}</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">${realDays} dias reais${t.work ? ` • Escala ${escapeHTML(t.work)}x${escapeHTML(t.rest || t.work)}` : ''}</span>
             </div>
             <button type="button" onclick="confirmDeleteTrip(${idx})" class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0" aria-label="Excluir embarque">
               <i class="fa-solid fa-trash text-xs"></i>
