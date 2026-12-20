@@ -257,7 +257,7 @@
 
       <!-- Rodapé limpo -->
       <p class="text-center text-xs text-slate-500 dark:text-slate-400 pb-1 no-select">
-        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.23</span>
+        Criado por <strong class="text-slate-800 dark:text-slate-200">Mailson Cardoso</strong> • <span class="text-sky-600 dark:text-sky-400 font-bold">v1.0.25</span>
       </p>
     </div>
 
@@ -445,17 +445,40 @@
 
         <!-- ABA: HISTÓRICO -->
         <section id="tab-history" class="tab-view hidden space-y-4">
+          <!-- Resumo de Tempo de Embarque (CIR) -->
           <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
             <div class="flex items-center justify-between mb-3 gap-2">
-              <h2 class="text-base font-extrabold flex items-center gap-2 whitespace-nowrap">
-                <i class="fa-solid fa-clock-rotate-left text-sky-500"></i> Histórico
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-id-card text-sky-500"></i> Tempo de Embarque (CIR)
               </h2>
-              <div class="flex items-center gap-3 shrink-0">
-                <button type="button" onclick="openAddTripModal()" class="text-xs font-bold h-9 px-3 rounded-xl ocean-gradient text-white flex items-center gap-1.5 shadow-sm whitespace-nowrap">
-                  <i class="fa-solid fa-plus text-[11px]"></i> Registrar
+              <span id="cirTotalTrips" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300 whitespace-nowrap">
+                0 embarques
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 min-w-0">
+                <small class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 block whitespace-nowrap">Total acumulado</small>
+                <b id="cirTotalDays" class="text-lg font-extrabold text-emerald-900 dark:text-emerald-200 block mt-0.5 whitespace-nowrap">0 dias</b>
+              </div>
+              <div class="p-3 rounded-2xl bg-sky-50/70 dark:bg-sky-500/10 min-w-0">
+                <small class="text-[11px] font-bold text-sky-700 dark:text-sky-400 block whitespace-nowrap">Formato CIR</small>
+                <b id="cirFormattedTime" class="text-lg font-extrabold text-sky-900 dark:text-sky-200 block mt-0.5 whitespace-nowrap">0a 0m 0d</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de Embarques Registrados -->
+          <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <h3 class="text-base font-extrabold flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-ship text-sky-500"></i> Embarques Registrados
+              </h3>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openOldTripModal()" class="text-xs font-bold h-9 px-3 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center gap-1.5 whitespace-nowrap">
+                  <i class="fa-solid fa-plus text-[11px]"></i> Adicionar
                 </button>
-                <button type="button" onclick="confirmClearHistory()" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline whitespace-nowrap">
-                  Limpar
+                <button type="button" onclick="confirmClearHistory()" class="text-xs font-bold h-9 px-3 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center gap-1.5 whitespace-nowrap">
+                  <i class="fa-solid fa-trash text-[11px]"></i> Limpar
                 </button>
               </div>
             </div>
@@ -499,105 +522,69 @@
                 <button type="button" onclick="saveProfileName()" class="px-5 h-12 rounded-2xl ocean-gradient text-white text-sm font-bold whitespace-nowrap">Salvar</button>
               </div>
             </div>
-
-            <div class="pt-3 border-t border-slate-100 dark:border-white/[0.06] space-y-2.5">
-              <button type="button" onclick="openInstallModal()" class="w-full h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
-                <i class="fa-solid fa-mobile-screen-button"></i> Instalar aplicativo no celular
-              </button>
-              <button type="button" onclick="toggleTheme()" class="w-full h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
-                <i class="fa-solid fa-circle-half-stroke"></i> Alternar tema Claro / Escuro
-              </button>
-              <button type="button" onclick="handleLogout()" class="w-full h-12 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm font-bold flex items-center justify-center gap-2 transition">
-                <i class="fa-solid fa-right-from-bracket"></i> Sair da conta
-              </button>
-            </div>
-          </div>
-
-          <!-- Painel Admin (visível APENAS para o e-mail do administrador) -->
-          <div id="adminPanel" class="hidden bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-sky-500/30 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-extrabold flex items-center gap-2 text-sky-600 dark:text-sky-400 whitespace-nowrap">
-                <i class="fa-solid fa-shield-halved"></i> Painel Admin
-              </h3>
-              <button type="button" onclick="loadAdminStats()" class="text-xs font-bold h-9 px-3 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 transition flex items-center gap-1.5 whitespace-nowrap">
-                <i class="fa-solid fa-rotate text-[11px]"></i> Atualizar
-              </button>
-            </div>
-            <div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-3.5 flex items-center justify-between">
-              <span class="text-sm text-slate-500 dark:text-slate-400 font-semibold">Usuários cadastrados</span>
-              <strong id="adminUserCount" class="text-xl font-extrabold text-slate-900 dark:text-white">—</strong>
-            </div>
-            <div id="adminUsersList" class="max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.06] text-sm">
-              <p class="text-slate-400 text-center py-2">Toque em Atualizar para carregar.</p>
-            </div>
-          </div>
-
-          <p class="text-center text-xs text-slate-400 px-2 leading-relaxed no-select">
-            <span class="text-[11px]">UID: <span id="accountUidDisplay">—</span></span><br />
-            Criado por <strong>Mailson Cardoso</strong> • <span class="font-bold text-sky-600 dark:text-sky-400">v1.0.23</span>
-          </p>
-        </section>
-      </main>
-
-      <!-- Barra de Navegação Inferior com Botão Central (+) e Safe Area -->
-      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur border-t border-slate-200 dark:border-white/[0.06] px-2 pt-2.5 safe-bottom flex items-center justify-around z-30">
-        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-1 text-sky-600 dark:text-sky-400 text-[11px] font-bold w-16 whitespace-nowrap">
-          <i class="fa-solid fa-house text-xl"></i>
-          <span>Início</span>
-        </button>
-        <button type="button" data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16 whitespace-nowrap">
-          <i class="fa-solid fa-calendar-days text-xl"></i>
-          <span>Calendário</span>
-        </button>
-
-        <!-- Botão Central (+) -->
-        <button type="button" onclick="openAddTripModal()" aria-label="Registrar embarque no histórico" title="Registrar embarque no histórico" class="-mt-8 w-16 h-16 rounded-2xl ocean-gradient text-white shadow-xl shadow-sky-500/40 flex items-center justify-center text-2xl transition active:scale-95">
-          <i class="fa-solid fa-plus"></i>
-        </button>
-
-        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16 whitespace-nowrap">
-          <i class="fa-solid fa-clock-rotate-left text-xl"></i>
-          <span>Histórico</span>
-        </button>
-        <button type="button" data-tab="account" onclick="switchTab('account')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-[11px] font-bold w-16 whitespace-nowrap">
-          <i class="fa-solid fa-user text-xl"></i>
-          <span>Conta</span>
-        </button>
-      </nav>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL CENTRAL: REGISTRAR EMBARQUE ==================== -->
+  <!-- ==================== MODAL CENTRAL: REGISTRAR EMBARQUE ATUAL ==================== -->
   <div id="addTripModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('addTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
     <div class="absolute inset-0 flex items-center justify-center p-5 pointer-events-none">
       <div class="pointer-events-auto w-full max-w-[360px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl">
-        <h3 class="text-base font-extrabold mb-1 text-slate-900 dark:text-white">Registrar no histórico</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Salve este ciclo na lista de embarques.</p>
-        <div id="modalTripSummary" class="text-xs bg-slate-50 dark:bg-[#0b1120] border border-slate-100 dark:border-white/[0.06] rounded-2xl p-3 mb-3 leading-relaxed"></div>
-        <label for="modalVessel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Embarcação / Unidade (opcional)</label>
-        <input id="modalVessel" type="text" placeholder="Ex.: FPSO P-70" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-        <div class="flex gap-2.5 mt-4">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-bookmark"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Registrar Embarque</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Salvar o ciclo atual no histórico.</p>
+          </div>
+        </div>
+        <div id="modalTripSummary" class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0b1120] text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3.5"></div>
+        <div class="space-y-3">
+          <div>
+            <label for="modalVessel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Embarcação / Empresa (opcional)</label>
+            <input id="modalVessel" type="text" placeholder="Ex.: FPSO P-70 / Empresa X" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+        </div>
+        <div class="flex gap-2 mt-5">
           <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
-          <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-12 rounded-2xl ocean-gradient text-white text-sm font-bold">Salvar</button>
+          <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-12 rounded-2xl ocean-gradient text-white text-sm font-bold shadow-md shadow-sky-500/20">Salvar</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL CENTRAL: FERIADOS E DATAS ==================== -->
-  <div id="holidayModal" class="fixed inset-0 z-50 hidden">
-    <div onclick="closeModal('holidayModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+  <!-- ==================== MODAL CENTRAL: ADICIONAR EMBARQUE ANTIGO (CIR) ==================== -->
+  <div id="oldTripModal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeModal('oldTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
     <div class="absolute inset-0 flex items-center justify-center p-5 pointer-events-none">
-      <div class="pointer-events-auto w-full max-w-[340px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl text-center">
-        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl mx-auto mb-3">
-          <i class="fa-solid fa-calendar-day"></i>
+      <div class="pointer-events-auto w-full max-w-[360px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-ship"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Embarque Antigo</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Somar dias reais ao histórico (CIR).</p>
+          </div>
         </div>
-        <div id="holidayModalDate" class="text-xs font-bold uppercase tracking-wider text-rose-500 mb-1"></div>
-        <h3 id="holidayModalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug"></h3>
-        <div id="holidayModalType" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4"></div>
-        <div id="holidayModalStatus" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5"></div>
-        <button type="button" onclick="closeModal('holidayModal')" class="w-full h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold transition">Fechar</button>
+        <div class="space-y-3.5">
+          <div>
+            <label for="oldTripVessel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Embarcação / Empresa (opcional)</label>
+            <input id="oldTripVessel" type="text" placeholder="Ex.: Barco / Empresa" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="min-w-0">
+              <label for="oldTripEmbark" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 whitespace-nowrap">Embarque</label>
+              <input id="oldTripEmbark" type="date" class="w-full min-w-0 max-w-full h-12 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="min-w-0">
+              <label for="oldTripDisembark" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 whitespace-nowrap">Desembarque</label>
+              <input id="oldTripDisembark" type="date" class="w-full min-w-0 max-w-full h-12 px-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 mt-5">
+          <button type="button" onclick="closeModal('oldTripModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
+          <button type="button" onclick="saveOldTrip()" class="flex-1 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-500/20">Salvar</button>
+        </div>
       </div>
     </div>
   </div>
@@ -613,7 +600,7 @@
           </div>
           <div>
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Dobra / Extensão</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Ajuste dias extras a bordo neste ciclo.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Adicione dias extras ao ciclo atual.</p>
           </div>
         </div>
 
@@ -622,26 +609,42 @@
             <label for="extraDaysInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Dias extras (dobra)</label>
             <input id="extraDaysInput" type="number" min="0" max="365" value="0" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
-
           <div>
-            <label for="extraRuleInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">O que acontece com o descanso?</label>
+            <label for="extraRuleInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Impacto no descanso</label>
             <select id="extraRuleInput" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="keep">Manter descanso normal</option>
-              <option value="deduct">Descontar do descanso (dias comprados)</option>
-              <option value="add">Somar no descanso</option>
+              <option value="deduct">Descontar da folga</option>
+              <option value="add">Somar na folga</option>
             </select>
           </div>
-
           <div>
             <label for="extraNoteInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Observação (opcional)</label>
-            <input id="extraNoteInput" type="text" placeholder="Ex.: Atraso de rendição / voo" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <input id="extraNoteInput" type="text" placeholder="Ex.: Atraso de voo / rendição" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
         </div>
 
-        <div class="flex gap-2.5 mt-5">
-          <button type="button" onclick="removeExtraDays()" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold">Remover dobra</button>
-          <button type="button" onclick="applyExtraDays()" class="flex-1 h-12 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-md shadow-amber-500/20">Aplicar dobra</button>
+        <div class="flex gap-2 mt-5">
+          <button type="button" onclick="removeExtraDays()" class="px-3.5 h-12 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold">Zerar</button>
+          <button type="button" onclick="closeModal('extraDaysModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
+          <button type="button" onclick="applyExtraDays()" class="flex-1 h-12 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-md shadow-amber-500/20">Aplicar</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CENTRAL: DETALHE DE FERIADO ==================== -->
+  <div id="holidayModal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeModal('holidayModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-5 pointer-events-none">
+      <div class="pointer-events-auto w-full max-w-[340px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl text-center">
+        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl mx-auto mb-3">
+          <i class="fa-solid fa-calendar-day"></i>
+        </div>
+        <div id="holidayModalDate" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">—</div>
+        <h3 id="holidayModalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug mb-1">—</h3>
+        <div id="holidayModalType" class="text-xs text-slate-500 dark:text-slate-400 mb-4">—</div>
+        <div id="holidayModalStatus" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">—</div>
+        <button type="button" onclick="closeModal('holidayModal')" class="w-full h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Fechar</button>
       </div>
     </div>
   </div>
@@ -790,6 +793,22 @@
       const [y, m, d] = v.split('-').map(Number);
       return new Date(y, m - 1, d, 12);
     };
+    const parseDateBR = (v) => {
+      if (!v || typeof v !== 'string') return null;
+      const parts = v.split('/');
+      if (parts.length !== 3) return null;
+      const [d, m, y] = parts.map(Number);
+      if (!d || !m || !y) return null;
+      return new Date(y, m - 1, d, 12);
+    };
+    const getTripRealDays = (trip) => {
+      const start = parseDateBR(trip.embark);
+      const end = parseDateBR(trip.disembark);
+      if (start && end && end >= start) {
+        return diffDays(start, end) + 1;
+      }
+      return Math.max(0, Number(trip.work) || 0);
+    };
     const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
     const diffDays = (a, b) => Math.floor((b - a) / 86400000);
     const keyMD = (d) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -930,8 +949,48 @@
       $('addTripModal').classList.remove('hidden');
     }
 
+    function openOldTripModal() {
+      haptic(12);
+      $('oldTripVessel').value = '';
+      $('oldTripEmbark').value = '';
+      $('oldTripDisembark').value = '';
+      $('oldTripModal').classList.remove('hidden');
+    }
+
+    async function saveOldTrip() {
+      haptic(14);
+      const vessel = $('oldTripVessel').value.trim();
+      const embarkDate = parseDate($('oldTripEmbark').value);
+      const disembarkDate = parseDate($('oldTripDisembark').value);
+
+      if (!embarkDate || !disembarkDate) {
+        showToast('Informe a data de embarque e desembarque.', 'error');
+        return;
+      }
+      if (disembarkDate < embarkDate) {
+        showToast('A data de desembarque deve ser igual ou após o embarque.', 'error');
+        return;
+      }
+
+      const realDays = diffDays(embarkDate, disembarkDate) + 1;
+      const newTrip = {
+        id: String(Date.now()),
+        vessel,
+        embark: fmtDate(embarkDate),
+        disembark: fmtDate(disembarkDate),
+        work: realDays,
+        rest: realDays
+      };
+
+      const trips = [newTrip, ...(userData.trips || [])];
+      closeModal('oldTripModal');
+      await saveUserData({ trips });
+      renderHistory();
+      showToast(`Embarque antigo salvo (+${realDays} dias)!`, 'success');
+    }
+
     function openInstallModal() {
-      haptic(8);
+      haptic(10);
       $('installModal').classList.remove('hidden');
     }
 
@@ -1495,22 +1554,40 @@
     function renderHistory() {
       const list = userData.trips || [];
       const el = $('historyList');
+      const totalDaysEl = $('cirTotalDays');
+      const formattedEl = $('cirFormattedTime');
+      const totalTripsEl = $('cirTotalTrips');
+
+      // Soma automática dos dias REAIS embarcados (entre data de embarque e desembarque)
+      const totalDays = list.reduce((sum, t) => sum + getTripRealDays(t), 0);
+      const years = Math.floor(totalDays / 365);
+      const remAfterYears = totalDays % 365;
+      const months = Math.floor(remAfterYears / 30);
+      const days = remAfterYears % 30;
+
+      if (totalDaysEl) totalDaysEl.textContent = `${totalDays} ${totalDays === 1 ? 'dia' : 'dias'}`;
+      if (formattedEl) formattedEl.textContent = `${years}a ${months}m ${days}d`;
+      if (totalTripsEl) totalTripsEl.textContent = `${list.length} ${list.length === 1 ? 'embarque' : 'embarques'}`;
+
       if (!el) return;
       if (!list.length) {
         el.innerHTML = '<p class="text-sm text-slate-400 py-5 text-center">Nenhum embarque salvo ainda.</p>';
         return;
       }
-      el.innerHTML = list.map((t) => `
+      el.innerHTML = list.map((t) => {
+        const realDays = getTripRealDays(t);
+        return `
         <div class="py-3 flex items-center justify-between gap-3">
           <div class="min-w-0">
             <strong class="block text-sm font-extrabold text-slate-800 dark:text-slate-100 truncate">${escapeHTML(t.vessel || 'Embarque')}</strong>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)} • ${escapeHTML(t.work)}x${escapeHTML(t.rest)}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)} • <span class="font-bold text-emerald-600 dark:text-emerald-400">${realDays}d reais</span> (escala ${escapeHTML(t.work)}x${escapeHTML(t.rest)})</div>
           </div>
           <button type="button" onclick="deleteTrip('${escapeHTML(t.id)}')" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-sm flex items-center justify-center shrink-0" aria-label="Excluir embarque">
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function renderDobras() {
@@ -1757,6 +1834,8 @@
       enterDemoMode,
       switchTab,
       openAddTripModal,
+      openOldTripModal,
+      saveOldTrip,
       openInstallModal,
       openExtraDaysModal,
       applyExtraDays,

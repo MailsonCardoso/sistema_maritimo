@@ -1,6 +1,6 @@
-// Incremente sempre a versão ao publicar grandes mudanças (ex.: v28 -> v29)
-const CACHE_NAME = 'app-offline-v29';
-const STATIC_ASSETS = [
+// Incremente sempre a versão ao publicar grandes mudanças (ex.: v33 -> v34)
+const CACHE_NAME = 'app-offline-v34';
+const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
@@ -10,7 +10,9 @@ const STATIC_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME).then((cache) => {
+      return cache.addAll(ASSETS_TO_CACHE).catch(() => {});
+    })
   );
   self.skipWaiting();
 });
@@ -29,28 +31,38 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
+  if (event.request.method !== 'GET') return;
 
-  const url = new URL(req.url);
+  const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first para navegação / HTML: garante sempre a versão mais nova quando online
-  if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
+  // Network-first para o index.html (garante sempre a versão mais nova)
+  if (event.request.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
-          return res;
+      fetch(event.request)
+        .then((response) => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return response;
         })
         .catch(() => caches.match('./index.html'))
     );
     return;
   }
 
-  // Cache-first para os demais arquivos locais
+  // Cache-first com fallback para rede nos demais arquivos locais
   event.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req))
+    caches.match(event.request).then((cached) => {
+      return (
+        cached ||
+        fetch(event.request).then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+      );
+    })
   );
 });
