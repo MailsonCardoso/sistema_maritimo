@@ -145,6 +145,19 @@
       align-items: center;
       padding: 0;
     }
+    /* Torna o ícone nativo do calendário visível no tema escuro */
+    .dark input[type="date"] {
+      color-scheme: dark;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.9;
+      margin-left: auto;
+      padding: 4px;
+    }
+    .dark input[type="date"]::-webkit-calendar-picker-indicator {
+      opacity: 0.95;
+    }
   </style>
 </head>
 <body class="bg-slate-100 dark:bg-[#070d19] text-slate-900 dark:text-slate-100 transition-colors duration-200">
@@ -685,6 +698,16 @@
               <input id="oldTripDisembark" type="date" oninput="updateOldTripPreview()" class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500" />
             </div>
           </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="oldTripWork" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Escala: embarque (opc.)</label>
+              <input id="oldTripWork" type="number" min="1" max="365" placeholder="Ex.: 56" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="oldTripRest" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Escala: folga (opc.)</label>
+              <input id="oldTripRest" type="number" min="1" max="365" placeholder="Ex.: 56" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+          </div>
           <div id="oldTripPreview" class="hidden p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between text-xs">
             <span class="text-emerald-700 dark:text-emerald-300 font-semibold">Total a somar (CIR)</span>
             <strong id="oldTripPreviewDays" class="text-emerald-800 dark:text-emerald-200 font-extrabold text-sm">0 dias</strong>
@@ -988,6 +1011,7 @@
     let deferredPrompt = null;
     let pendingConfirmAction = null;
     let extraMode = 'date';
+    let showAllTrips = false;
     if (HAS_FIREBASE) {
       try {
         app = initializeApp(firebaseConfig);
@@ -1173,6 +1197,8 @@
       $('oldTripVessel').value = '';
       $('oldTripEmbark').value = '';
       $('oldTripDisembark').value = '';
+      $('oldTripWork').value = '';
+      $('oldTripRest').value = '';
       $('oldTripPreview')?.classList.add('hidden');
       $('oldTripModal').classList.remove('hidden');
     }
@@ -1483,10 +1509,17 @@
       }
 
       $('progressPercent').textContent = `${pct}%`;
-      const workShare = Math.round((totalWorkDays / Math.max(1, cycleTotal)) * 100);
-      const restShare = 100 - workShare;
-      $('workBar').style.width = `${Math.round((pct / 100) * workShare)}%`;
-      $('restBar').style.width = today > end ? `${Math.min(restShare, Math.round(((diffDays(restStart, Math.min(today, next)) + 1) / Math.max(1, effectiveRest)) * restShare))}%` : '0%';
+      if (today <= end) {
+        $('workBar').style.width = `${pct}%`;
+        $('restBar').style.width = '0%';
+      } else {
+        const restPct = today <= next
+          ? Math.min(100, Math.round(((diffDays(restStart, today) + 1) / Math.max(1, effectiveRest)) * 100))
+          : 100;
+        $('workBar').style.width = '0%';
+        $('restBar').style.width = `${restPct}%`;
+        $('progressPercent').textContent = `${restPct}%`;
+      }
     }
 
     async function calculateAndSaveConfig() {
@@ -1589,6 +1622,11 @@
       return `${years}a ${months}m ${days}d`;
     }
 
+    function toggleAllTrips() {
+      showAllTrips = !showAllTrips;
+      renderHistory();
+    }
+
     function renderHistory() {
       const el = $('historyList');
       if (!el) return;
@@ -1603,14 +1641,16 @@
         return;
       }
 
-      el.innerHTML = list.map((t, idx) => {
+      const visibleList = showAllTrips ? list : list.slice(0, 3);
+      const itemsHTML = visibleList.map((t, idx) => {
         const realDays = getTripRealDays(t);
+        const scaleLabel = t.work ? ` • Escala ${escapeHTML(t.work)}x${escapeHTML(t.rest || t.work)}` : '';
         return `
           <div class="py-3.5 flex items-center justify-between gap-3">
             <div class="min-w-0 space-y-0.5">
               <strong class="block text-base font-extrabold truncate text-slate-900 dark:text-white">${escapeHTML(t.vessel || 'Embarcação não informada')}</strong>
               <span class="text-sm text-slate-500 dark:text-slate-300 block font-medium">${escapeHTML(t.embark)} → ${escapeHTML(t.disembark)}</span>
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">${realDays} dias reais${t.work ? ` • Escala ${escapeHTML(t.work)}x${escapeHTML(t.rest || t.work)}` : ''}</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">${realDays} dias reais${scaleLabel}</span>
             </div>
             <button type="button" onclick="confirmDeleteTrip(${idx})" class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0" aria-label="Excluir embarque">
               <i class="fa-solid fa-trash text-xs"></i>
@@ -1618,6 +1658,12 @@
           </div>
         `;
       }).join('');
+
+      const toggleBtn = list.length > 3
+        ? `<button type="button" onclick="toggleAllTrips()" class="w-full mt-2 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] text-xs font-bold text-sky-600 dark:text-sky-400 hover:bg-slate-100 dark:hover:bg-white/5 transition">${showAllTrips ? 'Mostrar menos' : `Ver todos (${list.length})`}</button>`
+        : '';
+
+      el.innerHTML = itemsHTML + toggleBtn;
     }
 
     function renderDobras() {
@@ -1848,12 +1894,14 @@
         return;
       }
       const realDays = diffDays(start, end) + 1;
+      const workInput = parseInt($('oldTripWork').value, 10);
+      const restInput = parseInt($('oldTripRest').value, 10);
       const newTrip = {
         vessel,
         embark: fmtDate(start),
         disembark: fmtDate(end),
-        work: realDays,
-        rest: realDays,
+        work: Number.isFinite(workInput) && workInput > 0 ? workInput : null,
+        rest: Number.isFinite(restInput) && restInput > 0 ? restInput : null,
         savedAt: Date.now()
       };
       const trips = [newTrip, ...(userData.trips || [])];
@@ -2009,6 +2057,7 @@
       openOldTripModal,
       updateOldTripPreview,
       saveOldTrip,
+      toggleAllTrips,
       openInstallModal,
       openExtraDaysModal,
       setExtraMode,
