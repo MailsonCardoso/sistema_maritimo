@@ -1,8 +1,8 @@
-// Incremente sempre a versão ao publicar grandes mudanças (ex.: v34 -> v35)
-const CACHE_NAME = 'app-offline-v35';
+// Service Worker do Escala Bordo
+// Incremente sempre a versão ao publicar grandes mudanças (ex.: v36 -> v37)
+const CACHE_NAME = 'app-offline-v36';
 
-// Arquivos essenciais que devem ficar disponíveis offline
-const CORE_ASSETS = [
+const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
@@ -10,80 +10,64 @@ const CORE_ASSETS = [
   './icon-512.png'
 ];
 
-// Instalação: baixa e armazena os arquivos principais no cache
+// Instalação: faz cache dos arquivos essenciais
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(CORE_ASSETS).catch((err) => {
-        console.warn('[SW] Falha ao adicionar algum arquivo ao cache:', err);
-      });
-    }).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)).catch(() => {})
   );
+  self.skipWaiting();
 });
 
-// Ativação: remove caches antigos e assume controle imediato das abas
+// Ativação: remove caches antigos automaticamente
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
+    caches.keys().then((keys) =>
+      Promise.all(
         keys
           .filter((key) => key !== CACHE_NAME)
           .map((key) => caches.delete(key))
-      );
-    }).then(() => self.clients.claim())
+      )
+    )
   );
+  self.clients.claim();
 });
 
-// Interceptação de requisições
+// Fetch: network-first para HTML (sempre busca a versão mais nova)
+// e cache-first para ícones e recursos estáticos
 self.addEventListener('fetch', (event) => {
-  const { request } = event;
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
-  // Ignora requisições que não sejam GET ou que sejam de outros protocolos (ex.: chrome-extension://)
-  if (request.method !== 'GET' || !request.url.startsWith('http')) {
-    return;
-  }
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
-  const url = new URL(request.url);
+  const isHTML = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
 
-  // Não faz cache de chamadas do Firebase / Google APIs (mantém dados sempre em tempo real)
-  if (
-    url.hostname.includes('firestore.googleapis.com') ||
-    url.hostname.includes('identitytoolkit.googleapis.com') ||
-    url.hostname.includes('securetoken.googleapis.com') ||
-    url.hostname.includes('firebase')
-  ) {
-    return;
-  }
-
-  // Estratégia Network-First para páginas HTML (garante sempre a versão mais recente quando online)
-  if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
+  if (isHTML) {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
-          return response;
+      fetch(req)
+        .then((res) => {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }
 
-  // Estratégia Cache-First para ícones, manifest e recursos estáticos
   event.respondWith(
-    caches.match(request).then((cached) => {
+    caches.match(req).then((cached) => {
       if (cached) return cached;
-
-      return fetch(request)
-        .then((response) => {
-          if (!response || response.status !== 200 || response.type !== 'basic') {
-            return response;
+      return fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
           }
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          return response;
+          return res;
         })
-        .catch(() => caches.match(request));
+        .catch(() => cached);
     })
   );
 });

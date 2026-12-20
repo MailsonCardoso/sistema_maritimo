@@ -496,6 +496,16 @@
                 <i class="fa-solid fa-plus text-[11px]"></i> Nova dobra
               </button>
             </div>
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+              <div class="p-2.5 rounded-2xl bg-amber-50/70 dark:bg-amber-500/10 min-w-0">
+                <small class="text-[11px] font-bold text-amber-700 dark:text-amber-400 block whitespace-nowrap">Total extras</small>
+                <b id="dobrasTotalDays" class="text-base font-extrabold text-amber-900 dark:text-amber-200 block mt-0.5 whitespace-nowrap">0 dias</b>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-[#0b1120] min-w-0">
+                <small class="text-[11px] font-bold text-slate-500 dark:text-slate-400 block whitespace-nowrap">Registros</small>
+                <b id="dobrasTotalCount" class="text-base font-extrabold text-slate-800 dark:text-slate-200 block mt-0.5 whitespace-nowrap">0 dobras</b>
+              </div>
+            </div>
             <div id="dobrasList" class="divide-y divide-slate-100 dark:divide-white/[0.06]">
               <p class="text-sm text-slate-400 py-4 text-center">Nenhuma dobra registrada ainda.</p>
             </div>
@@ -668,22 +678,57 @@
   <div id="extraDaysModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('extraDaysModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
     <div class="absolute inset-0 flex items-center justify-center p-5 pointer-events-none">
-      <div class="pointer-events-auto w-full max-w-[360px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-lg shrink-0">
-            <i class="fa-solid fa-calendar-plus"></i>
+      <div class="pointer-events-auto w-full max-w-[380px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-calendar-plus"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-tight">Dobra / Extensão</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Cálculo automático pela data real.</p>
+            </div>
           </div>
-          <div>
-            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Dobra / Extensão</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Adicione dias extras ao ciclo atual.</p>
-          </div>
+          <button type="button" onclick="closeModal('extraDaysModal')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0" aria-label="Fechar">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <!-- Seletor de modo: Por data real vs Por quantidade -->
+        <div class="flex bg-slate-100 dark:bg-[#0b1120] p-1 rounded-2xl mb-4">
+          <button type="button" id="extraModeDateBtn" onclick="setExtraMode('date')" class="flex-1 h-9 text-xs font-bold rounded-xl bg-amber-500 text-white shadow-sm transition">
+            Por data real
+          </button>
+          <button type="button" id="extraModeDaysBtn" onclick="setExtraMode('days')" class="flex-1 h-9 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition">
+            Por dias
+          </button>
         </div>
 
         <div class="space-y-3.5">
-          <div>
-            <label for="extraDaysInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Dias extras (dobra)</label>
-            <input id="extraDaysInput" type="number" min="0" max="365" value="0" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <!-- Modo: Data real de desembarque -->
+          <div id="extraDateWrap">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+              <span>Data real do desembarque</span>
+              <span id="extraPredictedHint" class="text-sky-600 dark:text-sky-400">Previsão: —</span>
+            </div>
+            <div class="relative">
+              <i class="fa-regular fa-calendar-check absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-500 text-sm pointer-events-none z-10"></i>
+              <input id="extraRealDateInput" type="date" oninput="updateExtraDaysPreview()" class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
           </div>
+
+          <!-- Modo: Quantidade direta de dias -->
+          <div id="extraDaysWrap" class="hidden">
+            <label for="extraDaysInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Dias extras (dobra)</label>
+            <input id="extraDaysInput" type="number" min="0" max="365" value="0" oninput="updateExtraDaysPreview()" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+
+          <!-- Resumo ao vivo da dobra -->
+          <div id="extraPreviewBox" class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-between text-xs">
+            <span id="extraPreviewLabel" class="text-amber-800 dark:text-amber-300 font-semibold">Escala atual</span>
+            <strong id="extraPreviewValue" class="text-amber-900 dark:text-amber-200 font-extrabold text-sm">+0 dias</strong>
+          </div>
+
           <div>
             <label for="extraRuleInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Impacto no descanso</label>
             <select id="extraRuleInput" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
@@ -844,6 +889,7 @@
     let toastTimer = null;
     let deferredPrompt = null;
     let pendingConfirmAction = null;
+    let extraMode = 'date';
     if (HAS_FIREBASE) {
       try {
         app = initializeApp(firebaseConfig);
@@ -1470,6 +1516,11 @@
       const el = $('dobrasList');
       if (!el) return;
       const list = Array.isArray(userData.dobras) ? userData.dobras : [];
+      const totalExtraDays = list.reduce((sum, d) => sum + (Number(d.days) || 0), 0);
+      const totalDaysEl = $('dobrasTotalDays');
+      const totalCountEl = $('dobrasTotalCount');
+      if (totalDaysEl) totalDaysEl.textContent = `${totalExtraDays} ${totalExtraDays === 1 ? 'dia' : 'dias'}`;
+      if (totalCountEl) totalCountEl.textContent = `${list.length} ${list.length === 1 ? 'dobra' : 'dobras'}`;
       if (!list.length) {
         el.innerHTML = '<p class="text-sm text-slate-400 py-4 text-center">Nenhuma dobra registrada ainda.</p>';
         return;
@@ -1477,8 +1528,8 @@
       el.innerHTML = list.map((d, idx) => `
         <div class="py-3 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <strong class="block text-sm font-bold">+${escapeHTML(d.days)} dias</strong>
-            <span class="text-xs text-slate-500 dark:text-slate-400 block truncate">${escapeHTML(d.note || 'Sem observação')}</span>
+            <strong class="block text-sm font-bold text-amber-600 dark:text-amber-400">+${escapeHTML(d.days)} ${Number(d.days) === 1 ? 'dia extra' : 'dias extras'}</strong>
+            <span class="text-xs text-slate-500 dark:text-slate-400 block truncate">${escapeHTML(d.period || d.note || 'Sem observação')}</span>
           </div>
           <button type="button" onclick="confirmDeleteDobra(${idx})" class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0" aria-label="Excluir dobra">
             <i class="fa-solid fa-trash text-xs"></i>
@@ -1486,23 +1537,84 @@
         </div>
       `).join('');
     }
+    function setExtraMode(mode) {
+      extraMode = mode;
+      const isDate = mode === 'date';
+      $('extraDateWrap')?.classList.toggle('hidden', !isDate);
+      $('extraDaysWrap')?.classList.toggle('hidden', isDate);
+      $('extraModeDateBtn').className = isDate
+        ? 'flex-1 h-9 text-xs font-bold rounded-xl bg-amber-500 text-white shadow-sm transition'
+        : 'flex-1 h-9 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition';
+      $('extraModeDaysBtn').className = !isDate
+        ? 'flex-1 h-9 text-xs font-bold rounded-xl bg-amber-500 text-white shadow-sm transition'
+        : 'flex-1 h-9 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition';
+      updateExtraDaysPreview();
+    }
 
-    async function saveCurrentTrip() {
-      if (!currentCalc) return;
-      const vessel = $('modalVessel').value.trim();
-      const newTrip = {
-        vessel,
-        embark: fmtDate(currentCalc.embark),
-        disembark: fmtDate(currentCalc.real || currentCalc.predicted),
-        work: currentCalc.work,
-        rest: currentCalc.rest,
-        savedAt: Date.now()
-      };
-      const trips = [newTrip, ...(userData.trips || [])];
-      await saveUserData({ trips });
-      renderHistory();
-      closeModal('addTripModal');
-      showToast('Embarque registrado!', 'success');
+    function updateExtraDaysPreview() {
+      const labelEl = $('extraPreviewLabel');
+      const valEl = $('extraPreviewValue');
+      if (!labelEl || !valEl) return;
+      if (!currentCalc) calculateScale();
+      if (extraMode === 'date') {
+        const real = parseDate($('extraRealDateInput').value);
+        if (currentCalc && real) {
+          const extra = Math.max(0, diffDays(currentCalc.predicted, real));
+          const totalReal = diffDays(currentCalc.embark, real) + 1;
+          labelEl.textContent = `Escala ${currentCalc.work}d → Real ${totalReal}d`;
+          valEl.textContent = `+${extra} ${extra === 1 ? 'dia' : 'dias'}`;
+        } else {
+          labelEl.textContent = currentCalc ? `Previsão: ${fmtDate(currentCalc.predicted)}` : 'Escolha a data real';
+          valEl.textContent = '+0 dias';
+        }
+      } else {
+        const days = Math.max(0, parseInt($('extraDaysInput').value, 10) || 0);
+        labelEl.textContent = currentCalc ? `Escala ${currentCalc.work}d → Total ${currentCalc.work + days}d` : 'Total de extras';
+        valEl.textContent = `+${days} ${days === 1 ? 'dia' : 'dias'}`;
+      }
+    }
+
+    function openExtraDaysModal() {
+      haptic(10);
+      if (!currentCalc) calculateScale();
+      $('extraDaysInput').value = Number(userData.config?.extraDays) || 0;
+      $('extraRuleInput').value = userData.config?.extraRule || 'keep';
+      $('extraNoteInput').value = '';
+      $('extraPredictedHint').textContent = currentCalc ? `Previsão: ${fmtDate(currentCalc.predicted)}` : 'Previsão: —';
+      $('extraRealDateInput').value = userData.config?.actualDisembark || '';
+      setExtraMode('date');
+      $('extraDaysModal').classList.remove('hidden');
+    }
+
+    async function applyExtraDays() {
+      if (!currentCalc) calculateScale();
+      let days = 0;
+      let periodText = '';
+      let actualDisembark = userData.config?.actualDisembark || '';
+
+      if (extraMode === 'date') {
+        const real = parseDate($('extraRealDateInput').value);
+        if (!real) {
+          showToast('Informe a data real do desembarque.', 'error');
+          return;
+        }
+        days = Math.max(0, diffDays(currentCalc.predicted, real));
+        actualDisembark = $('extraRealDateInput').value;
+        periodText = `Prev. ${fmtDate(currentCalc.predicted)} → Real ${fmtDate(real)}`;
+      } else {
+        days = Math.max(0, parseInt($('extraDaysInput').value, 10) || 0);
+      }
+
+      const rule = $('extraRuleInput').value || 'keep';
+      const note = $('extraNoteInput').value.trim();
+      const config = { ...(userData.config || DEFAULT_DB.config), extraDays: days, extraRule: rule, actualDisembark };
+      const dobras = days > 0 ? [{ days, rule, note, period: note ? `${periodText} • ${note}`.replace(/^ • /, '') : periodText, date: todayISO() }, ...(userData.dobras || [])] : (userData.dobras || []);
+      await saveUserData({ config, dobras });
+      if ($('actualDisembark')) $('actualDisembark').value = actualDisembark;
+      calculateScale();
+      renderDobras();
+      closeModal('extraDaysModal');
+      showToast(days > 0 ? `Dobra de +${days} dias aplicada!` : 'Sem dias extras.', 'success');
     }
 
     async function saveOldTrip() {
@@ -1529,25 +1641,24 @@
       showToast(`Embarque de ${realDays} dias salvo!`, 'success');
     }
 
-    function openExtraDaysModal() {
-      haptic(10);
-      $('extraDaysInput').value = Number(userData.config?.extraDays) || 0;
-      $('extraRuleInput').value = userData.config?.extraRule || 'keep';
-      $('extraNoteInput').value = '';
-      $('extraDaysModal').classList.remove('hidden');
-    }
-
-    async function applyExtraDays() {
-      const days = Math.max(0, parseInt($('extraDaysInput').value, 10) || 0);
-      const rule = $('extraRuleInput').value || 'keep';
-      const note = $('extraNoteInput').value.trim();
-      const config = { ...(userData.config || DEFAULT_DB.config), extraDays: days, extraRule: rule };
-      const dobras = days > 0 ? [{ days, rule, note, date: todayISO() }, ...(userData.dobras || [])] : (userData.dobras || []);
-      await saveUserData({ config, dobras });
-      calculateScale();
-      renderDobras();
-      closeModal('extraDaysModal');
-      showToast('Dobra aplicada!', 'success');
+    async function saveCurrentTrip() {
+      if (!currentCalc) calculateScale();
+      if (!currentCalc) return;
+      const vessel = $('modalVessel').value.trim();
+      const end = currentCalc.real || currentCalc.predicted;
+      const newTrip = {
+        vessel,
+        embark: fmtDate(currentCalc.embark),
+        disembark: fmtDate(end),
+        work: currentCalc.work,
+        rest: currentCalc.rest,
+        savedAt: Date.now()
+      };
+      const trips = [newTrip, ...(userData.trips || [])];
+      await saveUserData({ trips });
+      renderHistory();
+      closeModal('addTripModal');
+      showToast('Embarque salvo no histórico!', 'success');
     }
 
     async function removeExtraDays() {
@@ -1678,6 +1789,8 @@
       saveOldTrip,
       openInstallModal,
       openExtraDaysModal,
+      setExtraMode,
+      updateExtraDaysPreview,
       applyExtraDays,
       removeExtraDays,
       deleteDobra,
