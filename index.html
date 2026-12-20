@@ -99,8 +99,10 @@
     }
     .cal-day.workday { background: #d1fae5; color: #065f46; font-weight: 800; }
     .cal-day.restday { background: #dbeafe; color: #1e40af; font-weight: 800; }
+    .cal-day.vacationday { background: #ede9fe; color: #6d28d9; font-weight: 800; }
     .dark .cal-day.workday { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
     .dark .cal-day.restday { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+    .dark .cal-day.vacationday { background: rgba(139, 92, 246, 0.28); color: #c4b5fd; }
     .cal-day.today { outline: 2px solid #f59e0b; outline-offset: -2px; }
     .cal-day.outside { color: #94a3b8; opacity: 0.45; }
     .cal-day.holiday { cursor: pointer; }
@@ -418,6 +420,7 @@
             <div class="flex flex-wrap gap-3 text-xs font-medium text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
               <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></i>Embarcado</span>
               <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2.5 h-2.5 rounded bg-sky-500 inline-block"></i>Descanso</span>
+              <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2.5 h-2.5 rounded bg-violet-500 inline-block"></i>Férias</span>
               <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2.5 h-2.5 rounded bg-amber-500 inline-block"></i>Hoje</span>
               <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="w-2 h-2 rounded-full bg-rose-500 inline-block"></i>Feriado / Data</span>
             </div>
@@ -508,6 +511,31 @@
             </div>
             <div id="dobrasList" class="divide-y divide-slate-100 dark:divide-white/[0.06]">
               <p class="text-sm text-slate-400 py-4 text-center">Nenhuma dobra registrada ainda.</p>
+            </div>
+          </div>
+
+          <!-- Seção de Férias -->
+          <div class="bg-white dark:bg-[#111827] rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-white/[0.06]">
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <h3 class="text-base font-extrabold flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-umbrella-beach text-violet-500"></i> Férias
+              </h3>
+              <button type="button" onclick="openVacationModal()" class="text-xs font-bold h-9 px-3 rounded-xl bg-violet-500/15 text-violet-700 dark:text-violet-300 flex items-center gap-1.5 whitespace-nowrap">
+                <i class="fa-solid fa-plus text-[11px]"></i> Férias
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+              <div class="p-2.5 rounded-2xl bg-violet-50/70 dark:bg-violet-500/10 min-w-0">
+                <small class="text-[11px] font-bold text-violet-700 dark:text-violet-400 block whitespace-nowrap">Total de dias</small>
+                <b id="vacationsTotalDays" class="text-base font-extrabold text-violet-900 dark:text-violet-200 block mt-0.5 whitespace-nowrap">0 dias</b>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-[#0b1120] min-w-0">
+                <small class="text-[11px] font-bold text-slate-500 dark:text-slate-400 block whitespace-nowrap">Períodos</small>
+                <b id="vacationsTotalCount" class="text-base font-extrabold text-slate-800 dark:text-slate-200 block mt-0.5 whitespace-nowrap">0 registros</b>
+              </div>
+            </div>
+            <div id="vacationsList" class="divide-y divide-slate-100 dark:divide-white/[0.06]">
+              <p class="text-sm text-slate-400 py-4 text-center">Nenhuma férias registrada ainda.</p>
             </div>
           </div>
         </section>
@@ -604,23 +632,23 @@
         <div class="space-y-3">
           <div>
             <label for="modalVessel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Embarcação / Empresa (opcional)</label>
-            <input id="modalVessel" type="text" placeholder="Ex.: FPSO P-70 / Empresa X" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="modalVessel" type="text" placeholder="Ex.: FPSO / Empresa" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
-        </div>
-        <div class="flex gap-2 mt-5">
-          <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
-          <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-12 rounded-2xl ocean-gradient text-white text-sm font-bold shadow-md shadow-sky-500/20">Salvar</button>
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="closeModal('addTripModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
+            <button type="button" onclick="saveCurrentTrip()" class="flex-1 h-12 rounded-2xl ocean-gradient text-white text-sm font-bold shadow-md shadow-sky-500/20">Salvar</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL CENTRAL: ADICIONAR EMBARQUE ANTIGO (CIR) ==================== -->
+  <!-- ==================== MODAL CENTRAL: REGISTRAR EMBARQUE ANTIGO (CIR) ==================== -->
   <div id="oldTripModal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeModal('oldTripModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
     <div class="absolute inset-0 flex items-center justify-center p-5 pointer-events-none">
       <div class="pointer-events-auto w-full max-w-[380px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl">
-        <div class="flex items-center justify-between gap-3 mb-5">
+        <div class="flex items-center justify-between gap-3 mb-4">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-lg shrink-0">
               <i class="fa-solid fa-ship"></i>
@@ -639,11 +667,10 @@
           <div>
             <label for="oldTripVessel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Embarcação / Empresa (opcional)</label>
             <div class="relative">
-              <i class="fa-solid fa-ship absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-              <input id="oldTripVessel" type="text" placeholder="" class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <i class="fa-solid fa-ship absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none z-10"></i>
+              <input id="oldTripVessel" type="text" class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
-
           <div>
             <label for="oldTripEmbark" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Data do embarque</label>
             <div class="relative">
@@ -651,17 +678,15 @@
               <input id="oldTripEmbark" type="date" oninput="updateOldTripPreview()" class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
-
           <div>
             <label for="oldTripDisembark" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Data do desembarque</label>
             <div class="relative">
               <i class="fa-regular fa-calendar-xmark absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-500 text-sm pointer-events-none z-10"></i>
-              <input id="oldTripDisembark" type="date" oninput="updateOldTripPreview()" class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="oldTripDisembark" type="date" oninput="updateOldTripPreview()" class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500" />
             </div>
           </div>
-
           <div id="oldTripPreview" class="hidden p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between text-xs">
-            <span class="text-emerald-700 dark:text-emerald-300 font-semibold"><i class="fa-solid fa-id-card mr-1.5"></i>Total a somar (CIR)</span>
+            <span class="text-emerald-700 dark:text-emerald-300 font-semibold">Total a somar (CIR)</span>
             <strong id="oldTripPreviewDays" class="text-emerald-800 dark:text-emerald-200 font-extrabold text-sm">0 dias</strong>
           </div>
         </div>
@@ -669,6 +694,78 @@
         <div class="flex gap-2.5 mt-5">
           <button type="button" onclick="closeModal('oldTripModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
           <button type="button" onclick="saveOldTrip()" class="flex-1 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-lg shadow-emerald-500/20">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CENTRAL: REGISTRAR FÉRIAS ==================== -->
+  <div id="vacationModal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeModal('vacationModal')" class="sheet-backdrop absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-5 pointer-events-none">
+      <div class="pointer-events-auto w-full max-w-[380px] bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 rounded-[28px] p-6 shadow-2xl">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-violet-500/15 text-violet-500 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-umbrella-beach"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-tight">Registrar Férias</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Controle de período e impacto na escala.</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal('vacationModal')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0" aria-label="Fechar">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label for="vacStartInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Início das férias</label>
+            <div class="relative">
+              <i class="fa-regular fa-calendar-check absolute left-3.5 top-1/2 -translate-y-1/2 text-violet-500 text-sm pointer-events-none z-10"></i>
+              <input id="vacStartInput" type="date" oninput="updateVacationPreview()" class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="vacEndInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Fim das férias</label>
+            <div class="relative">
+              <i class="fa-regular fa-calendar-xmark absolute left-3.5 top-1/2 -translate-y-1/2 text-violet-500 text-sm pointer-events-none z-10"></i>
+              <input id="vacEndInput" type="date" oninput="updateVacationPreview()" class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            </div>
+          </div>
+
+          <div id="vacPreviewBox" class="hidden p-3 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-between text-xs">
+            <span class="text-violet-700 dark:text-violet-300 font-semibold"><i class="fa-solid fa-umbrella-beach mr-1.5"></i>Duração</span>
+            <strong id="vacPreviewDays" class="text-violet-800 dark:text-violet-200 font-extrabold text-sm">0 dias</strong>
+          </div>
+
+          <div>
+            <label for="vacImpactInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Impacto na escala</label>
+            <select id="vacImpactInput" onchange="toggleVacationReturnField()" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-violet-500">
+              <option value="none">Não altera a escala (pagas / na folga)</option>
+              <option value="change">Altera a data do próximo embarque</option>
+            </select>
+          </div>
+
+          <div id="vacReturnWrap" class="hidden">
+            <label for="vacReturnDateInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Data do próximo embarque</label>
+            <div class="relative">
+              <i class="fa-solid fa-ship absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-500 text-sm pointer-events-none z-10"></i>
+              <input id="vacReturnDateInput" type="date" class="w-full h-12 pl-10 pr-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="vacNoteInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Observação (opcional)</label>
+            <input id="vacNoteInput" type="text" placeholder="Ex.: Férias 2026 / Abono" class="w-full h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1120] text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 mt-5">
+          <button type="button" onclick="closeModal('vacationModal')" class="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Cancelar</button>
+          <button type="button" onclick="saveVacation()" class="flex-1 h-12 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-lg shadow-violet-500/20">Salvar</button>
         </div>
       </div>
     </div>
@@ -874,7 +971,8 @@
         extraRule: 'keep'
       },
       trips: [],
-      dobras: []
+      dobras: [],
+      vacations: []
     };
 
     let app = null;
@@ -1223,7 +1321,10 @@
       $('holidayModalTitle').textContent = dayHolidays.map((h) => h.name).join(' / ');
       $('holidayModalType').textContent = dayHolidays.map((h) => h.type).join(' • ');
       const statusEl = $('holidayModalStatus');
-      if (phase === 'work') {
+      if (phase === 'vacation') {
+        statusEl.textContent = 'Você estará de Férias';
+        statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300';
+      } else if (phase === 'work') {
         statusEl.textContent = 'Você estará Embarcado';
         statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5 bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300';
       } else if (phase === 'rest') {
@@ -1314,6 +1415,7 @@
       calculateScale();
       renderHistory();
       renderDobras();
+      renderVacations();
       renderYearCalendar();
     }
 
@@ -1430,6 +1532,12 @@
       let restCount = 0;
 
       const getPhase = (d) => {
+        const vacs = Array.isArray(userData.vacations) ? userData.vacations : [];
+        for (const v of vacs) {
+          const vs = parseDate(v.start);
+          const ve = parseDate(v.end);
+          if (vs && ve && d >= vs && d <= ve) return 'vacation';
+        }
         if (!currentCalc) return null;
         if (d >= currentCalc.embark && d <= currentCalc.end) return 'work';
         if (d >= currentCalc.restStart && d <= currentCalc.next) return 'rest';
@@ -1448,7 +1556,7 @@
           if (phase === 'rest') restCount++;
           const md = keyMD(d);
           const hasHoliday = holidayMap.has(md);
-          const cls = ['cal-day', phase === 'work' ? 'workday' : phase === 'rest' ? 'restday' : '', fmtDate(d) === todayKey ? 'today' : '', hasHoliday ? 'holiday' : ''].filter(Boolean).join(' ');
+          const cls = ['cal-day', phase === 'vacation' ? 'vacationday' : phase === 'work' ? 'workday' : phase === 'rest' ? 'restday' : '', fmtDate(d) === todayKey ? 'today' : '', hasHoliday ? 'holiday' : ''].filter(Boolean).join(' ');
           cells += `<div class="${cls}" ${hasHoliday ? `onclick="window.__openHoliday('${d.toISOString()}')"` : ''}>${day}</div>`;
         }
         return `<div class="bg-slate-50 dark:bg-[#0b1120] rounded-2xl p-2"><div class="text-[11px] font-extrabold text-slate-600 dark:text-slate-300 mb-1.5 text-center">${mName}</div><div class="cal-days">${cells}</div></div>`;
@@ -1537,17 +1645,131 @@
         </div>
       `).join('');
     }
+
+    function openVacationModal() {
+      haptic(10);
+      $('vacStartInput').value = '';
+      $('vacEndInput').value = '';
+      $('vacImpactInput').value = 'none';
+      $('vacReturnDateInput').value = '';
+      $('vacNoteInput').value = '';
+      $('vacPreviewBox')?.classList.add('hidden');
+      $('vacReturnWrap')?.classList.add('hidden');
+      $('vacationModal').classList.remove('hidden');
+    }
+
+    function toggleVacationReturnField() {
+      const show = $('vacImpactInput').value === 'change';
+      $('vacReturnWrap')?.classList.toggle('hidden', !show);
+    }
+
+    function updateVacationPreview() {
+      const box = $('vacPreviewBox');
+      const el = $('vacPreviewDays');
+      if (!box || !el) return;
+      const start = parseDate($('vacStartInput').value);
+      const end = parseDate($('vacEndInput').value);
+      if (start && end && end >= start) {
+        const days = diffDays(start, end) + 1;
+        el.textContent = `${days} ${days === 1 ? 'dia' : 'dias'}`;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function renderVacations() {
+      const el = $('vacationsList');
+      if (!el) return;
+      const list = Array.isArray(userData.vacations) ? userData.vacations : [];
+      const totalDays = list.reduce((sum, v) => sum + (Number(v.days) || 0), 0);
+      const totalDaysEl = $('vacationsTotalDays');
+      const totalCountEl = $('vacationsTotalCount');
+      if (totalDaysEl) totalDaysEl.textContent = `${totalDays} ${totalDays === 1 ? 'dia' : 'dias'}`;
+      if (totalCountEl) totalCountEl.textContent = `${list.length} ${list.length === 1 ? 'registro' : 'registros'}`;
+      if (!list.length) {
+        el.innerHTML = '<p class="text-sm text-slate-400 py-4 text-center">Nenhuma férias registrada ainda.</p>';
+        return;
+      }
+      el.innerHTML = list.map((v, idx) => {
+        const start = parseDate(v.start);
+        const end = parseDate(v.end);
+        const range = start && end ? `${fmtDate(start)} → ${fmtDate(end)}` : '';
+        const impactLabel = v.impact === 'change' && v.returnDate
+          ? `Retorno: ${fmtDate(parseDate(v.returnDate))}`
+          : 'Não altera a escala';
+        return `
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <strong class="block text-sm font-bold text-violet-600 dark:text-violet-400">${escapeHTML(v.days)} ${Number(v.days) === 1 ? 'dia' : 'dias'} • ${escapeHTML(impactLabel)}</strong>
+              <span class="text-xs text-slate-500 dark:text-slate-400 block truncate">${escapeHTML(range)}${v.note ? ` • ${escapeHTML(v.note)}` : ''}</span>
+            </div>
+            <button type="button" onclick="confirmDeleteVacation(${idx})" class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0" aria-label="Excluir férias">
+              <i class="fa-solid fa-trash text-xs"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function saveVacation() {
+      const startVal = $('vacStartInput').value;
+      const endVal = $('vacEndInput').value;
+      const start = parseDate(startVal);
+      const end = parseDate(endVal);
+      if (!start || !end || end < start) {
+        showToast('Informe datas de férias válidas.', 'error');
+        return;
+      }
+      const impact = $('vacImpactInput').value || 'none';
+      const returnDate = $('vacReturnDateInput').value || '';
+      const note = $('vacNoteInput').value.trim();
+      const days = diffDays(start, end) + 1;
+      const newVac = { start: startVal, end: endVal, days, impact, returnDate, note, savedAt: Date.now() };
+      const vacations = [newVac, ...(userData.vacations || [])];
+      const patch = { vacations };
+      if (impact === 'change' && returnDate) {
+        patch.config = { ...(userData.config || DEFAULT_DB.config), embark: returnDate, actualDisembark: '' };
+      }
+      await saveUserData(patch);
+      if (impact === 'change' && returnDate && $('embark')) {
+        $('embark').value = returnDate;
+        $('actualDisembark').value = '';
+        calculateScale();
+      }
+      renderVacations();
+      renderYearCalendar();
+      closeModal('vacationModal');
+      showToast(`Férias de ${days} ${days === 1 ? 'dia' : 'dias'} salvas!`, 'success');
+    }
+
+    function confirmDeleteVacation(idx) {
+      openConfirmModal('Excluir férias?', 'Tem certeza que deseja remover este período de férias?', () => deleteVacation(idx));
+    }
+
+    async function deleteVacation(idx) {
+      const vacations = (userData.vacations || []).filter((_, i) => i !== idx);
+      await saveUserData({ vacations });
+      renderVacations();
+      renderYearCalendar();
+      showToast('Férias removidas.', 'success');
+    }
+
     function setExtraMode(mode) {
-      extraMode = mode;
-      const isDate = mode === 'date';
+      extraMode = mode === 'days' ? 'days' : 'date';
+      const isDate = extraMode === 'date';
       $('extraDateWrap')?.classList.toggle('hidden', !isDate);
       $('extraDaysWrap')?.classList.toggle('hidden', isDate);
-      $('extraModeDateBtn').className = isDate
-        ? 'flex-1 h-9 text-xs font-bold rounded-xl bg-amber-500 text-white shadow-sm transition'
-        : 'flex-1 h-9 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition';
-      $('extraModeDaysBtn').className = !isDate
-        ? 'flex-1 h-9 text-xs font-bold rounded-xl bg-amber-500 text-white shadow-sm transition'
-        : 'flex-1 h-9 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition';
+      const dateBtn = $('extraModeDateBtn');
+      const daysBtn = $('extraModeDaysBtn');
+      if (dateBtn && daysBtn) {
+        dateBtn.className = isDate
+          ? 'flex-1 h-9 text-xs font-bold rounded-xl bg-amber-500 text-white shadow-sm transition'
+          : 'flex-1 h-9 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition';
+        daysBtn.className = !isDate
+          ? 'flex-1 h-9 text-xs font-bold rounded-xl bg-amber-500 text-white shadow-sm transition'
+          : 'flex-1 h-9 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 transition';
+      }
       updateExtraDaysPreview();
     }
 
@@ -1794,6 +2016,12 @@
       applyExtraDays,
       removeExtraDays,
       deleteDobra,
+      openVacationModal,
+      toggleVacationReturnField,
+      updateVacationPreview,
+      saveVacation,
+      confirmDeleteVacation,
+      deleteVacation,
       closeModal,
       confirmClearHistory,
       confirmDeleteTrip,
