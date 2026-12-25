@@ -1571,6 +1571,15 @@
         if (!currentCalc) return null;
         if (d >= currentCalc.embark && d <= currentCalc.end) return 'work';
         if (d >= currentCalc.restStart && d <= currentCalc.next) return 'rest';
+        // Projeta os próximos ciclos da escala após o ciclo atual
+        if (d > currentCalc.next) {
+          const work = Math.max(1, Number(currentCalc.work) || 45);
+          const rest = Math.max(1, Number(currentCalc.rest) || 45);
+          const cycleLen = work + rest;
+          const offset = diffDays(addDays(currentCalc.next, 1), d);
+          const pos = ((offset % cycleLen) + cycleLen) % cycleLen;
+          return pos < work ? 'work' : 'rest';
+        }
         return null;
       };
 

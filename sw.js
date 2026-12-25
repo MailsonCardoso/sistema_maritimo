@@ -1,8 +1,6 @@
 // Service Worker do Escala Bordo
-// Incremente sempre a versão ao publicar grandes mudanças (ex.: v44 -> v45)
-const CACHE_NAME = 'app-offline-v45';
-
-const CACHE_NAME = 'app-offline-v44';
+// Incremente sempre a versão ao publicar grandes mudanças (ex.: v46 -> v47)
+const CACHE_NAME = 'app-offline-v47';
 
 const STATIC_ASSETS = [
   './',
